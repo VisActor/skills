@@ -3,16 +3,15 @@ name: self-media-note-maker
 description: 根据主题、原稿或照片制作爆款小红书图文笔记，内置穿搭、旅行、美食与情感四个场景的原帖案例、写稿流程和图文模板。由AI按读者要解决的问题选择场景，完成标题、正文、话题、逐页脚本与图文HTML，可导出PNG。适用于直接做笔记、只写稿或修改现有图文；不含视频制作、起号规划和自动发布。
 license: LicenseRef-Proprietary
 metadata:
-  display_name: "自媒体爆款图文笔记"
-  requires:
-    python: ">=3.10"
-    python_packages: ["playwright>=1.49,<2", "Pillow>=10,<13"]
-    browser: "Host managed Chromium or an available Chromium browser"
+  display_name: 自媒体爆款图文笔记
 ---
 
 # 自媒体爆款图文笔记
 
 一个入口完成穿搭、旅行、美食、情感四类图文。场景指南、原帖文案与逐页文字案例、写稿方法、模板和构建工具都在本包内，不要求另装四个独立skill或文案skill。
+
+
+运行依赖：Python 3.10+、[requirements.txt](requirements.txt) 中的 Playwright/Pillow，以及宿主管理的 Chromium 或可用 Chrome。字体和图片加载按本包相应场景处理。
 
 ## 按本篇目的选择场景
 
