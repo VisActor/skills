@@ -1,0 +1,58 @@
+@font-face {font-family:LongCang;src:url('assets/LongCang.woff2') format('woff2');font-display:block}
+* {box-sizing:border-box}
+body {margin:0;background:#e9e3d7;color:#35261b}
+.page {
+  position:relative; isolation:isolate; overflow:hidden; width:1080px; height:1440px; margin:24px auto;
+  background:radial-gradient(ellipse at 46% 41%,#ffeac626 0%,#7d552219 100%),url('assets/paper.webp') repeat;
+  font-family:LongCang,'Kaiti SC',cursive;
+}
+.page.text-page { --ideal:88px; --leading:1.64; --tracking:.005em; --text-inset:11% 12%; }
+.page.text-cover { --ideal:103px; --leading:1.35; --text-inset:13% 9%; text-align:center; }
+.page.text-cover .inscription {width:fit-content; max-width:100%; align-self:center; padding:.32em .45em;}
+.page.text-cover .inscription::before,.page.text-cover .inscription::after {
+  content:''; position:absolute; width:.27em; height:.24em; opacity:.84; border-color:currentColor; border-style:solid;
+}
+.page.text-cover .inscription::before {top:0;left:0;border-width:4px 0 0 4px;transform:rotate(-4deg)}
+.page.text-cover .inscription::after {bottom:0;right:0;border-width:0 4px 4px 0;transform:rotate(-4deg)}
+.page.excerpt .sheet-source {text-align:right;}
+.editor-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:9;padding:12px;background:#fbf6ea;font:15px/1.5 system-ui,sans-serif}
+.editor-tools button{font:inherit;border:1px solid #c2b497;border-radius:5px;background:#fffaf0;padding:7px 12px;cursor:pointer}
+.editing .words:focus{outline:2px dashed #967459;outline-offset:6px}
+@media print{.editor-tools{display:none}.page{margin:0;break-after:page}@page{size:1080px 1440px;margin:0}}
+
+.page.with-background .sheet-background {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page.with-background::after {content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--wash-x,46%) var(--wash-y,50%),var(--wash) 0%,transparent 76%)}
+.page.with-background .text-area {z-index:1;align-items:flex-start}
+.page.with-background {--ideal:74px;--leading:1.48;text-align:left}
+.page.with-background.text-cover {--ideal:97px;--leading:1.32}
+.page.with-background.text-cover .inscription {align-self:flex-start;padding:0}
+.page.with-background.text-cover .inscription::before,.page.with-background.text-cover .inscription::after {display:none}
+.page.with-background .inscription .sheet-source {text-align:left;opacity:.9}
+.page.with-background.pos-top {--text-inset:7% 11% 52%;--wash-y:25%}
+.page.with-background.pos-center {--text-inset:20% 11%;--wash-y:50%}
+.page.with-background.pos-bottom {--text-inset:52% 11% 7%;--wash-y:75%}
+.page.with-background.pos-left {--text-inset:13% 40% 13% 8%;--wash-x:24%}
+.page.with-background.pos-right {--text-inset:13% 7% 13% 40%;--wash-x:75%}
+.page.with-background.ink-light {color:#fffaf1;--wash:#10141a78;text-shadow:0 1px 4px #1318136b}
+.page.with-background.ink-dark {color:#28251f;--wash:#f9f3e4a8}
+.editing .sheet-background {cursor:copy}
+
+.page.with-background.text-cover.pos-top {--text-inset:5% 11% 66%}
+.editing .with-background .text-area {pointer-events:none}
+.editing .with-background .words {pointer-events:auto}
+
+/* Notebook sequence, annotated observation, paired entries, and closing line. */
+.page.scene,.page.metaphor,.page.contrast,.page.closure {--ideal:76px;--leading:1.42}
+.page.scene .inscription {padding-left:.58em;border-left:3px solid currentColor}
+.page.scene .inscription::before,.page.scene .inscription::after {
+  content:"";position:absolute;left:-.07em;width:.11em;height:.11em;border-radius:50%;background:currentColor
+}
+.page.scene .inscription::before {top:0}.page.scene .inscription::after {bottom:0}
+.page.scene .inscription .following {margin:.9em 0 0 .52em;font-size:.91em;line-height:1.5}
+.page.metaphor .inscription .sheet-title {width:fit-content;padding-bottom:.12em;border-bottom:3px solid currentColor}
+.page.metaphor .inscription .interpretation {margin-top:.83em;font-size:.76em;line-height:1.58}
+.page.contrast .inscription .entry + .entry {margin-top:.42em;padding-top:.4em;border-top:2px solid currentColor}
+.page.contrast .inscription .when {font-size:.59em;line-height:1.4;letter-spacing:.035em}
+.page.contrast .inscription .sheet-text {margin-top:.12em}
+.page.closure .inscription .afterthought {margin:.85em 0 0 auto;width:fit-content;max-width:90%;font-size:.70em;line-height:1.52}
+.page.closure.with-background.pos-top {--text-inset:4% 11% 68%;--wash-y:18%}

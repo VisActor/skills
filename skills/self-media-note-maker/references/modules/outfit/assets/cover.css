@@ -1,0 +1,32 @@
+/* Cover hierarchy is independent of the dense-manuscript body style. */
+.cover-page{color:var(--ink);background-color:var(--paper)}
+.cover-page .fp-header h1{font:900 var(--cover-title-size,100px)/1.12 var(--display),"Songti SC",serif!important;letter-spacing:-2px;color:var(--ink)!important;margin-top:8px;max-width:960px;text-wrap:balance}
+.cover-page .fp-header .eyebrow{color:var(--ink);font-size:17px;letter-spacing:2px}
+.cover-page .fp-header .eyebrow:empty,.cover-page .fp-header .dek:empty{display:none}
+.cover-page .fp-header .dek{color:var(--ink);font-size:30px;line-height:1.4;margin-top:16px}
+.cover-page :is(.collage-label,.edge,.collage-copy,.fp-look-number,.fp-footer){color:var(--ink)}
+.cover-page .fp-header{top:45px}
+.cover-page.fp-overview:has(.look-columns){padding-top:45px;gap:28px}
+.cover-page.fp-overview:has(.look-columns) .fp-header{position:static}
+.cover-page.collage .fp-header h1{font-size:var(--cover-title-size,100px)!important;letter-spacing:-2px;max-width:960px;width:100%}
+.cover-page.scrap{display:flex;flex-direction:column;gap:26px;padding:60px 80px 40px 100px;background-color:var(--paper);color:var(--ink)}
+.cover-page.scrap header{flex:none}
+.cover-page.scrap h1.tiles{flex-wrap:wrap;justify-content:flex-start;font-size:min(var(--cover-title-size,100px),calc(800px / min(var(--letters),10)));line-height:1.15;margin:0 0 20px;padding:4px 0;letter-spacing:0}
+.cover-page.scrap{background-image:linear-gradient(90deg,transparent 63px,var(--paper-margin) 64px 66px,transparent 67px),repeating-linear-gradient(0deg,transparent 0 51px,var(--paper-rule) 52px,transparent 54px)}
+.cover-page.scrap .tiles span{--tile:var(--tile-1);--type:var(--tile-ink-1)}
+.cover-page.scrap .tiles span:nth-child(4n+2){--tile:var(--tile-2);--type:var(--tile-ink-2)}
+.cover-page.scrap .tiles span:nth-child(4n+3){--tile:var(--tile-3);--type:var(--tile-ink-3)}
+.cover-page.scrap .tiles span:nth-child(4n){--tile:var(--tile-4);--type:var(--tile-ink-4)}
+.cover-page.scrap figure{--backing:var(--backing-1)}
+.cover-page.scrap figure:nth-child(4n+2){--backing:var(--backing-2)}
+.cover-page.scrap figure:nth-child(4n+3){--backing:var(--backing-3)}
+.cover-page.scrap figure:nth-child(4n){--backing:var(--backing-4)}
+.cover-page.scrap .leaf{background:linear-gradient(120deg,var(--leaf-edge),var(--leaf-middle) 53%,var(--leaf-edge))}
+.cover-page.scrap header>p{color:var(--ink);font-size:30px;line-height:1.4}
+.cover-page.scrap .cutouts{flex:1;min-height:0;margin:0;grid-template-rows:minmax(0,1fr)}
+.cover-page.scrap .cutouts:is(.n4,.n5,.n6){grid-template-rows:repeat(2,minmax(0,1fr))}
+.cover-page.scrap .cutouts>figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.cover-page.scrap .cutouts :is(.paper-cut,.scene-paper){height:100%;min-height:0}
+.cover-page.scrap :is(aside,footer){position:relative;inset:auto;flex:none;margin:0;color:var(--ink)}
+.cover-page.scrap footer{z-index:1;border-color:currentColor}
+.cover-page.scrap aside:empty{display:none}

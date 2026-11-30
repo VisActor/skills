@@ -1,0 +1,24 @@
+/* 1080px picture shown at roughly 360px on a phone. Keep body, label and caption distinct. */
+article[data-page]:is(.detail,.itinerary,.checklist,.comparison,.annotation,.photo-essay) {
+  --reading-body: 42px;
+  --reading-label: 39px;
+  --reading-caption: 32px;
+}
+article[data-page] :is([data-reading="body"],.detail-copy p,.essay-body p:not(.caption)) {font-size:var(--reading-body,42px);line-height:1.46}
+article[data-page] :is(.detail-info p,.time-row p,.check-group p,.check-bottom p,.detail-grid figure p,.day-note p,.annotation-bottom p,.compare-choice p,.deck,.essay-body .caption,.map-stop p,.module p,figcaption) {font-size:var(--reading-caption,32px);line-height:1.42}
+article[data-page] :is(.time-row h3,.detail-grid h3,.check-group h2,.annotation-bottom h2,[data-reading="label"]) {font-size:var(--reading-label,39px);line-height:1.25}
+article.route[data-page] .stop h2 {font-size:36px;line-height:1.24}
+article.route[data-page] .stop p {font-size:32px;line-height:1.35}
+article.route[data-page] .leg {min-width:0;max-width:23%;padding:8px 10px}
+article.route[data-page] .leg b {font-size:32px;line-height:1.25}
+article.route[data-page] .stop-photo {height:auto;aspect-ratio:2.35}
+article.route[data-page] .map .paths {position:absolute;inset:0;width:100%;height:100%}
+
+article.photo-essay[data-page] .essay-notes {grid-template-columns:minmax(0,1fr);gap:22px}
+article.photo-essay[data-page] .essay-place {font-size:30px;margin-bottom:12px}
+article.photo-essay[data-page] .essay-body {max-width:92%;border-left:0;padding:0}
+article.photo-essay[data-page] .essay-notes h1 {font-size:68px}
+article.photo-essay[data-page] .essay-photo {height:735px}
+article.photo-essay[data-page] .essay-notes {top:908px}
+article.photo-essay.reverse[data-page] .essay-notes {top:146px}
+article.photo-essay.reverse[data-page] .essay-photo {top:564px;height:876px}

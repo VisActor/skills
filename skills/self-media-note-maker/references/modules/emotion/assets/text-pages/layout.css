@@ -1,0 +1,18 @@
+.page.text-page .text-area {
+  position: absolute; inset: var(--text-inset, 11% 12%); display: flex;
+  flex-direction: column; justify-content: center; align-items: flex-start;
+}
+.page.text-page .inscription {
+  position: relative; width: 100%; color: inherit; font-size: var(--ideal, 70px);
+}
+.page.text-page .inscription .words {
+  display: block; position: static; width: auto; margin: 0; white-space: pre-wrap;
+  word-break: normal; overflow-wrap: anywhere; line-break: strict; font-weight: 400;
+}
+.page.text-page .inscription .sheet-text, .page.text-page .inscription .sheet-title {
+  font-size: 1em; line-height: var(--leading, 1.64); letter-spacing: var(--tracking, 0);
+}
+.page.text-page .inscription .sheet-source {
+  margin-top: .95em; font-style: normal; font-size: .52em; line-height: 1.5; opacity: .75;
+}
+.page.excerpt .excerpt-art { position: absolute; object-fit: cover; }

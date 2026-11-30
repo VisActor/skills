@@ -1,0 +1,75 @@
+{
+  "style": "warm-picturebook",
+  "narrative": "时间线叙事",
+  "post": {
+    "title": "一个人的晚饭，我也摆了碗筷",
+    "body": "🍜 一个人住久了，我练就了一个本事：面在小锅里煮，站在灶台边就能吃完。旁边那只蓝边碗干干净净，倒是省了一件要洗的东西。\n\n那天挑起第一筷子，我突然挺想坐着吃。端起锅走了两步，才发现椅子上帆布包、书、开衫，一样没少。明明天天从它旁边过，我竟然好久没在这儿坐过了。\n\n我把衣服挂起来，包放回门口，合上桌子中央的电脑。盛好面，碗从桌角往中间一挪，刚好是我伸筷子的地方。\n\n坐下的时候，面还有点烫。吹了两口才吃。也没给自己立什么规矩，就是觉得，今晚这样挺舒服。至于多出来的那只碗，吃完再洗吧。🥣",
+    "tags": [
+      "一个人吃饭",
+      "独居日常",
+      "生活绘本",
+      "好好吃饭"
+    ],
+    "fiction_note": "虚构生活片段，作为模板演示。"
+  },
+  "assets": {
+    "chair": {
+      "src": "example-art/01-chair.png",
+      "alt": "短发女子拉出木椅，桌上摆着一人份的面和筷子"
+    },
+    "counter": {
+      "src": "example-art/02-counter.png",
+      "alt": "她站在灶台前从锅里挑面，空碗还在旁边"
+    },
+    "seat": {
+      "src": "example-art/03-seat.png",
+      "alt": "她的椅子上堆着书、开衫和帆布包"
+    },
+    "crowded": {
+      "src": "example-art/04-crowded.png",
+      "alt": "打开的电脑占着桌面中央，蓝边碗搁在右侧"
+    },
+    "cleared": {
+      "src": "example-art/05-cleared.png",
+      "alt": "同一张桌子上，电脑已合起，面碗移到正中"
+    },
+    "supper": {
+      "src": "example-art/06-supper.png",
+      "alt": "她坐在木椅上，慢慢吃碗里的热面"
+    }
+  },
+  "pages": [
+    {
+      "type": "resonance",
+      "image": "chair",
+      "title": "一个人的晚饭，\n我也摆了碗筷。",
+      "caption": "那天，我把椅子拉了出来。"
+    },
+    {
+      "type": "scene",
+      "image": "counter",
+      "title": "第一口，还是站着吃的。",
+      "caption": "面条刚软，我就从锅里挑了一筷子。\n旁边那只蓝边碗，倒是一直干干净净。"
+    },
+    {
+      "type": "metaphor",
+      "image": "seat",
+      "title": "包有地方，\n书也有地方。",
+      "caption": "我端着锅站了一会儿。\n原来家里也有我的座位，\n只是很久没坐了。"
+    },
+    {
+      "type": "contrast",
+      "before_image": "crowded",
+      "after_image": "cleared",
+      "title": "把碗往中间挪一挪。",
+      "before": "刚盛好时，面碗只能搁在电脑旁边。",
+      "after": "合上电脑，碗和筷子就到了手边。"
+    },
+    {
+      "type": "closure",
+      "image": "supper",
+      "title": "面还有点烫。\n我慢慢吃。",
+      "caption": "碗，等会儿再洗。"
+    }
+  ]
+}

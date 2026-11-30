@@ -15,12 +15,15 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [creative-data-storytelling](skills/creative-data-storytelling/SKILL.md) | 面向公众的交互式数据故事。按叙事需要比较量值、沿材料顺序揭示前后呼应，或用实物和单元表达数据。可结合连续阅读、全出血舞台和自由探索。交付静态 HTML 与资源。 |
 | [unit-data-storytelling](skills/unit-data-storytelling/SKILL.md) | 用单元可视化讲述交互式数据故事，每个数据单元代表一条记录或固定数量。在随滚动推进的全屏画面中，点阵可以聚成读者熟悉的形象，再以粒子动画散开，按时间、类别或数值重排，让读者看见个体在整体中的位置。 |
 | [editorial-magazine](skills/editorial-magazine/SKILL.md) | 杂志风图文：新闻、生平、穿搭、旅行、时序故事与科普，默认采用手机易读的 3:4 版，保留经典 9:16 版，导出 HTML / PNG |
+| [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | 自媒体爆款图文笔记，覆盖穿搭、旅行、美食、情感，包含文案、逐页脚本、可编辑 HTML 与 PNG 导出 |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | 人物生平海报：照片墙、中心网格、照片环与可编辑时间线 |
 | [person-poster](skills/person-poster/SKILL.md) | 人物主导的数据信息图，原生 VChart 图表、可编辑 HTML 与高清 PNG |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | 经营概览、指标监测与专题分析，支持筛选联动和进一步探索 |
 | [visactor-map2d-dashboard](skills/visactor-map2d-dashboard/SKILL.md) | 二维地图看板，联动地域、指标、事件与明细 |
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | 自助图表编辑器，支持字段拖拽、图型切换与实时数据探索 |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 三维地球看板，分析地域差异并联动证据与记录 |
+
+`self-media-note-maker` 保留原有的[独立许可声明](skills/self-media-note-maker/LICENSE.txt)，随包字体沿用各自的 OFL 声明。
 
 ### VisActor 相关 Skills
 
@@ -62,6 +65,7 @@ npx skills add VisActor/skills --skill chart-assistant
 npx skills add VisActor/skills --skill chart-storytelling
 npx skills add VisActor/skills --skill creative-data-storytelling
 npx skills add VisActor/skills --skill editorial-magazine
+npx skills add VisActor/skills --skill self-media-note-maker
 npx skills add VisActor/skills --skill life-chronicle
 npx skills add VisActor/skills --skill person-poster
 npx skills add VisActor/skills --skill visactor-light-dashboard
@@ -118,6 +122,7 @@ npx skills add VisActor/VTable --skill vtable-development-assistant
 | creative-data-storytelling | 支持原生 JavaScript 模块的桌面浏览器；随附预览服务需要 Python 3.9+（标准库），JavaScript 校验需要 Node.js；按需使用的库和字体可从公开 CDN 加载 |
 | unit-data-storytelling | 支持 ES modules 的现代浏览器；Node.js 用于模块检查；可选 Python 3.9+（标准库）用于自带的预览与资源检查工具。内置示例使用本地素材，不依赖指定 CDN 或图表库 |
 | editorial-magazine | Python 3.10+、其 [requirements.txt](skills/editorial-magazine/requirements.txt) 中的依赖，以及用于导出 PNG 的 Chromium/Chrome；字体从 CDN 加载，支持系统回退 |
+| self-media-note-maker | Python 3.10+、[Playwright 与 Pillow](skills/self-media-note-maker/requirements.txt)，以及用于 PNG 导出的 Chromium/Chrome；搜图、生图与抠图由宿主提供 |
 | life-chronicle | Python 3.10+、其 [requirements.txt](skills/life-chronicle/requirements.txt) 中的依赖，以及用于导出 PNG 的 Chromium/Chrome；固定版本的 VInfo 与字体 CDN，详见[环境说明](skills/life-chronicle/references/environment.md) |
 | person-poster | Python 3.10+、Pillow、Python Playwright/Chromium；公开 VChart 2.1.7 CDN 或有来源记录的同版本本地副本，见 [requirements.txt](skills/person-poster/scripts/requirements.txt) 和含 POSIX/PowerShell 安装及能力边界的[环境说明](skills/person-poster/references/environment.md) |
 
@@ -177,6 +182,7 @@ npx skills add ./skills/chart-storytelling
 npx skills add ./skills/creative-data-storytelling
 npx skills add ./skills/unit-data-storytelling
 npx skills add ./skills/editorial-magazine
+npx skills add ./skills/self-media-note-maker
 npx skills add ./skills/life-chronicle
 npx skills add ./skills/person-poster
 ```
@@ -199,7 +205,7 @@ uv run ruff check skills tests
 
 在 Codex、Claude Code 等 Agent 中运行[固定任务](cases/README.md)，或使用自己的提示词和数据。产物、截图与日志保存在已忽略的本地工作目录中，具体见[本地调试指南](docs/debugging.md)。Agent 任务不在 CI 中运行。
 
-固定任务目前覆盖 chart-storytelling 和 person-poster。浏览器 smoke 覆盖故事、Web-PPT 和人物海报，详细用例见[浏览器测试指南](tests/browser/cases/README.zh-CN.md)。editorial-magazine、life-chronicle 和 chart-assistant 已有脚本回归，本仓库尚未提供固定 Agent 任务或真实宿主浏览器 smoke。creative-data-storytelling 已有运行模块、预览工具和独立复制安装的确定性回归；随附机制演示作为实现参考，固定 Agent 任务及自动化浏览器 smoke 尚未纳入本仓库。
+固定任务目前覆盖 chart-storytelling 和 person-poster。浏览器 smoke 覆盖故事、Web-PPT 和人物海报，详细用例见[浏览器测试指南](tests/browser/cases/README.zh-CN.md)。editorial-magazine、life-chronicle 和 chart-assistant 已有脚本回归，本仓库尚未提供固定 Agent 任务或真实宿主浏览器 smoke。creative-data-storytelling 已有运行模块、预览工具和独立复制安装的确定性回归；随附机制演示作为实现参考，固定 Agent 任务及自动化浏览器 smoke 尚未纳入本仓库。 self-media-note-maker 已有场景路由、原稿交付、美食 HTML 与离线手写 HTML 的独立复制安装检查；尚无固定 Agent 任务与自动化浏览器 smoke。
 
 生成结果仍需检查数据准确性、可读性和交互。自动化测试通过不代表 Agent 生成的作品质量合格。Person Poster 的测试结果及待解决问题见[验证记录](docs/validation/person-poster-2026-10-28.md)。
 

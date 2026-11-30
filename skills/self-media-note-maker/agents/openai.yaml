@@ -1,0 +1,4 @@
+interface:
+  display_name: "自媒体爆款图文笔记"
+  short_description: "根据主题制作穿搭、旅行、美食与情感笔记，包含文案、逐页脚本和组图HTML"
+  default_prompt: "使用 $self-media-note-maker 根据我的主题或素材选择合适场景，完成文案、逐页脚本和图文。"

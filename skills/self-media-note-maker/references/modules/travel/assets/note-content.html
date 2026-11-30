@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>小红书笔记预览</title>
+<style>
+:root { color-scheme: light; --ink:#252326; --muted:#666164; --line:#eee9eb; --red:#ff2442; --red-text:#bb1634; --topic:#13386c; --wash:#fff0f2; --matte:#f6f4f5; --top-height:48px; }
+* { box-sizing:border-box }
+body { margin:0; background:#fff; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif }
+button { font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent }
+button:disabled { cursor:default }
+button:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--red); outline-offset:-2px }
+[hidden] { display:none!important }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:var(--top-height); padding:0 24px; border-bottom:1px solid var(--line) }
+.top h1 { font-size:14px; margin:0; white-space:nowrap; font-weight:730 }
+.sheet { display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); grid-template-rows:auto minmax(0,1fr); grid-template-areas:"gallery author" "gallery copy"; height:calc(100dvh - var(--top-height)); min-height:0 }
+.gallery { grid-area:gallery; min-width:0; min-height:0; display:flex; flex-direction:column; background:var(--matte); border-right:1px solid var(--line) }
+.author { grid-area:author; display:flex; align-items:center; gap:12px; padding:19px 30px; min-width:0; border-bottom:1px solid var(--line) }
+.avatar { display:grid; place-items:center; width:36px; height:36px; flex:none; border-radius:10px; color:var(--red-text); background:#ffe4e9; font-size:17px; font-weight:740 }
+.profile { font-size:15px; font-weight:680 }
+.stage { display:grid; place-items:center; position:relative; flex:1; min-height:0; min-width:0; overflow:hidden; touch-action:pan-y pinch-zoom }
+.expand { display:block; width:100%; height:100%; min-height:0; border:0; background:none; padding:0; cursor:zoom-in }
+.expand img { display:block; width:100%; height:100%; object-fit:contain }
+.stage .page-arrow { position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #f1d8de; border-radius:9px; background:#fff; color:var(--red-text); box-shadow:0 2px 12px #31262a26 }
+.page-arrow svg { width:19px; height:19px }
+.stage .page-arrow:hover:enabled { background:var(--wash) }
+.page-arrow-prev { left:12px }
+.page-arrow-next { right:12px }
+.download-controls { position:absolute; right:13px; bottom:13px; display:flex; background:white; border:1px solid #f1d8de; border-radius:9px; box-shadow:0 2px 12px #31262a26 }
+.download-controls button,.download-controls summary { min-height:42px; border:0; background:transparent; color:var(--red-text) }
+.download-controls .download-current { display:grid; place-items:center; width:44px; padding:0; border-radius:8px 0 0 8px }
+.download-current svg,.download-options svg { width:19px; height:19px; display:block }
+.download-options summary { display:grid; place-items:center; width:32px; border-left:1px solid var(--line); border-radius:0 8px 8px 0; list-style:none; cursor:pointer }
+.download-options summary::-webkit-details-marker { display:none }
+.download-options summary svg { width:14px; height:14px }
+.download-options summary:focus-visible { outline:2px solid var(--red); outline-offset:-2px }
+.download-options button { position:absolute; bottom:calc(100% + 7px); right:0; padding:0 12px; border:1px solid #f1d8de; border-radius:8px; box-shadow:0 2px 12px #31262a26; background:white; white-space:nowrap; font-size:13px; font-weight:670 }
+.download-controls button:hover,.download-controls summary:hover,.download-options[open] summary { background:var(--wash) }
+.gallery-foot { display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,2fr) minmax(max-content,1fr); align-items:center; gap:8px; padding:0 14px; min-height:46px; background:#faf8f9; border-top:1px solid var(--line) }
+.counter { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap }
+.arrow { width:40px; height:44px; border:0; background:transparent; color:var(--red-text); font-size:24px; line-height:1 }
+.arrow:disabled { opacity:.32 }
+.thumbs { display:flex; justify-content:safe center; overflow:auto; scrollbar-width:none }
+.thumb { display:grid; place-items:center; padding:0; border:0; height:44px; min-width:18px; background:transparent }
+.thumb::before { content:""; width:7px; height:7px; border-radius:2px; background:#bdb5b9 }
+.thumb[aria-current="true"]::before { background:var(--red); width:11px }
+.copy-panel { grid-area:copy; min-width:0; min-height:0; display:flex; flex-direction:column }
+.note { flex:1; min-height:0; overflow:auto; padding:25px 30px 30px; scrollbar-width:thin; scrollbar-color:#d7cdd1 transparent }
+.title-line { display:flex; align-items:baseline; gap:10px; margin-bottom:12px }
+.copy-title { margin:0; min-width:0; font-size:clamp(21px,1.7vw,28px); line-height:1.42; font-weight:760; overflow-wrap:anywhere }
+.body-text { white-space:pre-wrap; font-size:16px; line-height:1.8; overflow-wrap:anywhere; margin:0 }
+.tags { display:flex; flex-wrap:wrap; gap:4px 12px; padding:0; margin:17px 0 0; list-style:none; color:var(--topic); font-size:15px; line-height:1.6 }
+.tags li { max-width:100%; overflow-wrap:anywhere }
+.copy-button { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:5px; min-inline-size:88px; min-height:32px; padding:2px 10px; border:0; border-radius:999px; background:#f5f3f4; color:#60575c; font-size:12px; font-weight:650; white-space:nowrap; vertical-align:middle; user-select:none }
+.copy-button svg { display:block; flex:none; width:14px; height:14px }
+.copy-button:hover,.copy-button[data-copied] { color:var(--red-text); background:var(--wash) }
+.copy-button:active { background:#ffe2e8 }
+.copy-button:focus-visible { outline-offset:2px }
+.copy-button .copy-done,.copy-button[data-copied] .copy-idle { display:none }
+.copy-button[data-copied] .copy-done { display:revert }
+.body-text .copy-button { margin-inline-start:10px }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.minor { min-height:42px; padding:0 12px; border:1px solid #f3c7d0; border-radius:8px; background:var(--wash); color:var(--red-text); font-weight:680; font-size:13px; white-space:nowrap }
+.minor:hover { background:#ffe2e8 }
+.toast { position:fixed; z-index:5; left:50%; bottom:23px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); padding:10px 14px; border-radius:8px; background:#30262a; color:white; font-size:13px; text-align:center }
+.manual { width:min(510px,calc(100% - 28px)); padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink) }
+.manual::backdrop { background:#26212677 }
+.manual label { display:block; font-weight:700; margin-bottom:10px }
+.manual textarea { width:100%; min-height:180px; padding:10px; border:1px solid var(--line); font:inherit; line-height:1.5; resize:vertical }
+.manual form { text-align:right; margin-top:10px }
+body:has(.viewer[open]) { overflow:hidden }
+.viewer { margin:0; padding:0; border:0; width:100%; max-width:none; height:100dvh; max-height:none; background:#191719; color:white }
+.viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+.viewer-bar { display:flex; justify-content:space-between; align-items:center; min-height:48px; padding:env(safe-area-inset-top) 16px 0; font-size:13px }
+.viewer-bar .minor { border-color:#574c51; background:#332c30; color:white; min-height:36px }
+.viewer-stage { display:grid; place-items:center; overflow:hidden; min-height:0; touch-action:pan-y pinch-zoom }
+.viewer-stage img { display:block; width:100%; height:100%; min-height:0; object-fit:contain }
+.viewer-foot { display:flex; justify-content:center; gap:13px; align-items:center; padding-bottom:env(safe-area-inset-bottom) }
+.viewer-foot .arrow,.viewer-foot .counter { color:white }
+@media(max-width:960px) {
+  .author,.note { padding-inline:21px }
+}
+@media(max-width:720px) {
+  .top { padding:env(safe-area-inset-top) 14px 0; gap:6px }
+  .top h1 { font-size:13px }
+  .sheet { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; grid-template-areas:"author" "gallery" "copy"; height:auto; padding-bottom:env(safe-area-inset-bottom) }
+  .author { min-height:58px; padding:10px 16px; gap:9px; border-bottom:0 }
+  .avatar { height:34px; width:34px; font-size:16px }
+  .profile { font-size:14px }
+  .gallery { border-right:0 }
+  .stage { height:auto; width:100%; aspect-ratio:var(--image-ratio,3 / 4); max-height:calc(100svh - 180px) }
+  .stage .page-arrow { width:36px }
+  .page-arrow-prev { left:8px }
+  .page-arrow-next { right:8px }
+  .gallery-foot { padding-inline:16px; min-height:44px; border-top:0; background:white }
+  .note { padding:4px 16px 22px; overflow:visible }
+  .copy-title { font-size:20px }
+  .body-text { font-size:16px; line-height:1.75 }
+  .toast { bottom:calc(22px + env(safe-area-inset-bottom)) }
+}
+@media(max-width:360px) {
+  .top { padding-inline:10px }
+  .thumb { min-width:15px }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>笔记预览</h1>
+</header>
+<main class="sheet">
+  <header class="author">
+    <span class="avatar" id="profile-initial" aria-hidden="true"></span>
+    <span class="profile" id="profile-name"></span>
+  </header>
+  <section class="gallery" aria-label="笔记图片">
+    <div class="stage" id="stage" role="group" aria-label="组图预览，支持左右滑动或方向键翻页">
+      <button class="expand" id="expand" type="button" aria-label="全屏看图" title="全屏看图">
+        <img id="hero" alt="" draggable="false">
+      </button>
+      <button class="arrow page-arrow page-arrow-prev" id="prev" type="button" aria-label="上一张" title="上一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button class="arrow page-arrow page-arrow-next" id="next" type="button" aria-label="下一张" title="下一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <div class="download-controls" id="download-controls" role="group" aria-label="图片下载">
+        <button class="download-current" id="download-one" type="button" aria-label="下载本张" title="下载本张">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+        </button>
+        <details class="download-options" id="download-options">
+          <summary id="download-toggle" aria-label="更多下载选项" title="更多下载选项">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </summary>
+          <button id="download-all" type="button">下载整组 ZIP</button>
+        </details>
+      </div>
+    </div>
+    <div class="gallery-foot">
+      <output class="counter" id="count" aria-live="polite"></output>
+      <div class="thumbs" id="thumbs" aria-label="选择图片"></div>
+    </div>
+  </section>
+  <section class="copy-panel" aria-label="发帖文案">
+    <article class="note" id="note">
+      <div class="title-line">
+        <h2 class="copy-title" id="title"></h2>
+        <button class="copy-button" id="copy-title" type="button" aria-label="复制标题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-idle"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g><path class="copy-done" d="m5 12 4 4L19 6"/></svg><span class="copy-idle">复制标题</span><span class="copy-done" aria-hidden="true">已复制</span></button>
+      </div>
+      <p class="body-text" id="body"><span id="body-opening"></span><wbr><button class="copy-button" id="copy-body" type="button" aria-label="复制文案" title="复制正文和话题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="copy-idle"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g><path class="copy-done" d="m5 12 4 4L19 6"/></svg><span class="copy-idle">复制文案</span><span class="copy-done" aria-hidden="true">已复制</span></button><span id="body-rest"></span></p>
+      <ul class="tags" id="tags" aria-label="话题"></ul>
+    </article>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="sr-only" id="copy-status" role="status"></div>
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-label">
+  <header class="viewer-bar">
+    <strong id="viewer-label">图片预览</strong>
+    <form method="dialog"><button class="minor" id="viewer-close" type="submit" autofocus>关闭</button></form>
+  </header>
+  <div class="viewer-stage" id="viewer-stage">
+    <img id="viewer-image" alt="" draggable="false">
+  </div>
+  <footer class="viewer-foot">
+    <button class="arrow" id="viewer-prev" type="button" aria-label="上一张">‹</button>
+    <output class="counter" id="viewer-count" aria-live="polite"></output>
+    <button class="arrow" id="viewer-next" type="button" aria-label="下一张">›</button>
+  </footer>
+</dialog>
+<dialog class="manual" id="manual">
+  <label for="manual-text">请长按或选中文案复制</label>
+  <textarea id="manual-text" readonly></textarea>
+  <form method="dialog"><button class="minor" type="submit">关闭</button></form>
+</dialog>
+<script id="note-data" type="application/json">__INNER_NOTE_DATA__</script>
+<script>
+'use strict';
+const note = JSON.parse(document.getElementById('note-data').textContent);
+const el = (id) => document.getElementById(id);
+const gallery = el('stage');
+const thumbs = el('thumbs');
+let page = 0;
+let timer;
+const viewer = el('viewer');
+const hero = el('hero');
+const downloadOptions = el('download-options');
+const downloadToggle = el('download-toggle');
+const copyTitle = el('copy-title');
+const copyBody = el('copy-body');
+const copyStatus = el('copy-status');
+const copyTimers = new WeakMap();
+let lastSwipe = -Infinity;
+const pngName = (index) => String(index + 1).padStart(2,'0') + '.png';
+const imageUrl = (index) => 'data:image/png;base64,' + note.images[index];
+
+function announce(text) {
+  const toast = el('toast');
+  clearTimeout(timer);
+  toast.textContent = text;
+  toast.hidden = false;
+  timer = setTimeout(() => { toast.hidden = true; }, 2400);
+}
+function setPage(index, { reveal = true } = {}) {
+  const total = note.images.length;
+  page = Math.max(0, Math.min(index, total - 1));
+  el('hero').src = imageUrl(page);
+  el('hero').alt = (note.title || note.label + '图文') + ' · 第 ' + (page + 1) + ' 张';
+  el('count').textContent = (page + 1) + ' / ' + total;
+  el('prev').disabled = page === 0;
+  el('next').disabled = page === total - 1;
+  if (viewer.open) updateViewer();
+  [...thumbs.children].forEach((button, i) => button.setAttribute('aria-current', String(i === page)));
+  if (reveal) {
+    const active = thumbs.children[page];
+    const left = active.getBoundingClientRect().left - thumbs.getBoundingClientRect().left;
+    if (left < 0) thumbs.scrollLeft += left - 3;
+    else if (left + active.offsetWidth > thumbs.clientWidth) thumbs.scrollLeft += left + active.offsetWidth - thumbs.clientWidth + 3;
+  }
+}
+function showNote() {
+  const previewTitle = note.label + '图文预览';
+  document.title = note.title ? note.title + ' · ' + previewTitle : previewTitle;
+  el('profile-name').textContent = previewTitle;
+  el('profile-initial').textContent = note.label[0];
+  el('title').textContent = note.title;
+  el('title').parentElement.hidden = !note.title;
+  el('body').hidden = !note.body && !note.tags.length;
+  const firstBreak = note.body.indexOf('\n');
+  const openingEnd = firstBreak === -1 ? note.body.length : firstBreak;
+  el('body-opening').textContent = note.body.slice(0, openingEnd);
+  el('body-rest').textContent = note.body.slice(openingEnd);
+  el('tags').replaceChildren(...note.tags.map((tag) => {
+    const item = document.createElement('li');
+    item.textContent = '#' + tag;
+    return item;
+  }));
+  el('tags').hidden = !note.tags.length;
+  thumbs.replaceChildren(...note.images.map((_, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'thumb';
+    button.setAttribute('aria-label','查看第 ' + (i + 1) + ' 张');
+    button.addEventListener('click', () => setPage(i));
+    return button;
+  }));
+  thumbs.scrollLeft = 0;
+  setPage(0, { reveal: false });
+}
+function updateViewer() {
+  el('viewer-image').src = hero.src;
+  el('viewer-image').alt = hero.alt;
+  el('viewer-count').textContent = el('count').textContent;
+  el('viewer-prev').disabled = page === 0;
+  el('viewer-next').disabled = page === note.images.length - 1;
+}
+function openViewer() {
+  if (viewer.open) return;
+  updateViewer();
+  viewer.showModal();
+}
+hero.addEventListener('load', () => {
+  gallery.style.setProperty('--image-ratio', hero.naturalWidth + ' / ' + hero.naturalHeight);
+});
+el('expand').addEventListener('click', (event) => {
+  if (event.detail === 0 || performance.now() - lastSwipe >= 350) openViewer();
+});
+document.addEventListener('click', (event) => {
+  if (downloadOptions.open && !downloadOptions.contains(event.target)) downloadOptions.open = false;
+});
+downloadOptions.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && downloadOptions.open) {
+    downloadOptions.open = false;
+    downloadToggle.focus();
+  }
+});
+viewer.addEventListener('close', () => el('expand').focus({ preventScroll:true }));
+for (const id of ['prev', 'viewer-prev']) el(id).addEventListener('click', () => setPage(page - 1));
+for (const id of ['next', 'viewer-next']) el(id).addEventListener('click', () => setPage(page + 1));
+
+function handlePageKeys(event) {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  setPage(page + (event.key === 'ArrowLeft' ? -1 : 1));
+}
+gallery.addEventListener('keydown', handlePageKeys);
+viewer.addEventListener('keydown', handlePageKeys);
+function enableSwipe(surface) {
+  let origin;
+  surface.addEventListener('touchstart', (event) => {
+    origin = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive:true });
+  surface.addEventListener('touchend', (event) => {
+    if (!origin) return;
+    const point = event.changedTouches[0];
+    const dx = point.clientX - origin.clientX;
+    const dy = point.clientY - origin.clientY;
+    origin = null;
+    if (Math.abs(dx) <= 42 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
+    lastSwipe = performance.now();
+    setPage(page + (dx < 0 ? 1 : -1));
+  }, { passive:true });
+  surface.addEventListener('touchcancel', () => { origin = null; }, { passive:true });
+}
+enableSwipe(el('expand'));
+enableSwipe(el('viewer-stage'));
+
+function bodyWithTags(post) {
+  const tags = post.tags.map((tag) => '#' + tag).join(' ');
+  return [post.body, tags].filter(Boolean).join('\n\n');
+}
+function resetCopyFeedback(button) {
+  clearTimeout(copyTimers.get(button));
+  copyTimers.delete(button);
+  delete button.dataset.copied;
+}
+async function copy(text, button, message) {
+  copyStatus.textContent = '';
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const focus = document.activeElement;
+    const scratch = document.createElement('textarea');
+    scratch.value = text;
+    scratch.readOnly = true;
+    Object.assign(scratch.style, { position:'fixed', top:'0', left:'0', opacity:'0', fontSize:'16px' });
+    document.body.append(scratch);
+    scratch.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* browser copy unavailable */ }
+    scratch.remove();
+    focus?.focus({ preventScroll:true });
+    if (!copied) {
+      el('manual-text').value = text;
+      el('manual').showModal();
+      el('manual-text').select();
+      return;
+    }
+  }
+  resetCopyFeedback(button);
+  button.dataset.copied = 'true';
+  copyStatus.textContent = message;
+  copyTimers.set(button, setTimeout(() => resetCopyFeedback(button), 1600));
+}
+copyTitle.addEventListener('click', () => copy(note.title, copyTitle, '已复制标题'));
+copyBody.addEventListener('click', () => copy(bodyWithTags(note), copyBody, '已复制正文和话题'));
+
+const crcTable = Uint32Array.from({length:256}, (_, value) => {
+  for (let i = 0; i < 8; ++i) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  return value;
+});
+function bytes64(data) {
+  const raw = atob(data);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+function zipPngs(images) {
+  const entries = [];
+  const directory = [];
+  const encoder = new TextEncoder();
+  let offset = 0;
+  let directoryLength = 0;
+  images.forEach((image, index) => {
+    const filename = encoder.encode(pngName(index));
+    const bytes = bytes64(image);
+    let crc = 0xffffffff;
+    for (const byte of bytes) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 255];
+    crc ^= 0xffffffff;
+    const local = new DataView(new ArrayBuffer(30));
+    const central = new DataView(new ArrayBuffer(46));
+    local.setUint32(0, 0x04034b50, true);
+    central.setUint32(0, 0x02014b50, true);
+    central.setUint16(4, 20, true);
+    for (const [header, shift] of [[local, 0], [central, 2]]) {
+      header.setUint16(4 + shift, 20, true);
+      header.setUint16(12 + shift, 0x21, true);
+      header.setUint32(14 + shift, crc, true);
+      header.setUint32(18 + shift, bytes.length, true);
+      header.setUint32(22 + shift, bytes.length, true);
+      header.setUint16(26 + shift, filename.length, true);
+    }
+    central.setUint32(42, offset, true);
+    entries.push(local.buffer, filename, bytes);
+    directory.push(central.buffer, filename);
+    offset += local.byteLength + filename.length + bytes.length;
+    directoryLength += central.byteLength + filename.length;
+  });
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, images.length, true);
+  end.setUint16(10, images.length, true);
+  end.setUint32(12, directoryLength, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...entries, ...directory, end.buffer], {type:'application/zip'});
+}
+function download(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+el('download-one').addEventListener('click', () => {
+  download(new Blob([bytes64(note.images[page])], {type:'image/png'}), pngName(page));
+  announce('已请求下载第 ' + (page + 1) + ' 张图片');
+});
+el('download-all').addEventListener('click', () => {
+  downloadOptions.open = false;
+  downloadToggle.focus({ preventScroll:true });
+  download(zipPngs(note.images), note.label + '笔记图片.zip');
+  announce('已请求下载本组图片');
+});
+showNote();
+</script>
+</body>
+</html>
