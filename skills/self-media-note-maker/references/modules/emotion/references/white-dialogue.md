@@ -19,10 +19,10 @@
 
     python3 scripts/build.py --data /path/to/note.json --assets /path/to/illustrations --out /path/to/new-delivery
 
-省略 --assets 时，插画路径相对于 JSON。复现随包范例时使用 --data assets/white-dialogue/example.json。请使用新的交付目录。完整构建生成 index.html、artwork.html、可离线编辑的 editable.html、content.json、post.txt、pages/ 和 images.zip。纯 HTML 模式不生成依赖 PNG 的索引。
+省略 --assets 时，插画路径相对于 JSON。样例 JSON 只示范内容结构，不附带插画；先按其中的 assets.alt 准备本次插画，将 src 指向真实文件，再构建。请使用新的交付目录。完整构建生成 index.html、artwork.html、可离线编辑的 editable.html、content.json、post.txt、pages/ 和 images.zip。纯 HTML 模式不生成依赖 PNG 的索引。
 
 **继续编辑**：在 editable.html 中点文字修改、双击插画替换；保存 HTML 后可用 scripts/export.py --html <编辑稿> --out <新目录>/pages 重新截图打包。需要更新整套交付时，在编辑器导出 JSON，按上面的命令重建。插画是独立资源；对白和框线不烘焙进图片。
 
-字体为 LXGW WenKai，随包保留 SIL Open Font License。例图为原创生成的虚构情境插画。
+字体优先 LXGW WenKai，采用 CDN → 可选本地 WOFF2 → 系统栈；不分发字体二进制。文字样例描述虚构情境，插画由本次制作。详见[字体协议](../../../fonts.md)。
 
 仅需标题的封面，使用 type 为 resonance、variant 为 text，填写 title 即可。文字摘录可在任意位置插入或重复。text 保留主动换行，source 只在有出处时填写，image 引用适合这一页的素材。

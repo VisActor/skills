@@ -8,12 +8,15 @@ import json
 import mimetypes
 import re
 import shutil
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
 import backgrounds
 import paper_handwriting
 import warm_picturebook
 import white_dialogue
+from font_resources import bootstrap
 from text_pages import TEXT_LIMITS, fields_for, is_text_cover, text_body
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -47,13 +50,17 @@ def check(data, assets_dir, layout):
             if "image" in key:
                 asset = data.get("assets", {}).get(value)
                 if not asset:
-                    raise ValueError(f"第{i + 1}页缺少插画：{value}")
+                    raise ValueError(
+                        f"第{i + 1}页缺少插画：{value}。请按本页画面准备真实素材；示例 JSON 不附带插画。"
+                    )
                 if asset["src"].startswith("data:"):
                     if not re.match(r"^data:image/(png|jpeg|webp);base64,", asset["src"]):
                         raise ValueError("内嵌插画需为 PNG、JPEG 或 WebP。")
                     base64.b64decode(asset["src"].split(",", 1)[1], validate=True)
                 elif not (assets_dir / asset["src"]).is_file():
-                    raise ValueError(f"第{i + 1}页缺少插画：{value}")
+                    raise ValueError(
+                        f"第{i + 1}页缺少插画：{value}。请按本页画面准备真实素材；示例 JSON 不附带插画。"
+                    )
             elif len(value.replace("\n", "")) > limits[key]:
                 raise ValueError(f"第{i + 1}页{key}超过{limits[key]}字，请拆句或另加一页。")
 
@@ -118,7 +125,7 @@ def pages_html(data, layout):
     return "\n".join(sections)
 
 
-def document(data, css, layout, editable=False):
+def document(data, css, layout, editable=False, font_script=""):
     edit_hint = "点击文字编辑" + (" · 双击图片替换" if data["assets"] else "")
     toolbar = (
         f'<nav class="editor-tools"><strong>{layout.LABEL}</strong><small>{edit_hint}</small><button id="save-html">保存 HTML</button><button id="save-json">导出内容 JSON</button><button id="export-tip">如何导出图片</button></nav>'
@@ -153,6 +160,7 @@ def document(data, css, layout, editable=False):
         + toolbar
         + pages_html(visual, layout)
         + script
+        + font_script
         + fit_script
         + "</body></html>"
     )
@@ -198,7 +206,19 @@ def gallery(data, layout, style_dir):
     )
 
 
-def build(data_path, assets_dir, out, render=True, browser=None, offline=False, *, new_post=False):
+def build(
+    data_path,
+    assets_dir,
+    out,
+    render=True,
+    browser=None,
+    offline=False,
+    *,
+    new_post=False,
+    font_assets=None,
+    font_mode="auto",
+    font_timeout=20,
+):
     data = json.loads(data_path.read_text(encoding="utf-8"))
     if new_post and not data.get("style"):
         raise ValueError(f"新作品须按内容和素材明确选择 style：{', '.join(STYLES)}。")
@@ -250,21 +270,29 @@ def build(data_path, assets_dir, out, render=True, browser=None, offline=False, 
     if any(uses_text_layout(p, layout) for p in data["pages"]):
         css = (ASSETS / "text-pages/layout.css").read_text() + "\n" + css
     if layout is paper_handwriting:
-        resources = [style_dir / "LongCang.woff2", style_dir / "paper.webp"]
+        resources = [style_dir / "paper.webp"]
         license_file = style_dir / "LongCang-OFL.txt"
     else:
-        resources = [ASSETS / "white-dialogue/WenKai.woff2"]
+        resources = []
         license_file = ASSETS / "white-dialogue/WenKai-OFL.txt"
     for resource in [*resources, license_file]:
         shutil.copy2(resource, images / resource.name)
-    (out / "artwork.html").write_text(document(data, css, layout))
+    family = "Long Cang" if layout is paper_handwriting else "LXGW WenKai"
+    font_script = bootstrap(
+        [family],
+        font_assets,
+        "offline" if offline else font_mode,
+        font_timeout,
+        {family: license_file.read_text(encoding="utf-8")},
+    )
+    (out / "artwork.html").write_text(document(data, css, layout, font_script=font_script))
     inline = copy.deepcopy(data)
     for asset in inline["assets"].values():
         asset["src"] = uri(out / asset["src"])
     inline_css = css
     for resource in resources:
         inline_css = inline_css.replace("assets/" + resource.name, uri(images / resource.name))
-    embedded = document(inline, inline_css, layout, editable=True)
+    embedded = document(inline, inline_css, layout, editable=True, font_script=font_script)
     license_text = html.escape(license_file.read_text())
     (out / "editable.html").write_text(
         embedded.replace("</body>", f'<template id="font-license">{license_text}</template></body>')
@@ -283,6 +311,19 @@ def build(data_path, assets_dir, out, render=True, browser=None, offline=False, 
         from export import export
 
         report = export(out / "artwork.html", out / "pages", browser)
+        frozen = (out / "artwork.html").read_text(encoding="utf-8")
+        resolved = "".join(re.findall(r'<style data-note-fonts="[^"]*">.*?</style>', frozen, re.S))
+        status = (
+            '<meta name="note-font-status" content="'
+            + html.escape(json.dumps(report["fontResolution"], ensure_ascii=False), quote=True)
+            + '">'
+        )
+        editable_path = out / "editable.html"
+        editable = re.sub(
+            r"<script data-note-font-loader>.*?</script>", "", editable_path.read_text(), flags=re.S
+        )
+        editable_path.write_text(editable.replace("</head>", resolved + status + "</head>"))
+        (out / "render-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
         from publish_images import publish
 
         publish(
@@ -309,6 +350,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--new-post", action="store_true", help="新作必须明确选择 style；省略风格仅供旧工程重导。"
     )
+    parser.add_argument("--font-mode", choices=["auto", "offline", "system"], default="auto")
+    parser.add_argument(
+        "--font-assets", type=Path, help="本次可选字体目录，含 fonts.json 和授权 WOFF2"
+    )
+    parser.add_argument("--font-timeout", type=float, default=20)
     args = parser.parse_args()
     build(
         args.data,
@@ -318,4 +364,7 @@ if __name__ == "__main__":
         args.browser,
         args.offline,
         new_post=args.new_post,
+        font_assets=args.font_assets,
+        font_mode=args.font_mode,
+        font_timeout=args.font_timeout,
     )

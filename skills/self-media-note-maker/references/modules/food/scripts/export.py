@@ -6,14 +6,18 @@ import hashlib
 import html
 import json
 import os
+import sys
 import threading
 import zipfile
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
 from urllib.parse import quote
 
+from font_resources import freeze
 from playwright.sync_api import sync_playwright
 
 
@@ -69,13 +73,10 @@ def export(out, *, review_materials=False):
             if not file.is_relative_to(out.resolve()) or file.suffix != ".html":
                 raise ValueError("Page file must be generated HTML inside output directory")
             page.goto(origin + quote(p["file"]), wait_until="load")
-            if style == "illustrated-recipe":
-                loaded = page.evaluate(
-                    "async()=>[...(await document.fonts.load('32px RecipeHand','番茄炒蛋'))].length"
-                )
-                if not loaded:
-                    raise ValueError("Illustrated recipe font did not load")
+            font_resolution = freeze(page)
             state = cream_state(page)
+            state["fontResolution"] = font_resolution
+            file.write_text(page.content(), encoding="utf-8")
             if state["size"] != [1080, 1440]:
                 raise ValueError("Unexpected page dimensions")
             if state["bad"]:
@@ -91,7 +92,9 @@ def export(out, *, review_materials=False):
         browser.close()
     font_strategy = "system Chinese serif + sans; awaited fonts and image decode"
     if style == "illustrated-recipe":
-        font_strategy = "bundled RecipeHand (WenKai, OFL); awaited actual load and image decode"
+        font_strategy = (
+            "CDN -> optional local WOFF2 -> system fallback; resolved before layout, frozen in HTML"
+        )
     (out / "render-report.json").write_text(
         json.dumps(
             {"size": [1080, 1440], "style": style, "pages": results, "fontStrategy": font_strategy},

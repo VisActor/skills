@@ -1,7 +1,6 @@
-@font-face{font-family:WenKai;src:url('assets/WenKai.woff2') format('woff2');font-display:block}
 :root{--paper:#f6eedf;--olive:#343a25;--clay:#82452d}
 *{box-sizing:border-box}body{margin:0;background:#e8e1d4;color:var(--olive)}
-.page{width:1080px;height:1440px;position:relative;overflow:hidden;isolation:isolate;background:var(--paper);margin:24px auto;font:42px/1.58 WenKai,'Kaiti SC',serif}
+.page{width:1080px;height:1440px;position:relative;overflow:hidden;isolation:isolate;background:var(--paper);margin:24px auto;font:42px/1.58 "LXGW WenKai",'Kaiti SC',serif}
 .page *{margin:0}.art{position:absolute;display:block;object-fit:cover}.words{position:absolute;z-index:1;font-weight:400;white-space:pre-line;overflow-wrap:break-word}
 .scene-art{inset:0;width:100%;height:100%}.title{line-height:1.3;letter-spacing:-.035em}.caption{color:#554c34}
 .resonance .title{left:82px;top:92px;width:735px;font-size:83px}.resonance .caption{left:87px;top:374px;width:515px;font-size:39px;line-height:1.68}

@@ -1,10 +1,9 @@
-@font-face {font-family:LongCang;src:url('assets/LongCang.woff2') format('woff2');font-display:block}
 * {box-sizing:border-box}
 body {margin:0;background:#e9e3d7;color:#35261b}
 .page {
   position:relative; isolation:isolate; overflow:hidden; width:1080px; height:1440px; margin:24px auto;
   background:radial-gradient(ellipse at 46% 41%,#ffeac626 0%,#7d552219 100%),url('assets/paper.webp') repeat;
-  font-family:LongCang,'Kaiti SC',cursive;
+  font-family:"Long Cang",'Kaiti SC',cursive;
 }
 .page.text-page { --ideal:88px; --leading:1.64; --tracking:.005em; --text-inset:11% 12%; }
 .page.text-cover { --ideal:103px; --leading:1.35; --text-inset:13% 9%; text-align:center; }

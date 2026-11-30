@@ -20,23 +20,23 @@
   },
   "assets": {
     "waiting": {
-      "src": "example-art/01-waiting.png",
+      "src": "illustrations/01-waiting.png",
       "alt": "穿鼠尾草绿马甲的小兔坐着看手机，神情担忧"
     },
     "conversation": {
-      "src": "example-art/02-conversation.png",
+      "src": "illustrations/02-conversation.png",
       "alt": "小兔拿着手机，转向身旁正在回应的小黄鸟"
     },
     "burden": {
-      "src": "example-art/03-burden.png",
+      "src": "illustrations/03-burden.png",
       "alt": "同一只小兔背着一块大石头，表现自责带来的负担"
     },
     "reading": {
-      "src": "example-art/04-reading.png",
+      "src": "illustrations/04-reading.png",
       "alt": "小兔把手机放在旁边，坐在原来的凳子上看书"
     },
     "watering": {
-      "src": "example-art/05-watering.png",
+      "src": "illustrations/05-watering.png",
       "alt": "小兔拿起浇水壶照料植物，小黄鸟在旁边陪伴"
     }
   },

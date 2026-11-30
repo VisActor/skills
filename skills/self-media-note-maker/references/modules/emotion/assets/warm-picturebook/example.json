@@ -14,27 +14,27 @@
   },
   "assets": {
     "chair": {
-      "src": "example-art/01-chair.png",
+      "src": "illustrations/01-chair.png",
       "alt": "短发女子拉出木椅，桌上摆着一人份的面和筷子"
     },
     "counter": {
-      "src": "example-art/02-counter.png",
+      "src": "illustrations/02-counter.png",
       "alt": "她站在灶台前从锅里挑面，空碗还在旁边"
     },
     "seat": {
-      "src": "example-art/03-seat.png",
+      "src": "illustrations/03-seat.png",
       "alt": "她的椅子上堆着书、开衫和帆布包"
     },
     "crowded": {
-      "src": "example-art/04-crowded.png",
+      "src": "illustrations/04-crowded.png",
       "alt": "打开的电脑占着桌面中央，蓝边碗搁在右侧"
     },
     "cleared": {
-      "src": "example-art/05-cleared.png",
+      "src": "illustrations/05-cleared.png",
       "alt": "同一张桌子上，电脑已合起，面碗移到正中"
     },
     "supper": {
-      "src": "example-art/06-supper.png",
+      "src": "illustrations/06-supper.png",
       "alt": "她坐在木椅上，慢慢吃碗里的热面"
     }
   },

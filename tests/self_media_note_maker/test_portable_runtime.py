@@ -116,10 +116,11 @@ def test_food_html_copies_local_media_and_keeps_copy(installed, tmp_path, style)
     copied = list((output / "assets/photos").iterdir())
     assert len(copied) == 1 and copied[0].read_bytes() == (tmp_path / "fixture.png").read_bytes()
     if style == "illustrated-recipe":
-        assert (output / "assets/design/WenKai.woff2").stat().st_size > 0
+        assert not list(output.rglob("*.woff2"))
+        assert "note-font-config" in page
 
 
-def test_handwriting_html_builds_offline_with_bundled_font(installed, tmp_path):
+def test_handwriting_html_builds_offline_without_bundled_font(installed, tmp_path):
     module = installed / "references/modules/emotion"
     source = module / "assets/paper-handwriting/example.json"
     data = json.loads(source.read_text())
@@ -139,7 +140,6 @@ def test_handwriting_html_builds_offline_with_bundled_font(installed, tmp_path):
     assert result["post"]["body"] == data["post"]["body"]
     rendered = (output / "artwork.html").read_text()
     assert all(html.escape(line) in rendered for line in data["pages"][1]["text"].splitlines())
-    assert (output / "assets/LongCang.woff2").read_bytes() == (
-        module / "assets/paper-handwriting/LongCang.woff2"
-    ).read_bytes()
+    assert not list(output.rglob("*.woff2"))
+    assert '"mode": "offline"' in rendered
     assert "base64," in (output / "editable.html").read_text()

@@ -17,7 +17,7 @@
 
     python3 scripts/build.py --data assets/paper-handwriting/six-pages.json --out new-delivery
 
-备用纸纹为随包可平铺纹理，字体为手写字体 Long Cang，授权见 [SIL OFL](../assets/paper-handwriting/LongCang-OFL.txt)。[字体来源](https://github.com/google/fonts/tree/main/ofl/longcang)
+备用纸纹为随包可平铺纹理。手写字体 Long Cang 按 CDN → 可选本地 WOFF2 → 系统栈加载，不分发字体二进制；授权见 [SIL OFL](../assets/paper-handwriting/LongCang-OFL.txt)。[字体来源](https://github.com/google/fonts/tree/main/ofl/longcang)
 
 ## 按文案找背景
 

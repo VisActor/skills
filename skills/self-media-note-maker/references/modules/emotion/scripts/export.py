@@ -3,9 +3,13 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from font_resources import freeze
 from playwright.sync_api import sync_playwright
 
 
@@ -17,15 +21,15 @@ def export(html_path, out, browser_path):
         page = browser.new_page(viewport={"width": 1200, "height": 1600}, device_scale_factor=1)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(html_path.resolve().as_uri(), wait_until="networkidle")
+        page.goto(html_path.resolve().as_uri(), wait_until="domcontentloaded")
         page.add_style_tag(
             content=".editor-tools{display:none!important}.page{margin:0 auto 20px!important}"
         )
+        font_resolution = freeze(page)
+        page.evaluate("typeof fitTextPages === 'function' && fitTextPages()")
         page.evaluate("document.fonts.ready")
         page.locator("img").evaluate_all("(els)=>Promise.all(els.map(i=>i.decode()))")
-        font_loaded = page.evaluate(
-            """() => [...document.fonts].every(font => font.status === 'loaded')"""
-        )
+        font_loaded = bool(font_resolution) and all(r["status"] == "loaded" for r in font_resolution)
         if page.locator(".text-area[data-overflow]").count():
             raise ValueError("文字超出页面，请调整断行或拆页。")
         for i, el in enumerate(page.locator(".page").all(), 1):
@@ -40,9 +44,15 @@ def export(html_path, out, browser_path):
             }}""")
             el.screenshot(path=str(out / f"{i:02d}-{kind}.png"))
             report.append({"page": i, "type": kind, **metrics})
+        html_path.write_text(page.content(), encoding="utf-8")
         browser.close()
-    result = {"font_loaded": font_loaded, "js_errors": errors, "pages": report}
-    assert report and font_loaded and not errors
+    result = {
+        "font_loaded": font_loaded,
+        "fontResolution": font_resolution,
+        "js_errors": errors,
+        "pages": report,
+    }
+    assert report and not errors
     assert all(
         r["width"] == 1080
         and r["height"] == 1440

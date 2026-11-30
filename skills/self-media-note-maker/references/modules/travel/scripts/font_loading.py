@@ -1,4 +1,4 @@
-"""Resolve declared Noto fonts before layout, then freeze them into static HTML."""
+"""Resolve selected fonts before layout, then freeze them into static HTML."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ COLLECT = r"""families => {
     const css = getComputedStyle(el);
     if (css.display === 'none' || css.visibility === 'hidden') continue;
     const first = css.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
-    if (!families.includes(first)) continue;
+    if (/^(serif|sans-serif|monospace|system-ui|-apple-system|BlinkMacSystemFont|Arial|Arial Black|Arial Narrow|Georgia|PingFang SC|Heiti SC|Hiragino Sans GB|Microsoft YaHei|Songti SC|STSong|Kaiti SC|KaiTi|Hannotate SC)$/i.test(first)) continue;
     const key = first + '|' + css.fontWeight + '|' + css.fontStyle;
     if (!found.has(key)) found.set(key, {family:first,weight:css.fontWeight,style:css.fontStyle,text:''});
     found.get(key).text += node.textContent;
@@ -76,16 +76,24 @@ def covers(ranges, text):
 
 def css_face(face, data):
     # Only known font descriptors enter the document, never the downloaded stylesheet.
-    if face["family"] not in FAMILIES or not re.fullmatch(r"\d{1,4}(?: \d{1,4})?", face["weight"]):
+    if not re.fullmatch(r"[\w \-]{1,80}", face["family"]) or not re.fullmatch(
+        r"\d{1,4}(?: \d{1,4})?", face["weight"]
+    ):
         raise ValueError("Invalid font family/weight")
     if face["style"] not in ("normal", "italic", "oblique"):
         raise ValueError("Invalid font style")
     if face.get("unicodeRange") and not re.fullmatch(r"[Uu+0-9A-Fa-f?,\s-]+", face["unicodeRange"]):
         raise ValueError("Invalid unicode range")
-    if data[:4] != b"wOF2":
-        raise ValueError("Font response is not WOFF2")
+    formats = {
+        b"wOF2": ("font/woff2", "woff2"),
+        b"\x00\x01\x00\x00": ("font/ttf", "truetype"),
+        b"OTTO": ("font/otf", "opentype"),
+    }
+    if data[:4] not in formats:
+        raise ValueError("Font response is not a supported font")
+    mime, fmt = formats[data[:4]]
     source = base64.b64encode(data).decode("ascii")
-    rule = f'@font-face{{font-family:{json.dumps(face["family"])};font-weight:{face["weight"]};font-style:{face["style"]};font-display:block;src:url(data:font/woff2;base64,{source}) format("woff2");'
+    rule = f'@font-face{{font-family:{json.dumps(face["family"])};font-weight:{face["weight"]};font-style:{face["style"]};font-display:block;src:url(data:{mime};base64,{source}) format("{fmt}");'
     if face.get("unicodeRange"):
         rule += "unicode-range:" + face["unicodeRange"] + ";"
     return rule + "}"
@@ -187,15 +195,14 @@ def resolve_fonts(page, request, assets, mode="auto", timeout=20):
             'family => [...document.fonts].some(f => f.family.replace(/["\']/g, "") === family)',
             family,
         )
+        failures = []
         if existing:
             # Already embedded delivery or user-owned face: do not fetch duplicates.
-            page.evaluate(
-                'async runs => {for(const r of runs) await document.fonts.load(`${r.style} ${r.weight} 24px "${r.family}"`,r.text)}',
-                needed,
-            )
-            records.append({**base, "status": "loaded", "source": "existing-html"})
-            continue
-        failures = []
+            result = page.evaluate(INSTALL, {"css": "", "runs": needed, "timeout": 20000})
+            if result["ok"]:
+                records.append({**base, "status": "loaded", "source": "existing-html"})
+                continue
+            failures.append("existing-html: " + result["reason"])
         chosen = None
         if mode == "auto":
             weights = sorted({int(r["weight"]) for r in needed})
@@ -207,11 +214,24 @@ def resolve_fonts(page, request, assets, mode="auto", timeout=20):
                 if not faces:
                     raise ValueError("CDN returned no matching font faces")
                 require_weights(faces, needed)
-                license_text = (
+                license_path = (
                     Path(__file__).resolve().parent.parent
                     / "assets"
                     / (family.replace(" ", "") + "-OFL.txt")
-                ).read_text(encoding="utf-8")
+                )
+                licenses = page.evaluate(
+                    """()=>JSON.parse(document.querySelector('meta[name="comic-font-licenses"]')?.content||'{}')"""
+                )
+                license_text = (
+                    license_path.read_text(encoding="utf-8")
+                    if license_path.exists()
+                    else licenses.get(family)
+                    or next((f["license"] for f in local if f["family"] == family), None)
+                )
+                if not license_text:
+                    raise ValueError(
+                        "Selected font needs its license text in comic-font-licenses or fonts.json"
+                    )
                 cache, rules = {}, []
                 for face in faces:
                     match = re.search(r'url\(\s*["\']?([^\s)"\']+)', face["src"])
@@ -274,7 +294,69 @@ def resolve_fonts(page, request, assets, mode="auto", timeout=20):
         if chosen and failures:
             records[-1]["fallbackReason"] = "; ".join(failures)
     page.evaluate(
-        'records => {window.__MAGAZINE_FONTS__=records; const m=document.createElement("meta");m.name="magazine-font-status";m.content=JSON.stringify(records);document.head.appendChild(m)}',
+        'records => {window.__MAGAZINE_FONTS__=records;window.__COMIC_FONTS__=records; const m=document.createElement("meta");m.name="magazine-font-status";m.content=JSON.stringify(records);document.head.appendChild(m)}',
         records,
     )
     return records
+
+
+def glyph_coverage(fonts):
+    # Color emoji is an intentional companion face, not a missing CJK display font.
+    emoji = sum(f["glyphCount"] for f in fonts if "emoji" in f.get("familyName", "").lower())
+    total = sum(f["glyphCount"] for f in fonts) - emoji
+    custom = sum(
+        f["glyphCount"]
+        for f in fonts
+        if f["isCustomFont"] and "emoji" not in f.get("familyName", "").lower()
+    )
+    return {
+        "customGlyphRatio": round(custom / total, 4) if total else (1 if emoji else 0),
+        "emojiGlyphCount": emoji,
+    }
+
+
+def assess_typography(page):
+    """Report actual headline glyph use, not just a successful FontFace promise.
+
+    Keep fallback output reviewable, but never label a system-font draft as
+    typography-complete. CDP reports the font that painted each text node.
+    """
+    targets = page.evaluate(r"""() => {
+      document.querySelectorAll('[data-font-inspect]').forEach(e=>e.removeAttribute('data-font-inspect'));
+      const candidates=[...document.querySelectorAll('[data-page] .headline,[data-page] svg text')];
+      return candidates.filter(e=>{
+        const s=getComputedStyle(e),b=e.getBoundingClientRect();
+        return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&
+          (e.matches('.headline')||parseFloat(s.fontSize)>=48)&&e.textContent.trim();
+      }).map((e,i)=>{e.dataset.fontInspect=String(i);return {id:i,text:e.textContent,
+        requested:getComputedStyle(e).fontFamily,weight:getComputedStyle(e).fontWeight};});
+    }""")
+    session = page.context.new_cdp_session(page)
+    results = []
+    try:
+        session.send("DOM.enable")
+        session.send("CSS.enable")
+        root = session.send("DOM.getDocument")["root"]["nodeId"]
+        for target in targets:
+            node = session.send(
+                "DOM.querySelector",
+                {"nodeId": root, "selector": f'[data-font-inspect="{target["id"]}"]'},
+            )["nodeId"]
+            fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+            results.append({**target, "actual": fonts, **glyph_coverage(fonts)})
+    finally:
+        session.detach()
+        page.evaluate(
+            "()=>document.querySelectorAll('[data-font-inspect]').forEach(e=>e.removeAttribute('data-font-inspect'))"
+        )
+    # Small Latin counters may intentionally use a system face; assess CJK
+    # headlines when present, otherwise all display-sized text.
+    primary = [r for r in results if re.search(r"[\u3400-\u9fff]", r["text"])] or results
+    ready = bool(primary) and all(r["customGlyphRatio"] >= 0.9 for r in primary)
+    return {
+        "status": "ready" if ready else "needs-art-font",
+        "headlines": results,
+        "note": "Actual embedded headline glyphs verified; visual review still required."
+        if ready
+        else "System/missing headline glyphs: choose an available licensed display font and rerun. PNGs are a typography draft.",
+    }

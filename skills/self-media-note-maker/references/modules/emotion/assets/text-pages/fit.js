@@ -24,7 +24,7 @@ function fitTextPage(area) {
 function fitTextPages() {
   document.querySelectorAll('.text-area').forEach(fitTextPage);
 }
-document.fonts.ready.then(fitTextPages);
+(window.__NOTE_FONTS_READY__ || document.fonts.ready).then(fitTextPages);
 document.addEventListener('input', event => {
   const area = event.target.closest('.text-area');
   if (area) fitTextPage(area);

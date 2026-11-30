@@ -15,7 +15,7 @@
 
 [完整样例](../assets/warm-picturebook/example.json)包含按顺序排列的 pages，以及 post、assets 和模板标识 `warm-picturebook`。post 至少包含 title 和 body，tags 为可选数组。虚构示例可在 post.fiction_note 中注明。图像字段引用 assets 中的自定键，每项含 src 和 alt。src 支持相对素材目录的 PNG、JPEG、WebP 或编辑器导出的内嵌图片。可参考[六幅示例插画的生成提示](../assets/warm-picturebook/generation-prompts.json)设计新的镜头。
 
-从 Skill 根目录运行随包样例：
+先按样例的 assets.alt 或生成提示准备本次插画，放入 illustrations 目录或修改 src。样例不附带图片；然后从模块目录运行：
 
     python3 scripts/build.py --data assets/warm-picturebook/example.json --out new-delivery
 

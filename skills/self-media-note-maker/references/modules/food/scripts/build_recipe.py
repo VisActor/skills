@@ -5,8 +5,11 @@ import json
 import math
 import re
 import shutil
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+from font_resources import bootstrap
 from food_common import FUNCTIONS, MediaBuilder, count, esc, req
 from layout_density import decorate
 from PIL import Image
@@ -28,9 +31,15 @@ class Builder(MediaBuilder):
             ("style.css", ROOT / "assets/recipe" / style / "style.css"),
         ]:
             shutil.copyfile(source, out / "assets/design" / name)
-        # This font is already distributed with the food skill under OFL.
+        self.font_script = ""
         if style == "illustrated-recipe":
-            shutil.copyfile(ROOT / "assets/fonts/WenKai.woff2", out / "assets/design/WenKai.woff2")
+            self.font_script = bootstrap(
+                ["LXGW WenKai"],
+                self.base,
+                self.data.get("font_mode", "auto"),
+                self.data.get("font_timeout", 20),
+                {"LXGW WenKai": (ROOT / "assets/fonts/WenKai-OFL.txt").read_text()},
+            )
 
     def image(self, item, extra="", mode=None, centered=False):
         if item.get("kind", "photo") not in ("photo", "illustration"):
@@ -315,6 +324,7 @@ class Builder(MediaBuilder):
             + esc(p["title"])
             + '</title><link rel="stylesheet" href="assets/design/common.css"><link rel="stylesheet" href="assets/design/style.css"></head><body>'
             + template
+            + self.font_script
             + "</body></html>"
         )
 

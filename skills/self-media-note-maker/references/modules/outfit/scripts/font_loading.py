@@ -84,10 +84,16 @@ def css_face(face, data):
         raise ValueError("Invalid font style")
     if face.get("unicodeRange") and not re.fullmatch(r"[Uu+0-9A-Fa-f?,\s-]+", face["unicodeRange"]):
         raise ValueError("Invalid unicode range")
-    if data[:4] != b"wOF2":
-        raise ValueError("Font response is not WOFF2")
+    formats = {
+        b"wOF2": ("font/woff2", "woff2"),
+        b"\x00\x01\x00\x00": ("font/ttf", "truetype"),
+        b"OTTO": ("font/otf", "opentype"),
+    }
+    if data[:4] not in formats:
+        raise ValueError("Font response is not a supported font")
+    mime, fmt = formats[data[:4]]
     source = base64.b64encode(data).decode("ascii")
-    rule = f'@font-face{{font-family:{json.dumps(face["family"])};font-weight:{face["weight"]};font-style:{face["style"]};font-display:block;src:url(data:font/woff2;base64,{source}) format("woff2");'
+    rule = f'@font-face{{font-family:{json.dumps(face["family"])};font-weight:{face["weight"]};font-style:{face["style"]};font-display:block;src:url(data:{mime};base64,{source}) format("{fmt}");'
     if face.get("unicodeRange"):
         rule += "unicode-range:" + face["unicodeRange"] + ";"
     return rule + "}"
