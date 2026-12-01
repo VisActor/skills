@@ -205,7 +205,7 @@ uv run ruff check skills tests
 
 在 Codex、Claude Code 等 Agent 中运行[固定任务](cases/README.md)，或使用自己的提示词和数据。产物、截图与日志保存在已忽略的本地工作目录中，具体见[本地调试指南](docs/debugging.md)。Agent 任务不在 CI 中运行。
 
-固定任务目前覆盖 chart-storytelling 和 person-poster。浏览器 smoke 覆盖故事、Web-PPT 和人物海报，详细用例见[浏览器测试指南](tests/browser/cases/README.zh-CN.md)。editorial-magazine、life-chronicle 和 chart-assistant 已有脚本回归，本仓库尚未提供固定 Agent 任务或真实宿主浏览器 smoke。creative-data-storytelling 已有运行模块、预览工具和独立复制安装的确定性回归；随附机制演示作为实现参考，固定 Agent 任务及自动化浏览器 smoke 尚未纳入本仓库。 self-media-note-maker 已有场景路由、原稿交付、美食与手写 HTML、异常输入及防覆盖的独立复制安装检查；字体浏览器检查覆盖锁定资源完整性、本地回退、超时及离线重开，尚无固定 Agent 任务与真实宿主浏览器 smoke。
+固定任务目前覆盖 chart-storytelling 和 person-poster。浏览器 smoke 覆盖故事、Web-PPT 和人物海报，详细用例见[浏览器测试指南](tests/browser/cases/README.zh-CN.md)。editorial-magazine、life-chronicle 和 chart-assistant 已有脚本回归，本仓库尚未提供固定 Agent 任务或真实宿主浏览器 smoke。creative-data-storytelling 已有运行模块、预览工具和独立复制安装的确定性回归；随附机制演示作为实现参考，固定 Agent 任务及自动化浏览器 smoke 尚未纳入本仓库。 self-media-note-maker 已有场景路由、原稿交付、美食与手写 HTML、异常输入、防覆盖及独立 HTML 裁图资源的复制安装检查；图文预览与字体浏览器检查覆盖正常分辨率 PNG、锁定资源完整性、本地回退、超时及离线重开，尚无固定 Agent 任务与真实宿主浏览器 smoke。
 
 生成结果仍需检查数据准确性、可读性和交互。自动化测试通过不代表 Agent 生成的作品质量合格。Person Poster 的测试结果及待解决问题见[验证记录](docs/validation/person-poster-2026-10-28.md)。
 

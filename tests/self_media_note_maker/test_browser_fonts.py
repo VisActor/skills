@@ -3,7 +3,6 @@
 import hashlib
 import importlib.util
 import json
-import os
 import re
 from pathlib import Path
 
@@ -15,21 +14,6 @@ FIXTURE = Path(__file__).parent / "fixtures"
 spec = importlib.util.spec_from_file_location("note_fonts", SKILL / "scripts/font_resources.py")
 fonts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fonts)
-
-
-@pytest.fixture
-def browser():
-    api = pytest.importorskip("playwright.sync_api")
-    with api.sync_playwright() as pw:
-        options = {"headless": True}
-        if os.getenv("NOTE_FONT_BROWSER"):
-            options["executable_path"] = os.environ["NOTE_FONT_BROWSER"]
-        try:
-            instance = pw.chromium.launch(**options)
-        except api.Error as exc:
-            pytest.skip(f"Chromium not installed: {exc}")
-        yield instance
-        instance.close()
 
 
 def document(bootstrap):

@@ -11,6 +11,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 from food_common import icon as diagram
+from food_common import require_empty_output
 from layout_density import decorate
 from PIL import Image
 
@@ -89,6 +90,7 @@ class Builder:
             raise ValueError(
                 "tags and sources must be arrays; use [] when no tags or external sources apply"
             )
+        require_empty_output(out)
         (out / "assets/photos").mkdir(parents=True, exist_ok=True)
         (out / "assets/design").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "assets/cream-soft/style.css", out / "assets/design/style.css")

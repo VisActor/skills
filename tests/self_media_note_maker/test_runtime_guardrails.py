@@ -170,3 +170,65 @@ def test_bound_storyboard_preserves_text_and_existing_output(installed, tmp_path
     original = output.read_bytes()
     result = run(installed, script, *args, cwd=tmp_path)
     assert result.returncode and output.read_bytes() == original
+
+
+def meal_plan():
+    return {
+        "title": "Original post",
+        "body": "Confirmed original body.",
+        "tags": [],
+        "sources": [],
+        "pages": [
+            {
+                "type": "meal-plan",
+                "title": "Original page",
+                "servings": "1 person",
+                "columns": ["Lunch"],
+                "rows": [{"day": "Monday", "meals": ["Rice and eggs"]}],
+                "shopping": "Buy what is needed.",
+            }
+        ],
+    }
+
+
+def file_bytes(root):
+    return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize(
+    "style", ["photo-recipe", "photo-collage", "illustrated-recipe", "cream-soft"]
+)
+def test_rebuilding_food_refuses_to_change_confirmed_output(installed, tmp_path, style):
+    source, output = tmp_path / "input.json", tmp_path / "confirmed"
+    output.mkdir()  # An explicitly created empty folder remains supported.
+    draft = meal_plan()
+    source.write_text(json.dumps(draft))
+    args = ["--input", source, "--out", output, "--style", style, "--new-post"]
+    first = run(installed, "references/modules/food/scripts/build.py", *args, cwd=tmp_path)
+    assert first.returncode == 0, first.stderr
+    original = file_bytes(output)
+    draft["title"] = "Replacement post"
+    draft["pages"][0]["title"] = "Replacement page"
+    source.write_text(json.dumps(draft))
+    second = run(installed, "references/modules/food/scripts/build.py", *args, cwd=tmp_path)
+    assert second.returncode and "new --out directory" in second.stderr
+    assert "Traceback" not in second.stderr and file_bytes(output) == original
+
+
+def test_direct_cream_cli_checks_output_before_copying_design(installed, tmp_path):
+    source, output = tmp_path / "input.json", tmp_path / "confirmed"
+    source.write_text(json.dumps(meal_plan()))
+    (output / "assets/design").mkdir(parents=True)
+    (output / "assets/design/style.css").write_text("confirmed original CSS")
+    original = file_bytes(output)
+    result = run(
+        installed,
+        "references/modules/food/scripts/build_cream_soft.py",
+        "--input",
+        source,
+        "--out",
+        output,
+        cwd=tmp_path,
+    )
+    assert result.returncode and "new --out directory" in result.stderr
+    assert file_bytes(output) == original

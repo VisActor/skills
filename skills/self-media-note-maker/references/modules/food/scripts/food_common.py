@@ -16,6 +16,14 @@ FUNCTIONS = {
 }
 
 
+def require_empty_output(out):
+    """Check before creating assets or copying CSS so confirmed builds stay intact."""
+    if out.is_symlink() or (out.exists() and (not out.is_dir() or any(out.iterdir()))):
+        raise ValueError(
+            "Output directory must be new or empty; keep existing files and choose a new --out directory"
+        )
+
+
 def esc(v):
     return html.escape(str(v), quote=True)
 
@@ -81,6 +89,7 @@ class MediaBuilder:
                 raise ValueError(
                     f"pages[{i}]: provide a page object with type, title and the fields required for that page"
                 )
+        require_empty_output(out)
         self.out = out
         self.out.mkdir(parents=True, exist_ok=True)
         (out / "assets/photos").mkdir(parents=True, exist_ok=True)
