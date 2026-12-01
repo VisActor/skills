@@ -1,0 +1,43 @@
+{
+  "available": {
+    "outfit": {
+      "name": "穿搭",
+      "source_skill": "xiaohongshu-outfit-post",
+      "source_version": "2.18.0",
+      "styles": [
+        "格纹造型拆解",
+        "剪贴手账"
+      ]
+    },
+    "travel": {
+      "name": "旅行",
+      "source_skill": "xiaohongshu-travel-post",
+      "source_version": "0.19.0",
+      "styles": [
+        "原色摄影杂志",
+        "旅行剪贴手记"
+      ]
+    },
+    "food": {
+      "name": "美食",
+      "source_skill": "xiaohongshu-food-post",
+      "source_version": "0.15.0",
+      "styles": [
+        "实拍食谱",
+        "实拍拼图",
+        "插画食谱",
+        "奶油柔影"
+      ]
+    },
+    "emotion": {
+      "name": "情感",
+      "source_skill": "xiaohongshu-emotion-post",
+      "source_version": "0.6.3",
+      "styles": [
+        "留白对话漫画",
+        "温暖生活绘本",
+        "纸上手写"
+      ]
+    }
+  }
+}

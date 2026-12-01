@@ -1,0 +1,315 @@
+{
+  "version": "2.5",
+  "pages": {
+    "overview": {
+      "name": "总览页",
+      "variants": [
+        "stack",
+        "collage"
+      ],
+      "capacity": 3
+    },
+    "breakdown": {
+      "name": "拆解页",
+      "variants": [
+        "grid",
+        "polaroid",
+        "context"
+      ],
+      "capacity": 6
+    },
+    "annotation": {
+      "name": "问题标注页",
+      "variants": [
+        "arrows"
+      ],
+      "capacity": 4
+    },
+    "comparison": {
+      "name": "对比页",
+      "variants": [
+        "side_by_side"
+      ],
+      "capacity": 2
+    }
+  },
+  "narratives": {
+    "overview_breakdown": {
+      "name": "总览拆解型",
+      "stages": [
+        "overview",
+        "items",
+        "summary"
+      ],
+      "default_pages": [
+        "overview",
+        "breakdown"
+      ],
+      "guidance": "按内容重复中段功能页。必要的适用建议、检查或边界放在最后一张内容页的 notes，或保留在正文，不生成独立总结页。",
+      "plan": [
+        {
+          "function": "overview",
+          "type": "overview",
+          "stages": [
+            "overview"
+          ]
+        },
+        {
+          "function": "breakdown",
+          "type": "breakdown",
+          "stages": [
+            "items",
+            "summary"
+          ]
+        }
+      ]
+    },
+    "step_tutorial": {
+      "name": "步骤教程型",
+      "stages": [
+        "goal",
+        "preparation",
+        "steps",
+        "result_check"
+      ],
+      "default_pages": [
+        "overview",
+        "breakdown"
+      ],
+      "guidance": "按内容重复中段功能页。必要的适用建议、检查或边界放在最后一张内容页的 notes，或保留在正文，不生成独立总结页。",
+      "plan": [
+        {
+          "function": "overview",
+          "type": "overview",
+          "stages": [
+            "goal",
+            "preparation"
+          ]
+        },
+        {
+          "function": "step",
+          "type": "breakdown",
+          "stages": [
+            "steps",
+            "result_check"
+          ]
+        }
+      ]
+    },
+    "comparison_choice": {
+      "name": "对比选择型",
+      "stages": [
+        "choice",
+        "comparison",
+        "recommendation"
+      ],
+      "default_pages": [
+        "overview",
+        "comparison"
+      ],
+      "guidance": "按内容重复中段功能页。必要的适用建议、检查或边界放在最后一张内容页的 notes，或保留在正文，不生成独立总结页。",
+      "plan": [
+        {
+          "function": "overview",
+          "type": "overview",
+          "stages": [
+            "choice"
+          ]
+        },
+        {
+          "function": "comparison",
+          "type": "comparison",
+          "stages": [
+            "comparison",
+            "recommendation"
+          ]
+        }
+      ]
+    },
+    "problem_solution": {
+      "name": "问题解决型",
+      "stages": [
+        "problem",
+        "causes",
+        "adjustments",
+        "verification"
+      ],
+      "default_pages": [
+        "annotation",
+        "breakdown",
+        "breakdown",
+        "comparison"
+      ],
+      "guidance": "有对应前后图才验证结果。仅有原图时，在末页标注待验证的调整方案。",
+      "plan": [
+        {
+          "function": "annotation",
+          "type": "annotation",
+          "stages": [
+            "problem"
+          ]
+        },
+        {
+          "function": "analysis",
+          "type": "breakdown",
+          "stages": [
+            "causes"
+          ]
+        },
+        {
+          "function": "step",
+          "type": "breakdown",
+          "stages": [
+            "adjustments"
+          ]
+        },
+        {
+          "function": "result",
+          "type": "comparison",
+          "stages": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    "viewpoint_explanation": {
+      "name": "观点解释型",
+      "stages": [
+        "viewpoint",
+        "reasoning",
+        "examples",
+        "boundaries"
+      ],
+      "default_pages": [
+        "overview",
+        "breakdown",
+        "breakdown"
+      ],
+      "guidance": "按内容重复中段功能页。必要的适用建议、检查或边界放在最后一张内容页的 notes，或保留在正文，不生成独立总结页。",
+      "plan": [
+        {
+          "function": "overview",
+          "type": "overview",
+          "stages": [
+            "viewpoint"
+          ]
+        },
+        {
+          "function": "analysis",
+          "type": "breakdown",
+          "stages": [
+            "reasoning"
+          ]
+        },
+        {
+          "function": "case",
+          "type": "breakdown",
+          "stages": [
+            "examples",
+            "boundaries"
+          ]
+        }
+      ]
+    },
+    "timeline_narrative": {
+      "name": "时间线叙事",
+      "stages": [
+        "starting_point",
+        "events",
+        "outcome"
+      ],
+      "default_pages": [
+        "overview",
+        "breakdown"
+      ],
+      "guidance": "按内容重复中段功能页。必要的适用建议、检查或边界放在最后一张内容页的 notes，或保留在正文，不生成独立总结页。",
+      "plan": [
+        {
+          "function": "overview",
+          "type": "overview",
+          "stages": [
+            "starting_point"
+          ]
+        },
+        {
+          "function": "stage",
+          "type": "breakdown",
+          "stages": [
+            "events",
+            "outcome"
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "style_one": {
+      "name": "风格一",
+      "cover": "#C2DDD8",
+      "paper": "#F8F6EF",
+      "ink": "#243C3B",
+      "accent": "#356D70"
+    },
+    "style_two": {
+      "name": "剪贴手账",
+      "paper": "#F6F0E7",
+      "cover": "#F8F7EF",
+      "ink": "#382F27",
+      "accent": "#923C29"
+    }
+  },
+  "functions": {
+    "overview": {
+      "type": "overview",
+      "name": "总览"
+    },
+    "breakdown": {
+      "type": "breakdown",
+      "name": "造型拆解"
+    },
+    "step": {
+      "type": "breakdown",
+      "name": "操作步骤"
+    },
+    "analysis": {
+      "type": "breakdown",
+      "name": "原因分析"
+    },
+    "case": {
+      "type": "breakdown",
+      "name": "案例拆解"
+    },
+    "stage": {
+      "type": "breakdown",
+      "name": "时间阶段"
+    },
+    "annotation": {
+      "type": "annotation",
+      "name": "问题标注"
+    },
+    "comparison": {
+      "type": "comparison",
+      "name": "对比选择"
+    },
+    "result": {
+      "type": "comparison",
+      "name": "调整结果"
+    }
+  },
+  "legacy_pages": {
+    "summary": {
+      "name": "总结页",
+      "variants": [
+        "recap"
+      ],
+      "legacy_only": true
+    }
+  },
+  "legacy_functions": {
+    "summary": {
+      "type": "summary",
+      "name": "总结",
+      "legacy_only": true
+    }
+  }
+}

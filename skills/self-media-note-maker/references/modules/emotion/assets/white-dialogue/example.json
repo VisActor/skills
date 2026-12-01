@@ -1,0 +1,88 @@
+{
+  "version": "0.1.0",
+  "style": "white-dialogue",
+  "narrative": "观点解释型",
+  "post": {
+    "title": "没等到回复，先别急着责怪自己",
+    "alternative_titles": [
+      "未读消息，不是你的判决书",
+      "等消息的时候，也别忘了自己"
+    ],
+    "body": "手机亮了一下，马上拿起来。\n不是那个人的消息，又放下。\n过了一会儿，忍不住把刚才发的话重新读一遍：是不是太啰嗦了？是不是哪句话不合适？🐰\n\n可我们手里，其实只有一个信息：对方暂时没有回复。\n至于为什么，还不知道。\n\n有时候，压在心上的那块石头，是自己给未知填上的答案：一定是我的错。\n\n🍃 如果你也正等着一条消息，或许可以先去看两页书、给植物浇点水。不是要求自己立刻不在意，只是让这一会儿，也有属于你的事情。\n\n偶尔晚回，可以先留一点余地；如果长期感到被忽略，也值得找个合适的时候，认真聊聊彼此的期待。\n\n💬 等回复时，你会用什么小事把自己拉回来？",
+    "tags": [
+      "情绪漫画",
+      "人际关系",
+      "停止内耗",
+      "自我关怀",
+      "生活感悟"
+    ],
+    "fiction_note": "原创动物角色演绎日常情境；非真实个人经历或心理疗效案例。"
+  },
+  "assets": {
+    "waiting": {
+      "src": "illustrations/01-waiting.png",
+      "alt": "穿鼠尾草绿马甲的小兔坐着看手机，神情担忧"
+    },
+    "conversation": {
+      "src": "illustrations/02-conversation.png",
+      "alt": "小兔拿着手机，转向身旁正在回应的小黄鸟"
+    },
+    "burden": {
+      "src": "illustrations/03-burden.png",
+      "alt": "同一只小兔背着一块大石头，表现自责带来的负担"
+    },
+    "reading": {
+      "src": "illustrations/04-reading.png",
+      "alt": "小兔把手机放在旁边，坐在原来的凳子上看书"
+    },
+    "watering": {
+      "src": "illustrations/05-watering.png",
+      "alt": "小兔拿起浇水壶照料植物，小黄鸟在旁边陪伴"
+    }
+  },
+  "pages": [
+    {
+      "type": "resonance",
+      "name": "共鸣引入",
+      "title": "没等到回复，\n就开始怀疑自己？",
+      "thought": "是不是我\n又说错话了？",
+      "image": "waiting",
+      "caption": "只是一个「未读」，\n脑子里已经演完了整场告别。"
+    },
+    {
+      "type": "scene",
+      "name": "情境推进",
+      "top_caption": "等了一会儿，又拿起手机。",
+      "top_thought": "再看一眼。\n就看一眼。",
+      "top_image": "waiting",
+      "left_dialogue": "“是不是我说错了？”",
+      "right_dialogue": "“可我们还不知道，\n他为什么没回呀。”",
+      "bottom_image": "conversation"
+    },
+    {
+      "type": "metaphor",
+      "name": "隐喻解释",
+      "title": "还没弄清的事，\n先别全背在自己身上。",
+      "image": "burden",
+      "metaphor_label": "一定是\n我的错",
+      "caption": "把「不知道」，误认成了「都怪我」。"
+    },
+    {
+      "type": "contrast",
+      "name": "转折对照",
+      "title": "同一份沉默，\n也可以换一种理解。",
+      "left_quote": "“他不想理我了。”",
+      "right_quote": "“原因还不知道。\n我先过好这一会儿。”",
+      "left_image": "waiting",
+      "right_image": "reading",
+      "caption": "不是逼自己不在意，\n只是暂时放下猜测。"
+    },
+    {
+      "type": "closure",
+      "name": "情绪收束",
+      "title": "“那我先去浇个水。”",
+      "image": "watering",
+      "caption": "消息可以晚一点。\n你的生活，不必一直等在这里。"
+    }
+  ]
+}

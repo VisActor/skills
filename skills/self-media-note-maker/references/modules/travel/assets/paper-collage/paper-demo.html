@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>前端纸纹示例</title>
+<style>body{margin:24px;background:#eee9df;font:16px/1.6 sans-serif}nav{max-width:540px;margin:0 auto 18px;display:flex;gap:12px;flex-wrap:wrap}canvas{display:block;width:min(540px,100%);height:auto;margin:auto}input{width:125px}</style></head>
+<body><nav><label>种子 <input id="seed" type="number" value="20261105" min="0" max="4294967295" step="1"></label><button id="generate">生成</button><button id="random">换一张</button><button id="save">下载纸纹</button></nav>
+<canvas id="paper" aria-label="代码生成的纸纹"></canvas>
+<script src="../../scripts/paper-texture.js"></script>
+<script>
+const canvas=document.getElementById('paper'),seed=document.getElementById('seed');
+function draw(){try{PaperTexture.render(canvas,{seed:Number(seed.value)});}catch(error){alert(error.message);}}
+document.getElementById('generate').onclick=draw;
+document.getElementById('random').onclick=()=>{seed.value=crypto.getRandomValues(new Uint32Array(1))[0];draw();};
+document.getElementById('save').onclick=async()=>{const blob=await PaperTexture.toBlob(canvas),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='paper-'+seed.value+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+draw();
+</script></body></html>

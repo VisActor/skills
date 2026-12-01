@@ -1,0 +1,39 @@
+{
+  "style": "paper-handwriting",
+  "narrative": "总览拆解型",
+  "post": {
+    "title": "写给总说「等会儿」的自己",
+    "body": "给饭桌边还在回消息、下楼散步前又点开工作群的我们。🍜\n\n写了四段短句。有一句想放在饭桌旁边，每次面快坨的时候看一眼。",
+    "tags": [
+      "原创短句",
+      "日常随想",
+      "给自己的话"
+    ]
+  },
+  "pages": [
+    {
+      "type": "resonance",
+      "variant": "text",
+      "title": "写给总说\n「等会儿」的自己"
+    },
+    {
+      "type": "excerpt",
+      "text": "面再放一会儿就坨了。\n群里的消息，\n吃完再回也来得及。"
+    },
+    {
+      "type": "excerpt",
+      "text": "花开了。下楼看。",
+      "background_query": "intitle:blossoms spring sky"
+    },
+    {
+      "type": "excerpt",
+      "text": "每次打给我妈，\n她都说没什么事。\n后来我也学会了，\n没什么事的时候，\n也给她打个电话。"
+    },
+    {
+      "type": "excerpt",
+      "text": "那件衬衫，\n舍不得穿了好久。\n今天穿它去买橘子。",
+      "source": "原创手记"
+    }
+  ],
+  "background_query": "intitle:\"paper texture\" filetype:bitmap"
+}

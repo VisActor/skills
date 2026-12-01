@@ -1,0 +1,50 @@
+{
+  "style": "paper-handwriting",
+  "post": {
+    "title": "等回复的那个傍晚",
+    "body": "出门前，聊天框里的那句话被我来回读了五遍。走到湖边的时候，天有点粉。我想发给谁看，手伸进口袋，又空着拿了出来。",
+    "tags": [
+      "散步日记",
+      "生活随笔"
+    ],
+    "fiction_note": "此篇为原创虚构示例。六张图分别展示六种页型，写自己的笔记时可按文案选用。"
+  },
+  "pages": [
+    {
+      "type": "resonance",
+      "title": "还没回我。\n要不要再问一句？",
+      "background_query": "lake sunset pink sky landscape"
+    },
+    {
+      "type": "scene",
+      "moment": "电梯到了一楼，\n我又按亮手机。",
+      "next_moment": "门开了。\n我跟着遛狗的邻居\n走了出去。",
+      "background_query": "beige paper texture"
+    },
+    {
+      "type": "metaphor",
+      "observation": "小花瓶，长影子。",
+      "meaning": "一句没回的话，\n也被我想成了好几件事。",
+      "background_query": "vase window shadow evening"
+    },
+    {
+      "type": "contrast",
+      "before_label": "出门时",
+      "before": "那句话是不是说重了？",
+      "after_label": "走到湖边",
+      "after": "原来七点了，\n天还是粉的。",
+      "background_query": "beige paper texture"
+    },
+    {
+      "type": "closure",
+      "action": "把手机放回口袋。",
+      "echo": "再沿着湖边\n走一站路吧。",
+      "background_query": "lake sunset pink sky landscape"
+    },
+    {
+      "type": "excerpt",
+      "text": "没等到的那句话，\n可以晚点再想。\n天边这一点粉，\n我想现在看。",
+      "background_query": "beige paper texture"
+    }
+  ]
+}
