@@ -71,7 +71,12 @@
                       ]
                     }
                   },
-                  "itemLine": { "visible": true, "type": "type-arc", "arcRatio": 0.8 },
+                  "itemLine": {
+                    "visible": true, "type": "type-cubic", "bezier": { "textGap": 6 },
+                    "line": { "style": { "stroke": "#147D68" } },
+                    "startSymbol": { "visible": true, "originSymbolType": "solidArrow", "size": 7 },
+                    "endSymbol": { "visible": false }
+                  },
                   "targetSymbol": { "visible": false }
                 }
               ]

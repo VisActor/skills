@@ -6,20 +6,26 @@
 
 先依据已知数据和映射确认业务对象唯一；已有运行时诊断显示目标未解析、隐藏或不支持时处理对应原因。文字偏移不能修复目标问题。
 
-新生成的说明文字使用 `itemContent.offsetX/offsetY` 安排位置，引线按参考形态与阅读路径选择。`itemLine.type` 已支持 `type-s/type-do/type-po/type-op/type-arc/type-cubic`；圆弧可设置 `arcRatio`，平滑反曲使用 `type-cubic`，箭头由 `startSymbol/endSymbol` 分别控制，无需引线时明确隐藏。不把所有说明强制转成 `type-do` 折线。偏移是相对锚点的逻辑像素：负 X 左、正 X 右、负 Y 上、正 Y 下；不是数据值、绘图区百分比或截图像素。下面仅是 China 点的一个左下折线候选：
+把说明放在目标附近的空白处。靠近数据点就能读清时，可隐藏引线。新建可见的点标注引线默认用短三次贝塞尔曲线（`itemLine.type:"type-cubic"`），在数据端放一枚小实心箭头，箭头尖指向数据点。语义点标注的线从数据点起，显式设置 `itemLine.startSymbol` 为可见箭头，`itemLine.endSymbol` 为不可见。文字放在线的末端之外，用 `bezier.textGap` 留出空隙，线身避开相邻标签。参考图、用户指定的线形和端点样式优先，改已有图时保留原来的人工设置。阈值、误差区间等保留各自的直线样式。
+
+仅在使用画布 `curveLine` 等固定位置引线时，根据实际走向选数据一侧的 `options.startSymbol` 或 `options.endSymbol`，并核对箭头尖沿端点切线指向目标。画布曲线的固定位置随画布布局保存，语义点引线随数据锚点计算。
+
+偏移使用相对锚点的逻辑像素，负 X 向左、负 Y 向上。例如给散点加一条简短说明：
 
 ```json
 {
-  "id": "a08-scatter-china",
+  "id": "scatter-country-note",
   "name": "mark-point",
-  "target": { "match": { "Country": "China" } },
+  "target": { "match": { "Country": "China" }, "metric": "Rate" },
   "itemContent": {
-    "type": "text",
-    "offsetX": -58,
-    "offsetY": 28,
-    "text": { "type": "rich", "text": [{ "text": "China观察点" }] }
+    "type": "text", "offsetX": -62, "offsetY": 32, "autoRotate": false,
+    "text": { "type": "rich", "text": [{ "text": "中国观察值" }] }
   },
-  "itemLine": { "type": "type-do", "visible": true }
+  "itemLine": {
+    "type": "type-cubic", "visible": true, "bezier": { "textGap": 6 },
+    "startSymbol": { "visible": true, "originSymbolType": "solidArrow", "size": 7 },
+    "endSymbol": { "visible": false }
+  }
 }
 ```
 
@@ -52,13 +58,13 @@
 
 生成时使用完整的业务 target、匹配的指标、逻辑像素偏移及所需引线类型。按已知标签与文字分布选择初始位置；例如柱顶已有数值时，不机械套用右上偏移。仅生成配置时直接交付候选，不为判断整条路径另外启动渲染或计算文字边界。不要把偏移当作业务坐标，也不要通过移动 target、删除数据或关闭原标签来消除可能的冲突。
 
-用户要求看效果、视觉验收，或提供遮挡反馈时，采用已有图面/工具返回的边界，只处理对应文本、路径或箭头问题；结果不足时补取受影响标注的信息。运行时测量与自动布局不要求模型再逐项计算或复核。点说明、普通值标签、系列标签和画布文字分别保留自己的配置，不用一种标注替换全部文本。原生点标注的富文本与弧形示例见[点说明与画布来源](../examples/data-driven-point-canvas.json)；该配置不证明任意尺寸自动避让或静态文字自动重算。
+用户要求看效果、视觉验收，或提供遮挡反馈时，采用已有图面/工具返回的边界，只处理对应文本、路径或箭头问题；结果不足时补取受影响标注的信息。运行时测量与自动布局不要求模型再逐项计算或复核。点说明、普通值标签、系列标签和画布文字分别保留自己的配置，不用一种标注替换全部文本。原生点标注的富文本、曲线和箭头见[点说明与画布来源](../examples/data-driven-point-canvas.json)；该配置不证明任意尺寸自动避让或静态文字自动重算。
 
 用户提供截图、明确的位置要求或遮挡反馈时，只修改对应标注的偏移/引线，保留其他用户位置；扩大卡片、缩短文案或减少标注需符合用户要求。不承诺候选位置一定无重叠或自动适应所有尺寸。
 
 ## 3. 近点数值与薄段内标签
 
-折线／面积图只有少量必要数值时，使文字靠近可见的对应点；边界旁可向内放置并按文字宽度选择对齐。必须移远才能避让时显示短引线，无方向含义时关闭两端箭头。小偏移只是候选，不能仅凭偏移数字断言关联已清楚。
+折线／面积图只有少量必要数值时，使文字靠近可见的对应点；边界旁可向内放置并按文字宽度选择对齐。必须移远才能避让时，可用短点标注引线指回对应数据点。普通数值标签继续沿用其标签样式。小偏移只是候选，不能仅凭偏移数字断言关联已清楚。
 
 模板支持语义点时，必要末值或独立柱段值可使用动态 `itemContent.text.formatConfig`；省略 `itemContent.text.text` 和 `label.text`，省略 `target.aggregate` 以绑定真实指标原始值。固定年份 target 继续绑定该年份，不自动追随新增年份；“最新一期”需在数据更新后重新选择。不要把 `displayType:"firstLast"` 当成仅末值，也不要因避免成对首尾值删除用户需要的末值。
 

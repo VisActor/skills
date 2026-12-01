@@ -307,7 +307,9 @@ standard 哑铃端点支持同一 `match` 与独立业务 `metric`，不按端�
 
 说明同时引用同一业务行的多个数值时，可使用 `itemContent.text.formatConfig.valueTemplate`，并保留 `content:"value"`，省略显式 `text`。例如 `[{ "text":"2000: " },{ "field":"Median in 2000" },{ "text":" → 2023: " },{ "field":"Median in 2023" }]`。`field` 必须是该 standard 唯一原始业务行中的有限数值列；不支持聚合、跨行或表达式。每段可带 `style`；`text.type:"rich"` 时保留各段样式。格式来自对应列与本标注 `formatConfig`，字面片段承担前后缀。目标更新时重新读取该行，显式静态文字仍优先。
 
-柱图或面积图总值点显式使用 `target.aggregate: "sum"`，定位已核验整栈的总值端点，动态 `content: "value"` 显示该整栈总值。`match` 指定业务分组，`metric` 选择所属整栈；省略 metric 时必须能唯一确定整栈，不能选择第一个系列或自行猜测汇总范围。普通面积的单成员点仍定位该成员累计终点；总值点必须显式声明 `aggregate`。百分比总值点定位归一边界、文字读取业务总量；混合正负没有唯一边界时保留诊断。该能力仅限可核验的柱图和面积图，不扩展到折线、散点或热力图。例如：
+柱图或面积图总值点显式使用 `target.aggregate: "sum"`，定位已核验整栈的总值端点，动态 `content: "value"` 显示该整栈总值。`match` 指定业务分组，`metric` 选择所属整栈；省略 metric 时必须能唯一确定整栈，不能选择第一个系列或自行猜测汇总范围。普通面积的单成员点仍定位该成员累计终点；总值点必须显式声明 `aggregate`。百分比总值点定位归一边界、文字读取业务总量；混合正负没有唯一边界时保留诊断。该能力仅限可核验的柱图和面积图，不扩展到折线、散点或热力图。
+
+横向排名中要说明整条的数值时，使用 `target.aggregate: "sum"` 绑定数值端。普通条形图须能由 `match` 和 `metric` 唯一定位到对应条形；堆叠条形图须核对总值就是要解释的指标。例如，每国仅有一个收入组为非零时，总值点正好落在该国条末。多段堆叠中解释单个成员时保留成员 target。
 
 ```json
 {
@@ -324,7 +326,11 @@ standard 哑铃端点支持同一 `match` 与独立业务 `metric`，不按端�
   "name": "mark-point",
   "target": { "match": { "月份": "3月" }, "metric": "销售额" },
   "itemContent": { "type": "text", "offsetX": 35, "offsetY": -24, "text": { "type": "rich", "text": [{ "text": "促销结束" }] } },
-  "itemLine": { "type": "type-do", "visible": true }
+  "itemLine": {
+    "type": "type-cubic", "visible": true, "bezier": { "textGap": 6 },
+    "startSymbol": { "visible": true, "originSymbolType": "solidArrow", "size": 7 },
+    "endSymbol": { "visible": false }
+  }
 }
 ```
 
