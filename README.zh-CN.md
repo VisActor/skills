@@ -147,6 +147,8 @@ chart-storytelling 使用本地脚本生成 HTML 故事和 Web-PPT。Web-PPT 在
 
 [案例目录](examples/README.md) 收录了数据故事、Web-PPT、杂志图文和海报，包含提示词、输入材料和结果。
 
+自媒体爆款图文笔记提供[四场景案例](examples/self-media-note-maker/README.md)：三层穿衣法、北京 CityWalk、西红柿炒鸡蛋与自我价值绘本。每例附提示词、已有发布文案和可直接查看的 PNG；旅行案例为选页展示。
+
 创意数据叙事可查看[尺有所长](examples/creative-data-storytelling/chi-history/README.md)、[iPhone 价格](examples/creative-data-storytelling/iphone-price-story/README.md)和[年度与累计 CO₂ 排放](examples/creative-data-storytelling/co2-emissions-history/README.md)，均包含可运行网页、输入、提示词和预览。
 
 香港的热夜变多了，也连得更久了吗？一格代表一个夏日。读者先看到 2022 年 7 月连续 21 个热夜，再把这段经历放回 65 个夏天的日历里，最后将每年最长的一串热夜放在同一起点比较。[阅读《天黑了，还是热。》](examples/unit-data-storytelling/hong-kong-after-dark/README.md)

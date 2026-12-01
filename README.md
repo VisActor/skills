@@ -148,6 +148,8 @@ Generated JavaScript/HTML is executable code. Preview your own or reviewed artif
 
 The [example gallery](examples/README.md) includes data stories, Web-PPT, magazine layouts and posters, with prompts, inputs and results.
 
+Self-media Note Maker includes [four scene examples](examples/self-media-note-maker/README.md): a layered wardrobe, Beijing CityWalk routes, tomato and eggs, and a self-worth picture book. Each includes a prompt, existing post copy and viewable PNG results; the travel example shows selected pages.
+
 Creative Data Storytelling examples include [historical Chinese measures](examples/creative-data-storytelling/chi-history/README.md), [iPhone prices](examples/creative-data-storytelling/iphone-price-story/README.md) and [annual and cumulative CO₂ emissions](examples/creative-data-storytelling/co2-emissions-history/README.md). Each includes a runnable page, inputs, a prompt and a preview.
 
 Hot nights have become more frequent in Hong Kong. Do they also come in longer runs? Each square represents one summer day. Readers follow a stretch of 21 hot nights in July 2022, see where it falls in a calendar of 65 summers, then compare each summer’s longest stretch by lining them up at the same starting point. [Read the Hong Kong summer story (in Chinese)](examples/unit-data-storytelling/hong-kong-after-dark/README.md)
