@@ -7,6 +7,11 @@
   storyboard, or turn an approved draft into editable HTML and PNGs. Four
   [showcase examples](https://github.com/VisActor/skills/tree/skills-v2.6.0/examples/self-media-note-maker)
   illustrate the different formats.
+- `creative-data-storytelling` adds four examples for relationships between
+  individual records. They track matched respondents across categories, place an
+  exceptional value in its distribution, gather known shared members, and show
+  the minimum possible overlap when only group totals are known. The catalog and
+  design guide explain the data each example needs.
 - This release packages the Chart Assistant changes already available on
   `main`. They include guidance and examples for horizontal rankings,
   side-by-side plots, Sankey colors, inline titles, and point annotations.
