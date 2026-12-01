@@ -18,6 +18,8 @@
 
 ## Fixes
 
+- The note maker validates PNG data before rendering travel previews and uses
+  browser-generated image URLs for the preview and zoom views.
 - Chart Assistant uses validation and readbacks for chart edits, with clearer
   requirements for editable cards and PNG delivery.
 

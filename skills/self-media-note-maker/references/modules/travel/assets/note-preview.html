@@ -25,7 +25,17 @@
 'use strict';
 const note=JSON.parse(document.getElementById('note-data').textContent),innerTemplate=JSON.parse(document.getElementById('inner-template').textContent),el=id=>document.getElementById(id);
 let current=0,view='content',device='phone',platform='douyin',actual=false,frameReady=false,frameStarted=false,toastTimer,contentScroll=0;
-const imageURL=i=>'data:image/png;base64,'+note.images[i],pngName=i=>String(i+1).padStart(2,'0')+'.png';
+const pngSignature = [137,80,78,71,13,10,26,10];
+if (!Array.isArray(note.images) || !note.images.length) throw Error('At least one PNG image is required');
+const imageUrls = note.images.map(encoded => {
+  const bytes = bytes64(encoded);
+  if (!pngSignature.every((byte, index) => bytes[index] === byte)) throw Error('Invalid PNG image');
+  return URL.createObjectURL(new Blob([bytes], {type:'image/png'}));
+});
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) imageUrls.forEach(url => URL.revokeObjectURL(url));
+});
+const imageURL=i=>imageUrls[i],pngName=i=>String(i+1).padStart(2,'0')+'.png';
 document.title=note.title?note.title+' · 图文':note.label+'图文';el('asset-count').textContent=note.images.length+' 张图片';el('post-title').textContent=note.title;el('post-body').textContent=note.body;
 el('tags').replaceChildren(...note.tags.map(tag=>{const s=document.createElement('span');s.className='tag';s.textContent='#'+tag;return s}));
 el('post-title').previousElementSibling.hidden=!note.title;el('post-title').hidden=!note.title;el('post-body').hidden=!note.body;el('tags').hidden=!note.tags.length;el('tags').closest('section').hidden=!note.body&&!note.tags.length;el('post-title').closest('.copy-panel').hidden=!note.title&&!note.body&&!note.tags.length;el('post-title').closest('.copy-panel').classList.toggle('no-title',!note.title);
@@ -61,6 +71,9 @@ const crcTable = Uint32Array.from({length:256}, (_, value) => {
   return value;
 });
 function bytes64(data) {
+  if (typeof data !== 'string' || data.length % 4 !== 0 || /[^A-Za-z0-9+/=]/.test(data)) throw Error('Invalid Base64 PNG data');
+  const padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0;
+  if (data.indexOf('=') !== (padding ? data.length - padding : -1)) throw Error('Invalid Base64 PNG padding');
   const raw = atob(data);
   const bytes = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
