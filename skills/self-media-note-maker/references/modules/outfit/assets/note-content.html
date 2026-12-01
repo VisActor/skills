@@ -194,7 +194,17 @@ const copyStatus = el('copy-status');
 const copyTimers = new WeakMap();
 let lastSwipe = -Infinity;
 const pngName = (index) => String(index + 1).padStart(2,'0') + '.png';
-const imageUrl = (index) => 'data:image/png;base64,' + note.images[index];
+const pngSignature = [137,80,78,71,13,10,26,10];
+if (!Array.isArray(note.images) || !note.images.length) throw Error('At least one PNG image is required');
+const imageUrls = note.images.map(encoded => {
+  const bytes = bytes64(encoded);
+  if (!pngSignature.every((byte, index) => bytes[index] === byte)) throw Error('Invalid PNG image');
+  return URL.createObjectURL(new Blob([bytes], {type:'image/png'}));
+});
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) imageUrls.forEach(url => URL.revokeObjectURL(url));
+});
+const imageUrl = (index) => imageUrls[index];
 
 function announce(text) {
   const toast = el('toast');
@@ -250,7 +260,7 @@ function showNote() {
   setPage(0, { reveal: false });
 }
 function updateViewer() {
-  el('viewer-image').src = hero.src;
+  el('viewer-image').src = imageUrl(page);
   el('viewer-image').alt = hero.alt;
   el('viewer-count').textContent = el('count').textContent;
   el('viewer-prev').disabled = page === 0;
@@ -352,6 +362,7 @@ const crcTable = Uint32Array.from({length:256}, (_, value) => {
   return value;
 });
 function bytes64(data) {
+  if (typeof data !== 'string' || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(data)) throw Error('Invalid Base64 PNG data');
   const raw = atob(data);
   const bytes = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
