@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>旅行摄影内页</title>
+<style>
+article.photo-essay[data-page]{position:relative;display:block;isolation:isolate;box-sizing:border-box;width:1080px;height:1440px;margin:0;padding:0;background:#f7f3e9;color:#1e352d;overflow:hidden;font-family:"PingFang SC",sans-serif}
+.photo-essay .folio{position:absolute;inset:37px 62px auto;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid currentColor;padding-bottom:19px;font-size:24px;letter-spacing:.07em}
+.photo-essay .essay-photo{position:absolute;display:block;inset:125px 0 auto;width:1080px;height:785px;object-fit:cover;object-position:center}
+.photo-essay .essay-notes{position:absolute;left:62px;right:62px;top:950px;display:grid;grid-template-columns:1.08fr 1fr;gap:52px;align-items:start}
+.photo-essay .essay-place{display:block;color:#426858;font-size:26px;letter-spacing:.08em;margin:0 0 22px}
+.photo-essay h1{position:static;width:auto;height:auto;margin:0;font:700 80px/1.14 "Songti SC","Noto Serif SC",serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.photo-essay .essay-body{border-left:3px solid #9da99b;padding-left:33px}
+.photo-essay .essay-body p{margin:0 0 17px;font-size:31px;line-height:1.5}
+.photo-essay .essay-body .caption{font-size:25px;color:#4b6256}
+.photo-essay.reverse .essay-photo{inset:516px 0 auto;height:924px}
+.photo-essay.reverse .essay-notes{top:148px}
+</style>
+<article class="photo-essay" data-page="detail" data-function="detail">
+<div class="folio"><span data-bind="city"></span><span data-bind="page"></span></div>
+<img class="essay-photo" data-image-policy="raster" data-bind="photo" alt="">
+<div class="essay-notes"><div><p class="essay-place" data-bind="place"></p><h1 data-bind="title"></h1></div><div class="essay-body"><p data-bind="line"></p><p class="caption" data-bind="caption"></p></div></div>
+</article></html>

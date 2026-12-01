@@ -38,6 +38,17 @@
 | [情感夜读：原帖选读](editorial-magazine/opinion-editorial/README.md) | 保留原文的观点编辑与多页专题，使用统一色调、栏目标题和长文阅读版式。 | 图片快照；原始素材及可编辑源稿未附 |
 | [名人爱情故事：按时间展开](editorial-magazine/love-story-sequence/README.md) | 以贝克汉姆夫妇为例，用概览页与逐节点图文组织时序叙事。 | 图片快照；原始素材及可编辑源稿未附 |
 
+## self-media-note-maker
+
+[四场景图片预览](self-media-note-maker/README.md)：穿搭、旅行、美食与情感，每例附任务提示词、发布文案和成品图。
+
+| 案例 | 展示能力 | 输入说明 |
+| --- | --- | --- |
+| [精简衣橱：三层穿衣法过秋冬](self-media-note-maker/layered-wardrobe/README.md) | 剪贴手账、人物抠图、局部细节与通勤试穿检查；7 张图 | 文字主题；附发布文案与图片，原始素材及可编辑源稿未附 |
+| [北京秋天：选一条 CityWalk](self-media-note-maker/beijing-autumn-citywalk/README.md) | 摄影杂志封面、路线对比、交错路线页与出行贴士；6 张选页 | 文字主题；附三条路线文案，图片为历史实景参考 |
+| [西红柿炒鸡蛋，汤汁拌饭也好吃](self-media-note-maker/tomato-eggs/README.md) | 插画食谱、食材用量、分步动作与成品状态；5 张图 | 文字主题；附发布文案与图片，插画非实拍 |
+| [别再通过他人的反应确认自己的价值](self-media-note-maker/self-worth/README.md) | 温暖生活绘本、虚构日常场景、观点区分与 3 个练习；8 张图 | 文字主题；附发布文案与图片，场景明确为虚构 |
+
 ## life-chronicle
 
 | 案例 | 展示能力 | 输入说明 |

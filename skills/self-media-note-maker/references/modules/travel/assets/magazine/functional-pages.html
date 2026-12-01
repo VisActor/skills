@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行杂志 · 六种功能版式</title>
+<style>
+/* Shared with travel.html: theme #225B58 at 6% over white → #F2F5F5.
+   Replace all marked photo slots before export. Layout copy is demonstrative.
+   Read references/styles/magazine-functional-pages.md before editing. */
+:root{--paper:#f2f5f5;--ink:#233b3a;--accent:#225b58;--warm:#eaca73;--muted:#647976;--line:#b9cbc7;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#dce3e1;font-family:var(--sans);font-weight:300;color:var(--ink)}
+article{position:relative;width:1080px;height:1440px;margin:36px auto;background:var(--paper)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:400}h1{font-family:var(--serif);font-size:64px;line-height:1.3;letter-spacing:1px}h2{font-family:var(--serif);font-size:34px;line-height:1.4}h3{font-size:27px;line-height:1.45}p{font-size:25px;line-height:1.7}
+.running{position:absolute;top:44px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:18px;letter-spacing:2px}
+.running b{font-weight:500;letter-spacing:3px}.title{position:absolute;left:60px;right:60px;top:126px}.eyebrow{font-size:18px;letter-spacing:3px;color:var(--accent);margin-bottom:12px;font-weight:500}.deck{font-size:25px;line-height:1.6;margin-top:13px;color:var(--muted)}
+.footer{position:absolute;left:60px;right:60px;bottom:38px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:18px;letter-spacing:1px}.footer .num{font-family:Georgia,serif;font-size:24px}
+.small{font-size:20px;line-height:1.6;color:var(--muted)}.label{font-size:18px;letter-spacing:2px;color:var(--accent);font-weight:500}.photo{display:block;width:100%;height:100%;object-fit:cover;background:#dce6e2}.slot{width:100%;height:100%;background:#dce6e2;display:flex;align-items:center;justify-content:center;color:#718b84;font-size:23px;letter-spacing:2px;border:1px solid #b7c9c2}.n{font-family:Georgia,serif;color:var(--accent);font-weight:400}.rule{border-top:1px solid var(--line)}
+/* 01 / One place: hero → detail images → actionable information. */
+.detail-hero{position:absolute;left:60px;top:320px;width:960px;height:472px}.detail-hero figcaption{position:absolute;bottom:20px;left:24px;color:white;background:#173e3be6;padding:8px 16px;font-size:19px;letter-spacing:1px}
+.detail-grid{position:absolute;left:60px;right:60px;top:828px;display:grid;grid-template-columns:290px 290px 1fr;gap:32px}.detail-grid figure .slot,.detail-grid figure .photo{height:220px}.detail-grid h3{margin-top:16px}.detail-grid p{font-size:23px;line-height:1.65;margin-top:8px}.detail-copy{padding-left:7px}.detail-copy h2{margin:14px 0 14px}.detail-copy p{font-size:24px;line-height:1.75}.detail-info{position:absolute;left:60px;right:60px;top:1210px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding-top:23px;border-top:1px solid var(--line)}.detail-info p{font-size:22px;margin-top:7px}
+/* 02 / Two days: times belong to time allocation, never inferred from map length. */
+.day-photos{position:absolute;left:60px;right:60px;top:320px;display:grid;grid-template-columns:1fr 1fr;gap:42px;height:230px}.day-photos>.photo,.day-photos>.slot{height:230px;min-height:0}.day-photos>.photo{object-position:center top}.day-cols{position:absolute;left:60px;right:60px;top:582px;display:grid;grid-template-columns:1fr 1fr;gap:42px}.day-head{display:flex;align-items:baseline;gap:20px;padding-bottom:20px;border-bottom:2px solid var(--accent)}.day-head .n{font-size:52px}.day-head h2{font-size:32px}.time-row{display:grid;grid-template-columns:92px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.time{font-family:Georgia,serif;font-size:30px;color:var(--accent);padding-top:3px}.time-row h3{font-size:26px}.time-row p{font-size:21px;line-height:1.6;color:var(--muted);margin-top:6px}.day-note{position:absolute;left:60px;right:60px;top:1260px;border-left:3px solid var(--accent);padding:3px 0 3px 22px}.day-note p{font-size:23px;line-height:1.6}
+/* 03 / Practical groups + budget ledger; one page can also use either half. */
+.check-cols{position:absolute;left:60px;right:60px;top:326px;display:grid;grid-template-columns:445px 445px;gap:70px}.check-group{padding:0 0 25px;margin-bottom:22px;border-bottom:1px solid var(--line)}.check-group h2{display:flex;gap:20px;font-size:31px;margin-bottom:14px}.check-group p{font-size:24px;line-height:1.8;padding-left:55px}.budget{border-top:3px solid var(--accent);padding-top:22px}.budget h2{margin-top:11px}.budget-total{display:flex;align-items:baseline;gap:12px;margin-top:20px;margin-bottom:24px}.budget-total b{font:400 90px/1.1 Georgia,serif;color:var(--accent)}.budget-total span{font-size:23px}.money-row{display:flex;justify-content:space-between;gap:25px;border-bottom:1px solid var(--line);padding:14px 0;font-size:25px}.money-row b{font-family:Georgia,serif;font-size:29px;font-weight:400}.budget .small{margin-top:22px;font-size:21px}.check-bottom{position:absolute;left:60px;right:60px;top:1080px;display:grid;grid-template-columns:470px 1fr;gap:38px;align-items:center}.check-bottom .slot,.check-bottom .photo{height:210px}.check-bottom h2{font-size:32px}.check-bottom p{font-size:23px;line-height:1.7;margin-top:12px}
+/* 04 / Annotation: keep source aspect ratio; all marks share its viewBox. */
+.annotation-frame{position:absolute;left:60px;top:320px;width:960px;height:640px}.annotation-frame>svg{position:absolute;inset:0;width:960px;height:640px;pointer-events:none}.annotation-frame .photo{object-fit:fill}.anno-line{fill:none;stroke:#fff5d6;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.anno-target{fill:none;stroke:#fff5d6;stroke-width:3}.anno-badge{fill:var(--accent);stroke:var(--paper);stroke-width:2}.anno-number{font:22px Georgia,serif;fill:white;text-anchor:middle}.annotation-bottom{position:absolute;left:60px;right:60px;top:998px;display:grid;grid-template-columns:350px 1fr;gap:40px}.crop{height:220px;background-size:260%;background-position:57% 45%;background-repeat:no-repeat}.annotation-bottom figcaption{font-size:19px;color:var(--muted);margin-top:12px}.annotation-notes{display:grid;gap:19px}.annotation-notes>div{display:grid;grid-template-columns:42px 1fr;gap:16px}.annotation-notes .n{font-size:31px;line-height:1.5}.annotation-notes h3{font-size:25px}.annotation-notes p{font-size:22px;line-height:1.6;color:var(--muted);margin-top:4px}
+/* 05 / Common criteria, aligned rows and conditional conclusions. */
+.compare-photos{position:absolute;left:60px;right:60px;top:320px;display:grid;grid-template-columns:1fr 1fr;gap:50px}.compare-photos .slot,.compare-photos .photo{height:330px}.compare-photos h2{margin-top:18px;font-size:34px}.compare-photos .label{margin-left:16px;font-weight:300;font-size:19px;letter-spacing:1px}.compare-table{position:absolute;left:60px;right:60px;top:755px;border-top:2px solid var(--accent)}.compare-row{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:24px;border-bottom:1px solid var(--line);padding:20px 0;min-height:113px}.compare-row p{font-size:25px;line-height:1.65}.compare-row .criterion{text-align:center;color:var(--accent);font-size:20px}.compare-choice{position:absolute;left:60px;right:60px;top:1150px;display:grid;grid-template-columns:1fr 1fr;gap:50px}.choice{background:#e3ece8;padding:22px 26px}.choice h3{font-size:25px;color:var(--accent)}.choice p{font-size:22px;line-height:1.65;margin-top:8px}
+/* 06 / Geographic map with source attribution and a separate photo legend. */
+.map-layout{position:absolute;left:60px;right:60px;top:320px;display:grid;grid-template-columns:650px 280px;gap:30px}.map-art{width:650px;height:850px}.map-art>svg{display:block;width:650px;height:850px}.map-source{font-size:17px;line-height:1.7;margin-top:11px;color:var(--muted)}.map-stops{display:grid;gap:22px}.map-stop .slot,.map-stop .photo{height:175px}.map-stop .portrait{height:235px;object-fit:contain;background:#e2e8e5}.map-stop h3{font-size:27px;margin:10px 0 3px}.map-stop h3 .n{font-size:29px;margin-right:12px}.map-stop p{font-size:21px;line-height:1.6;color:var(--muted)}.map-note{position:absolute;left:60px;right:60px;top:1254px;display:flex;gap:20px;align-items:baseline}.map-note p{font-size:22px}.map-note .dash{width:56px;border-top:3px dashed var(--accent);flex-shrink:0;align-self:center}
+@media print{body{background:white}article{margin:0;break-after:page}}
+</style>
+<style id="travel-mag-edition">
+/* Mobile-reading supplements for the six travel information layouts. */
+article:is(.detail,.itinerary,.checklist,.annotation,.comparison,.geographic-route){--ink:#202626;--muted:#465553;--paper:#f9faf7;--line:#aab5b0;--accent:#26443e;background:var(--paper)}
+article:is(.detail,.itinerary,.checklist,.annotation,.comparison,.geographic-route) .title h1{font:500 62px/1.12 "Songti SC","Noto Serif SC",serif;letter-spacing:-1px}
+article:is(.detail,.itinerary,.checklist,.annotation,.comparison,.geographic-route) .deck{font-size:30px;line-height:1.45}
+article:is(.detail,.itinerary,.checklist,.annotation,.comparison,.geographic-route) :is(.check-group,.map-stop,.annotation-notes section,.detail-grid figure) p{font-size:29px;line-height:1.45}
+article:is(.detail,.itinerary,.checklist,.annotation,.comparison,.geographic-route) .running{border-top:4px solid var(--ink)}
+</style>
+</head>
+<body>
+<article data-page="detail" data-function="detail" class="detail">
+
+  <div class="title"><h1>故宫，把目光放慢一点</h1><p class="deck">从完整的院落，到屋顶的纹理，用三个尺度读一处建筑。</p></div>
+  <figure class="detail-hero"><div class="slot" data-slot="palace" data-image-policy="raster" data-placeholder>地点主图 · 横幅</div><figcaption>01 / 先看建筑与广场的整体关系</figcaption></figure>
+  <div class="detail-grid">
+    <figure><div class="slot" data-slot="palace-court" data-image-policy="raster" data-placeholder>院落细节</div><h3><span class="n">02</span> 层层展开的院落</h3><p>保留前景、台基与殿宇，让纵深成为画面的一部分。</p></figure>
+    <figure><div class="slot" data-slot="palace-roof" data-image-policy="raster" data-placeholder>屋顶细节</div><h3><span class="n">03</span> 把视线交给屋顶</h3><p>从屋瓦的重复纹理中，找出线条与色彩的节奏。</p></figure>
+    <div class="detail-copy"><span class="label">FIELD NOTES / 观察笔记</span><h2>不急着把<br>所有角落走完</h2><p>用一张远景交代空间，再用近景留下细节。照片里的红墙、金色屋瓦和石台基，足够串起这一页的故事。</p></div>
+  </div>
+  <div class="detail-info"><div><span class="label">地点</span><p>北京 · 故宫</p></div><div><span class="label">这一页的重点</span><p>院落空间 / 建筑细部</p></div><div><span class="label">出发前确认</span><p>开放安排 / 预约与入口</p></div></div>
+  <footer class="footer"><span>杂志风旅行 · 版式示例 / 非实时攻略</span><span class="num">01</span></footer>
+</article>
+
+<article data-page="itinerary" data-function="itinerary" class="itinerary">
+
+  <div class="title"><h1>两天，只安排两件大事</h1><p class="deck">一天看建筑，一天看园林。以下为时间分配示例。</p></div>
+  <div class="day-photos"><div class="slot" data-slot="palace-court" data-image-policy="raster" data-placeholder>第一天 · 目的地照片</div><div class="slot" data-slot="summer" data-image-policy="raster" data-placeholder>第二天 · 目的地照片</div></div>
+  <div class="day-cols">
+    <section><div class="day-head"><span class="n">01</span><h2>建筑的一天</h2></div>
+      <div class="time-row"><span class="time">08:00</span><div><h3>出发与入园缓冲</h3><p>预留 1 小时 · 不是交通预测</p></div></div>
+      <div class="time-row"><span class="time">09:00</span><div><h3>故宫 · 主线游览</h3><p>停留安排 3 小时 · 按兴趣取舍</p></div></div>
+      <div class="time-row"><span class="time">12:00</span><div><h3>午餐与休息</h3><p>预留 1.5 小时 · 含离园缓冲</p></div></div>
+      <div class="time-row"><span class="time">13:30</span><div><h3>自由活动</h3><p>预留 2 小时 · 不追加必达点</p></div></div>
+      <div class="time-row"><span class="time">15:30</span><div><h3>返程或继续慢逛</h3><p>移动另查 · 随体力收尾</p></div></div>
+    </section>
+    <section><div class="day-head"><span class="n">02</span><h2>园林的一天</h2></div>
+      <div class="time-row"><span class="time">08:00</span><div><h3>出发与入园缓冲</h3><p>预留 1 小时 · 依住宿地调整</p></div></div>
+      <div class="time-row"><span class="time">09:00</span><div><h3>颐和园 · 看园林</h3><p>停留安排 3 小时 · 选择一片区</p></div></div>
+      <div class="time-row"><span class="time">12:00</span><div><h3>午餐与休息</h3><p>预留 1.5 小时 · 含步行缓冲</p></div></div>
+      <div class="time-row"><span class="time">13:30</span><div><h3>湖边漫步</h3><p>停留安排 2 小时 · 可随时缩短</p></div></div>
+      <div class="time-row"><span class="time">15:30</span><div><h3>为返程留出余量</h3><p>移动另查 · 不压着末班时间</p></div></div>
+    </section>
+  </div>
+  <div class="day-note"><p>游览时间与移动时间分开写。日期、开放安排和交通核验后，再落成真实行程。</p></div>
+  <footer class="footer"><span>杂志风旅行 · 时间为安排示例</span><span class="num">02</span></footer>
+</article>
+
+<article data-page="checklist" data-function="checklist" class="checklist">
+
+  <div class="title"><h1>把准备工作，留在出发前</h1><p class="deck">按行动分组，把要确认的事与要携带的物品分开。</p></div>
+  <div class="check-cols">
+    <section>
+      <div class="check-group"><h2><span class="n">01</span> 提前确认</h2><p>开放日期与入园时段<br>预约渠道与证件要求<br>同行人的体力和需求</p></div>
+      <div class="check-group"><h2><span class="n">02</span> 前一晚检查</h2><p>天气、鞋履与随身水<br>手机电量和充电设备<br>订单、证件与离线信息</p></div>
+      <div class="check-group"><h2><span class="n">03</span> 当天再核对</h2><p>实际入口与交通状态<br>返程时间与休息位置<br>临时调整时的备用安排</p></div>
+    </section>
+    <section class="budget"><span class="label">BUDGET / 记账示例</span><h2>先设一个花费上限</h2><div class="budget-total"><span>¥</span><b>800</b><span>/ 人</span></div>
+      <div class="money-row"><span>住宿分摊</span><b>300</b></div><div class="money-row"><span>餐饮</span><b>200</b></div><div class="money-row"><span>市内交通</span><b>80</b></div><div class="money-row"><span>门票与体验</span><b>120</b></div><div class="money-row"><span>机动余量</span><b>100</b></div>
+      <p class="small">演示口径：2 天 / 1 人，不含往返大交通。数字仅示范记账结构，不代表北京实际报价。</p>
+    </section>
+  </div>
+  <div class="check-bottom"><div class="slot" data-slot="summer-lake" data-image-policy="raster" data-placeholder>旅途照片 · 横幅</div><div><h2>给行程留一点弹性</h2><p>清单的价值，是让你少操心。准备妥当后，把注意力还给眼前的风景。</p></div></div>
+  <footer class="footer"><span>杂志风旅行 · 金额为演示数据</span><span class="num">03</span></footer>
+</article>
+
+<article data-page="annotation" data-function="annotation" class="annotation">
+
+  <div class="title"><h1>皇穹宇，先看这三个位置</h1><p class="deck">在实景照片上标出观察重点，再用局部图补充细节。</p></div>
+  <div class="annotation-frame"><div class="slot" data-slot="temple-vault" data-image-policy="raster" data-placeholder>实景原图 · 保持 3:2 比例</div>
+    <!-- Annotation geometry belongs to this photo only. Recompute on any replacement or crop. -->
+    <svg viewBox="0 0 960 640" data-image-policy="diagram" data-image-reason="Photo-specific callouts to roof finial, plaque and painted beams" aria-label="皇穹宇照片观察落点">
+      <path class="anno-line" d="M204 66 H420 L482 91"/><circle class="anno-target" cx="482" cy="91" r="14"/>
+      <path class="anno-line" d="M770 248 H585 L450 282"/><circle class="anno-target" cx="450" cy="282" r="28"/>
+      <path class="anno-line" d="M786 477 L727 446 L636 347"/><circle class="anno-target" cx="636" cy="347" r="24"/>
+      <circle class="anno-badge" cx="180" cy="66" r="25"/><text class="anno-number" x="180" y="74">01</text>
+      <circle class="anno-badge" cx="795" cy="248" r="25"/><text class="anno-number" x="795" y="256">02</text>
+      <circle class="anno-badge" cx="802" cy="494" r="25"/><text class="anno-number" x="802" y="502">03</text>
+    </svg>
+  </div>
+  <div class="annotation-bottom"><figure><div class="slot crop" data-slot="temple-vault-crop" data-image-policy="raster" data-placeholder>同源照片 · 局部放大</div><figcaption>原照片局部 / 不同于另一处机位</figcaption></figure>
+    <div class="annotation-notes"><div><span class="n">01</span><section><h3>顶部轮廓</h3><p>留出屋顶上方的天空，让轮廓完整可见。</p></section></div><div><span class="n">02</span><section><h3>匾额位置</h3><p>以匾额为视觉参照，观察建筑的正面关系。</p></section></div><div><span class="n">03</span><section><h3>檐下彩绘</h3><p>把细节单独放大，交代纹样与色彩。</p></section></div></div>
+  </div>
+  <footer class="footer"><span>杂志风旅行 · 照片观察 / 不指示现场站位</span><span class="num">04</span></footer>
+</article>
+
+<article data-page="comparison" data-function="comparison" class="comparison">
+
+  <div class="title"><h1>想看建筑，还是想看湖？</h1><p class="deck">用相同的三个维度，选择更接近这次旅行期待的一天。</p></div>
+  <div class="compare-photos"><figure><div class="slot" data-slot="palace-court" data-image-policy="raster" data-placeholder>方案 A · 实景照片</div><h2>故宫<span class="label">PALACE ARCHITECTURE</span></h2></figure><figure><div class="slot" data-slot="summer-lake" data-image-policy="raster" data-placeholder>方案 B · 实景照片</div><h2>颐和园<span class="label">GARDEN &amp; LAKE</span></h2></figure></div>
+  <div class="compare-table">
+    <div class="compare-row"><p>院落、殿宇与屋顶层次</p><span class="criterion">主要看点</span><p>湖面、园林与建筑景观</p></div>
+    <div class="compare-row"><p>空间秩序、建筑线条<br>局部材质与装饰细节</p><span class="criterion">观察主题</span><p>水岸关系、远近景层次<br>园林里的季节与光线</p></div>
+    <div class="compare-row"><p>先看整体空间<br>再选几处细节展开</p><span class="criterion">记录方式</span><p>先留一张开阔远景<br>再记录沿途片段</p></div>
+  </div>
+  <div class="compare-choice"><div class="choice"><h3>更想细看建筑 → 故宫</h3><p>把院落与细部作为这一天的主线。</p></div><div class="choice"><h3>更想看水岸园林 → 颐和园</h3><p>把湖景与沿途观察作为这一天的主线。</p></div></div>
+  <footer class="footer"><span>杂志风旅行 · 兴趣维度示例 / 非优劣排名</span><span class="num">05</span></footer>
+</article>
+
+<article data-page="geographic-route" data-function="route" class="geographic-route">
+
+  <div class="title"><h1>天坛，从南向北看三个点</h1><p class="deck">点位按真实坐标落图。编号表达建议顺序，虚线不代表可通行路径。</p></div>
+  <div class="map-layout"><div><div class="map-art slot" data-slot="geographic-map" data-image-policy="diagram" data-image-reason="Replace with sourced, projected geographic map" data-placeholder>地理底图 + WGS84 点位</div><p class="map-source" data-map-attribution>正式制作时填写地图来源、数据日期与许可署名。<br>不得把示意曲线或装饰道路当作真实地图。</p></div>
+    <div class="map-stops"><section class="map-stop"><div class="slot" data-slot="temple-altar" data-image-policy="raster" data-placeholder>点位 01 · 实景</div><h3><span class="n">01</span>圜丘</h3><p>从南侧的圜丘开始观察。</p></section><section class="map-stop"><div class="slot" data-slot="temple-vault" data-image-policy="raster" data-placeholder>点位 02 · 实景</div><h3><span class="n">02</span>皇穹宇</h3><p>继续向北，看圆形建筑。</p></section><section class="map-stop"><div class="slot portrait" data-slot="temple-portrait" data-image-policy="raster" data-placeholder>点位 03 · 实景</div><h3><span class="n">03</span>祈年殿</h3><p>北侧点位，保留完整轮廓。</p></section></div>
+  </div>
+  <div class="map-note"><span class="dash"></span><p>虚线：游览顺序连接。实际步道、出入口与开放状态以现场为准。</p></div>
+  <footer class="footer"><span>杂志风旅行 · 地理关系示例 / 不作导航</span><span class="num">06</span></footer>
+</article>
+</body>
+</html>

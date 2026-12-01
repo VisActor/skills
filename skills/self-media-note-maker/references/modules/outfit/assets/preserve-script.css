@@ -1,0 +1,20 @@
+/* Existing manuscript: retain every character, fit headings and reserve space. */
+.preserve-script .fp-header h1{font-size:46px!important;line-height:1.25}
+.preserve-script .fp-header .dek{font-size:24px;line-height:1.5;white-space:pre-line}
+.preserve-script.fp-breakdown .fp-main{top:380px;height:870px}
+.preserve-script.fp-breakdown .fp-side{margin-top:0;top:365px!important;height:455px}
+.preserve-script.fp-breakdown .fp-side:nth-of-type(n+4){top:855px!important}
+.preserve-script .fp-side h2{font-size:23px;line-height:1.3}
+.preserve-script .fp-side p{font-size:20px;line-height:1.45;white-space:pre-line}
+.preserve-script .fp-side .detail-img{height:115px}
+.preserve-script .overview-note b{font-size:25px}
+.preserve-script .overview-note p{font-size:21px;white-space:pre-line}
+.preserve-script .takeaway,.preserve-script .recap-advice{font-size:25px;line-height:1.5;white-space:pre-line}
+.preserve-script.scrap h1.tiles{flex-wrap:wrap;justify-content:flex-start;font-size:45px;line-height:1.2;margin-bottom:20px}
+.preserve-script.scrap header>p{font-size:26px;line-height:1.45;white-space:pre-line}
+.preserve-script.scrap .cutouts{margin-top:45px}
+.preserve-script.scrap figcaption b{font-size:26px}
+.preserve-script.scrap figcaption p{font-size:23px;line-height:1.45}
+.preserve-script.scrap .memo{font-size:22px;line-height:1.45}
+
+.preserve-script.scrap-cover .paper-cut,.preserve-script.scrap-cover .scene-paper{height:520px}

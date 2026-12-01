@@ -1,0 +1,231 @@
+*{box-sizing:border-box}
+body{margin:0; background:#d7d1c2; color:#382f27; font:26px/1.48 "Noto Sans SC","PingFang SC",sans-serif}
+article{position:relative; width:1080px; height:1440px; overflow:hidden; padding:65px 66px 76px 88px; background-color:#f3e9d6; background-image:radial-gradient(#9e75462a .8px,transparent 1px),linear-gradient(90deg,#c3a58555 0px,transparent 24px); background-size:5px 7px,100% 100%}
+article:before{content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:#bc725755}
+.head{border-top:4px solid #574c3b; padding-top:13px}
+.kicker,footer{display:flex; justify-content:space-between; align-items:center}
+.kicker b{font-size:24px; color:#923c29; letter-spacing:2px}
+.kicker span{font:italic 32px Georgia,serif; color:#776648}
+h1{font:700 67px/1.21 "Noto Serif SC","Songti SC",serif; margin:21px 0 10px; letter-spacing:-2px}
+.head p{font-size:26px; margin:0}
+figure,p,h3,blockquote{margin:0}
+img{display:block; max-width:100%}
+.snap{position:relative; background:#fffaf1; padding:14px 14px 12px; box-shadow:1px 5px 9px #55402b32; transform:rotate(-2deg)}
+.snap:before{content:""; position:absolute; left:calc(50% - 68px); top:-14px; width:136px; height:39px; background:repeating-linear-gradient(92deg,#d9b6719c 0 2px,#cba76997 2px 4px); transform:rotate(-7deg); z-index:2; clip-path:polygon(2% 3%,100% 0,97% 21%,100% 33%,97% 64%,100% 83%,98% 100%,0 95%,3% 73%,0 51%,3% 27%)}
+.snap img{width:100%; height:100%; object-fit:cover}
+.snap figcaption{font:600 25px/1.6 "Noto Serif SC",serif; text-align:center; color:#473d2e}
+.snap figcaption:empty{display:none}
+.no{font:italic 46px/.95 Georgia,serif; color:#94482e}
+.item h3,.mark-legend h3{font:700 34px/1.25 "Noto Serif SC",serif; margin-bottom:7px}
+.item p,.mark-legend p{font-size:24px; line-height:1.42}
+.layout{margin-top:65px; display:grid; grid-template-columns:43% 1fr; gap:40px; align-items:center; height:810px}
+.hero .snap{height:660px}
+.hero img{object-position:54% 50%}
+.details{display:grid; gap:20px}
+.item{display:grid; align-items:center; grid-template-columns:40px 105px 1fr; gap:12px; border-top:2px solid #ad9e80; padding:20px 0 8px}
+.item img{width:105px; height:125px; object-fit:contain}
+.memo{position:absolute; left:88px; right:66px; bottom:95px; border-top:1px dashed #aa947a; padding-top:15px; font-size:24px}
+.memo b{color:#8b402b}
+footer{position:absolute; left:88px; right:66px; bottom:30px; border-top:1px solid #b6a588; padding-top:10px; font-size:17px}
+footer i{font:italic 24px Georgia}
+
+.cover-pair,.twoshots{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:84px; align-items:start}
+.cover-pair>div:nth-child(2),.twoshots .side:nth-child(2){margin-top:90px}
+.cover-pair>div:nth-child(2) .snap,.side:nth-child(2) .snap{transform:rotate(3deg)}
+.cover-pair img{height:555px}
+.cover-pair p,.side p{font-size:23px; margin:20px 10px}
+blockquote{font:600 39px/1.54 "Noto Serif SC",serif; color:#733a27; border-left:7px solid #a25338; padding:4px 28px}
+.overview blockquote{margin-top:58px}
+.step .layout{display:block; margin-top:72px}
+.step .hero{float:right; width:30%; margin:28px 2% 0 30px}
+.step .hero .snap{height:355px}
+.step .item{grid-template-columns:65px 110px 1fr; background:#fcf8ed; padding:22px; box-shadow:1px 4px 7px #543a251a; border:0}
+.step .details{width:63%; gap:26px}
+.step .no{border-bottom:3px solid #a55538; padding-bottom:6px}
+.step .item img{height:145px}
+.analysis .layout,.case .layout{display:flex; flex-direction:column; gap:45px; height:auto; align-items:stretch; margin-top:45px}
+.analysis .hero,.case .hero{align-self:flex-start; width:100%}
+.analysis .hero .snap,.case .hero .snap{width:100%; height:345px; transform:rotate(-1deg); background:#dacbbc}
+.analysis .hero img{object-fit:contain}
+.analysis .hero.focused img{object-fit:cover}
+.case .hero .snap{width:56%; height:440px; margin:auto; transform:rotate(3deg)}
+.case .hero img{object-fit:contain}
+.analysis .details,.case .details{display:flex; gap:22px}
+.analysis .item,.case .item{flex:1; min-width:0; display:block; position:relative; background:#fdf8ed; padding:14px 20px 22px; border:0; box-shadow:0 3px 6px #76552b25}
+.analysis .item img,.case .item img{margin:0 auto 15px; width:100%; height:155px}
+.analysis .no,.case .no{position:absolute; top:13px; left:15px; font-size:32px}
+.stage .head .kicker span{font:600 28px "Noto Serif SC",serif; color:#8b402b}
+.stage .details{border-left:3px solid #997e58; padding-left:23px}
+.stage .item{position:relative; border:0}
+.stage .item:before{content:""; position:absolute; left:-32px; top:45%; background:#997e58; border-radius:50%; width:15px; height:15px}
+
+.marked{display:grid; grid-template-columns:66% 1fr; gap:27px; align-items:center; margin-top:95px}
+.marked .snap{padding:0; border:14px solid #fff8eb}
+.marked svg{position:absolute; inset:0; width:100%; height:100%; fill:#923c29; stroke:#fff3d8; stroke-width:.5}
+.marked text{fill:white; stroke:none; font:3.8px sans-serif; text-anchor:middle; dominant-baseline:central}
+.mark-legend section{margin:35px 0; border-top:1px solid #9e8668; padding-top:12px}
+.mark-legend .no{display:block; margin:5px 0 12px}
+
+.twoshots{margin-top:50px; gap:42px}
+.twoshots .snap img{height:490px}
+.twoshots .side:nth-child(2){margin-top:45px}
+/* Align the two outfits and the corresponding observations along the same columns. */
+.comparison .twoshots .side:nth-child(2){margin-top:0}
+.pair-notes{border-top:2px solid #ab987a}
+.pair-row{display:grid;grid-template-columns:1fr 1fr;column-gap:42px;padding:12px 10px 16px}
+.pair-row + .pair-row{border-top:1px dashed #b7a689}
+.pair-row b{grid-column:1/-1;font-size:21px;color:#91472e}
+.pair-row span{font-size:25px}
+.result .twoshots{grid-template-columns:38% 1fr; align-items:end; gap:38px}
+.result .twoshots .side:first-child img{height:385px}
+.result .twoshots .side:nth-child(2){margin-top:0}
+.result .twoshots .side:nth-child(2) img{height:515px}
+.closing{position:relative; margin-top:60px; min-height:790px}
+.closing .snap{width:60%; height:685px; margin-left:5%; transform:rotate(-4deg)}
+.closing blockquote{position:relative; margin:-170px 0 0 28%; padding:28px 33px; box-shadow:2px 4px 8px #785a2e29; background:repeating-linear-gradient(#fff9e7 0 52px,#d4cbb7 53px,#fff9e7 54px); transform:rotate(2deg); font-size:41px}
+
+
+article {margin:0 auto 36px}
+
+.snap img {object-fit:contain}
+
+.marked .snap {justify-self:center; width:max-content; max-width:100%}
+
+.pin-photo {position:relative; width:fit-content; max-width:100%}
+
+.marked .pin-photo img {width:auto; max-width:100%; height:auto; max-height:770px}
+
+.pin {position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; width:42px; height:42px; border:3px solid #fff8ec; border-radius:50%; background:#923c29; color:white; font:600 22px/1 "Noto Sans SC",sans-serif}
+
+.item small {font-size:16px; color:#786a55}
+
+.item:not(:has(img))>div {grid-column:2/-1}
+
+.memo {display:flex; gap:25px}
+.memo section {flex:1; min-width:0}
+.memo:empty {display:none}
+
+.cover-pair.count-1 {max-width:65%; margin-inline:auto; grid-template-columns:1fr}
+
+.cover-pair.count-3,.cover-pair.count-4,.cover-pair.count-5,.cover-pair.count-6 {grid-template-columns:repeat(3,1fr); margin-top:45px}
+
+.cover-pair:is(.count-4,.count-5,.count-6) img {height:270px}
+
+.cover-pair:is(.count-3,.count-4,.count-5,.count-6)>div {margin-top:0}
+
+.layout:is(.count-4,.count-5,.count-6) .details {gap:8px}
+
+.layout:is(.count-4,.count-5,.count-6) .item {padding:8px}
+
+.layout:is(.count-4,.count-5,.count-6) .item img {height:88px}
+
+:is(.analysis,.case) .layout:is(.count-4,.count-5,.count-6) .details {display:grid; grid-template-columns:repeat(3,1fr)}
+
+:is(.analysis,.case) .layout:is(.count-4,.count-5,.count-6) .hero .snap {height:230px}
+/* Leave room for the corners of tilted photographs inside each layout column. */
+.snap {margin-inline:16px}
+.analysis .hero .snap {width:calc(100% - 32px)}
+.item .no {font-size:33px}
+.closing blockquote {margin-right:16px}
+
+article :is(.headline,.head p,.side p,.item p,.cover-pair p,.mark-legend p,blockquote p,.pair-row span){white-space:pre-line}
+
+/* Cut-paper journal, the shared visual language for every style_two function. */
+.scrap{isolation:isolate;padding:95px 79px 64px 100px;color:#332f35;background-color:#f8f7ef;background-image:linear-gradient(90deg,transparent 63px,#cd7b83 64px 66px,transparent 67px),repeating-linear-gradient(0deg,transparent 0 51px,#8db4b8 52px,transparent 54px)}
+.scrap:before{inset:0;border:0;width:auto;height:auto;pointer-events:none;z-index:4;opacity:.10;background:repeating-linear-gradient(37deg,#897c715c 0 .6px,transparent 1px 3px),repeating-linear-gradient(101deg,transparent 0 4px,#ada19560 4.5px 5px)}
+.scrap header,.scrap .cutouts,.scrap aside{position:relative;z-index:1}.scrap h1.tiles{display:flex;align-items:center;gap:3px;margin:5px 0 36px;font:900 min(120px,calc(800px / var(--letters)))/1.13 "Noto Serif SC","Songti SC",serif;letter-spacing:0}.tiles span{--tile:#bcd3bf;--type:#325650;color:var(--type);background:var(--tile);display:block;padding:.08em .045em .12em;transform:rotate(-5deg);clip-path:polygon(3% 6%,92% 0,100% 9%,97% 92%,86% 100%,1% 96%)}.tiles span:nth-child(4n+2){--tile:#e4b8c7;--type:#954626;transform:rotate(4deg);font-family:"Noto Serif SC","Songti SC",serif}.tiles span:nth-child(4n+3){--tile:#e3cc99;--type:#523448;transform:rotate(-2deg)}.tiles span:nth-child(4n){--tile:#a4c9cd;--type:#34435a;transform:rotate(6deg)}
+.scrap header>p,.scrap figcaption,.scrap aside{font-family:"Kaiti SC","STKaiti","Songti SC",serif}.scrap header>p{font-size:30px}.scrap .leaf{position:absolute;z-index:0;left:7%;top:47%;width:89%;height:24%;transform:rotate(-4deg);background:linear-gradient(120deg,#d9c4a1,#eee1c8 53%,#dbc5a8);clip-path:polygon(1% 5%,12% 3%,21% 5%,38% 0,45% 4%,62% 2%,77% 4%,97% 0,100% 9%,98.8% 27%,100% 45%,98% 66%,99% 83%,98% 100%,86% 96%,70% 99%,58% 97%,38% 100%,29% 96%,15% 99%,0 96%,1.5% 67%,0 49%,2% 32%)}
+.scrap .cutouts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:7px;margin:46px 0 0}
+.scrap figure{min-width:0;margin:0;--backing:#e0c9a6}.scrap figure:nth-child(2){--backing:#bfbacb}.scrap figure:nth-child(3){--backing:#b9d8c7}.scrap figure:nth-child(4){--backing:#e4b8c2}
+.scrap .paper-cut{display:block;width:100%;height:730px;overflow:visible}.scrap .paper-backing{fill:var(--backing);stroke:var(--backing)}.scrap .paper-shadow{fill:#524735;opacity:.22}
+.scrap figcaption{padding:10px 6px 0;font-size:24px;line-height:1.4}.scrap figcaption b{font-size:30px}.scrap figcaption p{margin-top:5px}.scrap aside{margin-top:34px;font-size:25px}.scrap footer{font-size:16px;bottom:20px}
+.scrap-items{padding:108px 136px 68px 115px;background-color:#ded6da;background-image:repeating-linear-gradient(0deg,transparent 0 34px,#aca6b0 35px,transparent 36px),repeating-linear-gradient(90deg,transparent 0 34px,#aca6b0 35px,transparent 36px)}
+.scrap-items .leaf{left:5%;top:3.5%;width:92%;height:93%;clip-path:none;transform:rotate(.45deg);background:#f6f0e7;border-radius:39px 9px 14px 24px;box-shadow:-7px 7px 0 #d0c5b8,-12px 11px 0 #e9e3d8}.scrap-items:after{content:"";position:absolute;right:0;top:6%;height:87%;width:80px;background:radial-gradient(ellipse 11px 12px at 12px 20px,#332e31 70%,#a1978e 85%,transparent 100%) 0 0/100% 48px,linear-gradient(166deg,transparent 36%,#4a4343 37%,#9e9690 43%,#302e30 48%,transparent 50%) 11px -6px/72px 48px repeat-y;z-index:2}
+.scrap-items .cutouts{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:44px;row-gap:22px;margin-top:25px}.scrap-items .paper-cut{height:285px}.scrap-items .n2 .paper-cut{height:490px}.scrap-items figcaption{padding:0 8px 0 14px}.scrap-items figcaption b{font-size:27px}.scrap-items figcaption p{font-size:22px}.scrap-items aside{margin-top:22px}.scrap-items footer{left:110px;right:134px;bottom:74px}
+
+.scrap .scene-paper{height:730px;display:grid;align-items:center}
+.scrap .scene-paper img{width:100%;height:auto;max-height:100%;object-fit:contain;border:9px solid #f7efdf;box-shadow:2px 5px 0 #655f522f}
+.scrap-items .scene-paper{height:285px}.scrap-items .n2 .scene-paper{height:490px}
+
+/* One notebook throughout. Keep the photo and its original coordinate system on evidence pages. */
+.scrap{background-size:auto}
+.scrap header>p,.scrap aside,.scrap figcaption p{white-space:pre-line}
+.scrap .memo{position:relative;left:auto;right:auto;bottom:auto;padding:0;border:0;display:block}
+.scrap .memo:empty{display:none}
+.scrap-cover .cutouts:is(.n4,.n5,.n6){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;row-gap:24px}
+.scrap-cover .cutouts.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scrap-cover .cutouts:is(.n4,.n5,.n6) :is(.paper-cut,.scene-paper){height:290px}
+.scrap-cover .cutouts:is(.n4,.n5,.n6) figcaption{font-size:21px}
+.scrap-inner{padding:90px 120px 75px 90px}
+.scrap-inner .layout,.scrap-inner .marked,.scrap-inner .twoshots,.scrap-inner .closing,.scrap-inner .pair-notes{position:relative;z-index:1}
+.scrap-inner .snap{background:#c6dac8;padding:10px;transform:rotate(-1deg);box-shadow:3px 4px 0 #695c5033}
+.scrap-inner .snap:before{display:none}
+.scrap-inner .snap img{object-fit:contain}
+.scrap-inner .focused img{object-fit:cover}
+.scrap-inner .side:nth-child(2) .snap{background:#ddd0e0;transform:rotate(1.5deg)}
+.scrap-inner .item,.scrap-inner .mark-legend section{background:#f3e8ba;border:0;padding:14px 18px;clip-path:polygon(1% 3%,32% 1%,61% 3%,100% 0,99% 94%,77% 98%,41% 96%,0 100%)}
+.scrap-inner .item:nth-child(3n+2),.scrap-inner .mark-legend section:nth-child(2){background:#d4e3d8}
+.scrap-inner .item:nth-child(3n){background:#ead4dc}
+.scrap-inner .no,.scrap-inner .pair-row b{color:#644758}
+.scrap-inner .stage-tab{display:inline-block;padding:2px 18px;margin-bottom:6px;background:#dbddab;color:#435641;font-size:22px;transform:rotate(-2deg)}
+.scrap-inner .pin{background:#583b54}
+.scrap-inner .pair-notes{padding:5px 16px 12px;background:#faf6e9;border-top:3px solid #bba795}
+.scrap-inner .closing blockquote{background:#dce6cc;border:0;color:#344b40;clip-path:polygon(2% 1%,99% 3%,100% 93%,78% 100%,55% 96%,30% 99%,0 94%);padding:40px}
+.scrap-inner .memo{position:absolute;left:90px;right:120px;bottom:119px;display:flex;margin:0;gap:22px;font-size:22px}
+.scrap-inner .memo:empty{display:none}
+.scrap-inner .memo section{border-top:2px dashed #b6ac98;padding-top:9px}
+.scrap-inner .snap figcaption{padding:6px 0}
+.scrap h1.tiles{font-size:min(103px,calc(706px / var(--letters)));padding:4px 10px}
+.scrap-inner .hero,.scrap-inner .side{min-width:0}
+.scrap-inner .snap{margin-inline:14px}
+.scrap-inner .snap.sticker{background:none;box-shadow:none;transform:none;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.scrap-inner .sticker .paper-cut{height:100%;width:100%}
+.scrap-inner .twoshots .sticker{height:520px}
+.scrap-inner.result .side:first-child .sticker{height:435px}
+.scrap-inner .sticker figcaption:not(:empty){width:fit-content;justify-self:center;background:#dce6cc;padding:2px 12px;transform:rotate(-1deg)}
+.scrap-inner .side:nth-child(2) .sticker figcaption{background:#ead4dc}
+
+/* Size the artwork from the space left by the actual headline, notes and imprint. */
+.scrap-inner{display:flex;flex-direction:column;gap:24px;padding:85px 126px 78px 94px}
+.scrap-inner header,.scrap-inner footer,.scrap-inner .memo,.scrap-inner .pair-notes{flex:none}
+.scrap-inner h1.tiles{margin-bottom:15px}
+.scrap-inner :is(.layout,.marked,.twoshots,.closing){flex:1;min-height:0;height:auto;margin:0}
+.scrap-inner .memo,.scrap-inner footer{position:relative;inset:auto;margin:0}
+.scrap-inner footer{z-index:1}
+.scrap-inner .memo{font-size:23px}
+.scrap-inner .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;gap:25px}
+.scrap-inner .layout .hero{display:grid;align-items:stretch;width:auto;height:auto;align-self:stretch;margin:0;float:none;min-height:0}
+.scrap-inner .layout .hero .snap,.scrap-inner .closing .snap{margin:0;width:100%;height:100%;min-height:0}
+.scrap-inner .layout .details{display:grid;grid-template-columns:minmax(0,1fr);width:auto;align-content:center;gap:12px;min-width:0}
+.scrap-inner .layout .item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;position:relative;padding:15px 18px;min-width:0}
+.scrap-inner .layout .item .no{position:static;font-size:24px;grid-column:1;align-self:start;grid-row:1}
+.scrap-inner .layout .item img{grid-column:2;width:100%;height:105px;object-fit:contain;margin:0}
+.scrap-inner .layout .item>div{grid-column:2}
+.scrap-inner .layout .item:not(:has(img))>div{grid-row:1}
+.scrap-inner .layout .item h3{font-size:29px}
+.scrap-inner .layout .item p{font-size:23px;line-height:1.42}
+.scrap-inner .layout:is(.count-4,.count-5,.count-6) .details{gap:8px}
+.scrap-inner .layout:is(.count-4,.count-5,.count-6) .item{grid-template-columns:30px auto minmax(0,1fr);padding:12px 15px}
+.scrap-inner .layout:is(.count-4,.count-5,.count-6) .item img{width:74px;height:90px}
+.scrap-inner .layout:is(.count-4,.count-5,.count-6) .item:has(img)>div{grid-row:1;grid-column:3}
+.scrap-inner .layout:is(.count-4,.count-5,.count-6) .item:not(:has(img))>div{grid-column:2/-1}
+.scrap-inner .closing{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);align-items:center;gap:10px}
+.scrap-inner .closing .snap{align-self:stretch}
+.scrap-inner .closing blockquote{margin:0;padding:29px 25px;transform:rotate(1deg);font-size:37px}
+.scrap-inner .twoshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:28px}
+.scrap-inner .twoshots .side{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;margin:0}
+.scrap-inner .twoshots .side .snap{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;height:100%;margin:0}
+.scrap-inner .twoshots .side .snap img{height:100%;min-height:0;object-fit:contain}
+.scrap-inner .twoshots .side p{margin:12px 8px}
+.scrap-inner .closing blockquote{margin-inline:6px}
+.scrap-inner .twoshots .side{padding-inline:12px}
+.scrap-inner .twoshots .snap.sticker{transform:none;background:transparent}
+.scrap-inner.result .twoshots .side:first-child .snap.sticker{height:100%}
+.scrap-inner .layout:has(.focused){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.scrap-inner .layout .focused .snap{align-self:center;height:auto;padding:10px}
+.scrap-inner .layout .focused .snap img{width:100%;height:auto;object-fit:contain}
+
+.scrap-inner .layout:has(.sticker.garment){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.scrap-inner .hero .snap.sticker.garment{max-width:100%;padding:0}
+
+.scrap-inner .item > svg{width:100%;height:100%;max-height:165px;min-height:0}

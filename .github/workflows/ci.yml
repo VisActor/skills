@@ -75,6 +75,10 @@ jobs:
       - run: node tests/browser/node_modules/playwright/cli.js install --with-deps chromium
       - run: uv run --locked python -m playwright install --with-deps chromium
       - run: uv run --locked pytest tests/person_poster -q -m poster_browser
+      - name: Note preview, font and portable-media browser regressions
+        env:
+          NOTE_REQUIRE_BROWSER: '1'
+        run: uv run --locked pytest tests/self_media_note_maker/test_browser_fonts.py tests/self_media_note_maker/test_preview_images.py tests/self_media_note_maker/test_portable_images.py -q
       - run: node --test tests/test_browser_assets.mjs tests/test_browser_checks.mjs tests/test_story_vseed.cjs tests/test_person_poster_runtime.mjs
       - name: Unit data-storytelling mechanisms
         run: node --test tests/unit_data_storytelling/*.test.mjs

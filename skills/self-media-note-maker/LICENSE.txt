@@ -1,0 +1,9 @@
+LicenseRef-Proprietary
+
+This package is proprietary. No additional open-source, redistribution, or
+third-party asset rights are granted by this notice. Use and distribution
+remain subject to the permissions of the rights holder and the applicable
+internal platform terms.
+
+The separate Noto font license notices apply only to their corresponding
+fonts. User-supplied, downloaded, or generated assets retain their own terms.

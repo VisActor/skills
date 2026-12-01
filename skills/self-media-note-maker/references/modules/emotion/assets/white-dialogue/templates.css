@@ -1,0 +1,56 @@
+:root{--ink:#282b28;--sage:#879275;--ochre:#dfb857;--clay:#bc8267}
+*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:var(--ink)}
+.page{position:relative;width:1080px;height:1440px;overflow:hidden;background:#fff;font:44px/1.48 "LXGW WenKai",'Kaiti SC',serif;margin:24px auto;isolation:isolate}
+.page *{margin:0}.words{position:absolute;white-space:pre-line;font-weight:400;z-index:2;overflow-wrap:break-word}
+.art{position:absolute;object-fit:contain;display:block;z-index:0}
+.page h1,.page h2{font-weight:400}.center{text-align:center}
+.stem{position:absolute;width:44px;height:66px;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;z-index:2}
+.resonance .title{left:92px;top:107px;width:910px;font-size:82px;line-height:1.32;letter-spacing:1px}
+.resonance .thought{left:620px;top:390px;width:350px;font-size:44px;transform:rotate(2deg)}
+.resonance .stem{left:632px;top:525px;transform:rotate(18deg)}
+.resonance .hero{left:180px;top:505px;width:720px;height:720px}
+.resonance .caption{left:100px;top:1254px;width:880px;font-size:43px;text-align:center}
+.scene .panel{position:absolute;left:65px;width:950px;height:620px}
+.scene .panel-top{top:65px;border:2px solid #30332e;border-radius:3px 6px 2px 5px;transform:rotate(-.2deg)}
+.scene .panel-bottom{top:755px}
+.scene .top-caption{left:56px;top:36px;width:830px;font-size:43px}
+.scene .top-art{left:78px;top:145px;width:450px;height:450px}
+.scene .top-thought{left:550px;top:255px;width:310px;font-size:45px;transform:rotate(2deg)}
+.scene .top-stem{left:535px;top:382px;transform:rotate(25deg)}
+.scene .left-dialogue{left:48px;top:5px;width:470px;font-size:42px}
+.scene .right-dialogue{left:515px;top:130px;width:414px;font-size:40px}
+.scene .bottom-art{left:95px;top:155px;width:490px;height:490px}
+.scene .left-stem{left:250px;top:88px;transform:rotate(-30deg)}
+.scene .right-stem{left:620px;top:267px;transform:rotate(28deg)}
+.metaphor .title{left:94px;top:105px;width:900px;font-size:69px;line-height:1.4}
+.metaphor .hero{left:130px;top:408px;width:820px;height:820px}
+.metaphor .metaphor-label{left:282px;top:622px;width:286px;text-align:center;font-size:55px;color:#fff;line-height:1.4;transform:rotate(-7deg)}
+.metaphor .caption{left:78px;top:1283px;width:924px;font-size:39px;text-align:center}
+.contrast .title{left:94px;top:108px;width:900px;font-size:70px;line-height:1.38}
+.contrast .compare{position:absolute;left:54px;right:54px;top:455px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contrast .compare-panel{position:relative;height:680px;border:2px solid #43463d;border-radius:4px 2px 7px 3px}
+.contrast .compare-panel:last-child{border-color:#98a18a}
+.contrast .quote{top:36px;left:26px;right:26px;text-align:center;font-size:35px;line-height:1.55;min-height:114px}
+.contrast .comparison-art{left:0;top:194px;width:100%;height:470px}
+.contrast .caption{left:100px;top:1232px;width:880px;text-align:center;font-size:44px}
+.closure .title{left:75px;top:157px;width:930px;font-size:67px;text-align:center;line-height:1.42}
+.closure .hero{left:138px;top:388px;width:804px;height:804px}
+.closure .caption{left:80px;top:1235px;width:920px;font-size:45px;text-align:center}
+.editor-tools{font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;position:sticky;top:0;z-index:10;padding:13px 24px;background:#f5f4ee;border-bottom:1px solid #d9ddd1;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.editor-tools button{background:white;color:#354b36;border:1px solid #a6b49f;border-radius:7px;padding:9px 14px;cursor:pointer;font:inherit}
+.editor-tools small{font-size:13px;color:#71766c}body.editing .words{cursor:text}body.editing .words:focus{outline:2px dashed #8aa179;outline-offset:8px}body.editing .art{cursor:copy}
+@media print{body{background:#fff}.editor-tools{display:none}.page{margin:0;break-after:page}@page{size:1080px 1440px;margin:0}}
+
+.page.text-page { --text-inset: 13% 12%; --ideal: 74px; --leading: 1.67; }
+.page.excerpt .inscription::before {
+  content: '“'; display: block; height: .77em; margin: 0 0 .13em -.06em;
+  font: 1.75em/1 Georgia, serif; color: #9ca68b;
+}
+.page.excerpt .inscription::after {
+  content:''; display:block; width:1.2em; margin-top:.57em; border-bottom:3px solid #8b967e;
+  transform:rotate(-2deg); border-radius:55%;
+}
+.page.text-cover { --ideal: 88px; --leading: 1.45; }
+.page.text-cover .inscription { border-left:5px solid #9ca68b; padding-left:42px; }
+.page.excerpt.with-art { --text-inset: 9% 12% 34%; }
+.page.excerpt .excerpt-art { right:12%; bottom:5%; width:36%; height:26%; object-fit:contain; }
