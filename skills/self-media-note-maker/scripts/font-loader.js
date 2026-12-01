@@ -16,10 +16,16 @@ window.__NOTE_FONTS_READY__ = (async () => {
     if (controller.signal.aborted) reject(Error('Font loading timed out'));
     else controller.signal.addEventListener('abort', () => reject(Error('Font loading timed out')), {once:true});
   })]);
-  const request = async url => {
+  const request = async (url, expected) => {
+    if(!/^[a-f0-9]{64}$/.test(expected || '') || !config.lockedFaces.some(f=>f.url===url && f.sha256===expected)) throw Error('Unpinned font resource');
     const response = await fetch(url, {signal:controller.signal, credentials:'omit'});
     if (!response.ok) throw Error(`Font HTTP ${response.status}`);
-    return response;
+    if(response.url !== url) throw Error('Unpinned font redirect');
+    const bytes=await response.arrayBuffer();
+    if(bytes.byteLength>32*1024*1024) throw Error('Font file exceeds 32 MB');
+    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==expected) throw Error('Font SHA256 mismatch; refuse resource');
+    return bytes;
   };
   const covers = (range, text) => !range || range.split(',').some(part => {
     const ends = part.trim().replace(/^U\+/i,'').split('-');
@@ -95,15 +101,13 @@ window.__NOTE_FONTS_READY__ = (async () => {
       }
       if(!source && config.mode==='auto') {
         try {
-          const url=config.cdn+'?'+new URLSearchParams({family:family+':wght@'+base.weights.sort((a,b)=>a-b).join(';'),display:'swap'});
-          const css=await (await request(url)).text();
-          const faces=select(parse(css),needed);
+          const faces=select(config.lockedFaces.map(f=>({...f,src:`url("${f.url}")`})),needed);
           const cache=new Map();
           for(const f of faces) {
             const ref=/url\(\s*["']?([^\s)"']+)/.exec(f.src)?.[1];
-            const remote=new URL(ref,url);
+            const remote=new URL(ref);
             if(!ref || remote.protocol!=='https:') throw Error('Invalid font URL');
-            if(!cache.has(remote.href)) cache.set(remote.href,bytesURI(await (await request(remote.href)).arrayBuffer()));
+            if(!cache.has(remote.href)) cache.set(remote.href,bytesURI(await request(remote.href,f.sha256)));
             f.src=`url("${cache.get(remote.href)}")`;
           }
           await load(faces,needed,'cdn'); source='cdn';

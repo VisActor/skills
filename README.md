@@ -23,7 +23,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | Self-service chart editing with field drag-and-drop and live data exploration |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 3D globe dashboards for regional analysis and linked evidence |
 
-`self-media-note-maker` retains its existing [separate license notice](skills/self-media-note-maker/LICENSE.txt); bundled fonts retain their own OFL notices.
+`self-media-note-maker` retains its existing [separate license notice](skills/self-media-note-maker/LICENSE.txt); font license notices remain for optional user-supplied faces; no font binaries are bundled.
 
 ### Related VisActor Skills
 
@@ -206,7 +206,7 @@ Fixed browser cases live under [tests/browser/cases/](tests/browser/cases/README
 
 Run a [fixed task](cases/README.md) or your own prompt and data in Codex, Claude Code or another agent. Keep outputs, screenshots and logs in an ignored local workspace; see [local debugging](docs/debugging.md). Agent tasks do not run in CI.
 
-Fixed tasks currently cover chart-storytelling and person-poster. Browser smoke covers stories, Web-PPT and person posters; detailed cases are in the [browser test guide](tests/browser/cases/README.md). Editorial-magazine, life-chronicle and chart-assistant have script regressions but no fixed Agent tasks or real-host browser smoke in this repository. Creative-data-storytelling has deterministic runtime, preview and copied-installation regressions; its bundled mechanism demonstrations are implementation references. Fixed Agent tasks and automated browser smoke for this Skill are not yet included here. Self Media Note Maker has deterministic copied-installation checks for scene routing, unchanged text delivery, food HTML and offline handwriting HTML; fixed Agent tasks and automated browser smoke are not yet included.
+Fixed tasks currently cover chart-storytelling and person-poster. Browser smoke covers stories, Web-PPT and person posters; detailed cases are in the [browser test guide](tests/browser/cases/README.md). Editorial-magazine, life-chronicle and chart-assistant have script regressions but no fixed Agent tasks or real-host browser smoke in this repository. Creative-data-storytelling has deterministic runtime, preview and copied-installation regressions; its bundled mechanism demonstrations are implementation references. Fixed Agent tasks and automated browser smoke for this Skill are not yet included here. Self Media Note Maker has deterministic copied-installation checks for scene routing, unchanged text delivery, food and handwriting HTML, malformed inputs and output preservation. Font browser tests cover pinned resource integrity, optional local fonts, timeouts and offline reopening; fixed Agent tasks and real-host browser smoke are not yet included.
 
 Check generated results for data accuracy, readability and interactions. Automated tests do not establish the quality of an Agent-generated work. Person Poster test results and remaining limitations are recorded in the [validation notes](docs/validation/person-poster-2026-10-28.md).
 

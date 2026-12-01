@@ -27,9 +27,18 @@ STYLES = {
 }
 
 
-def check(data, assets_dir, layout):
-    if not data.get("pages"):
+def check_page_shapes(data):
+    if not isinstance(data.get("pages"), list) or not data["pages"]:
         raise ValueError("至少需要一页。功能页可以重复、跳过和重排。")
+    if not isinstance(data.get("assets", {}), dict):
+        raise ValueError("assets 应为素材对象；纯文字稿可省略，不能使用数组或字符串。")
+    for i, page in enumerate(data["pages"]):
+        if not isinstance(page, dict):
+            raise ValueError(f"第{i + 1}页应为包含 type 和本页文字字段的对象，请检查 pages 数组。")
+
+
+def check(data, assets_dir, layout):
+    check_page_shapes(data)
     for i, page in enumerate(data["pages"]):
         kind = page.get("type")
         if kind not in layout.FUNCTIONS:
@@ -52,6 +61,14 @@ def check(data, assets_dir, layout):
                 if not asset:
                     raise ValueError(
                         f"第{i + 1}页缺少插画：{value}。请按本页画面准备真实素材；示例 JSON 不附带插画。"
+                    )
+                if (
+                    not isinstance(asset, dict)
+                    or not isinstance(asset.get("src"), str)
+                    or not asset["src"].strip()
+                ):
+                    raise ValueError(
+                        f"第{i + 1}页素材 {value} 缺少有效 src；请填写已取得的本地图片路径或 PNG/JPEG/WebP data URL。"
                     )
                 if asset["src"].startswith("data:"):
                     if not re.match(r"^data:image/(png|jpeg|webp);base64,", asset["src"]):
@@ -142,7 +159,9 @@ def document(data, css, layout, editable=False, font_script=""):
     )
     has_text = any(uses_text_layout(p, layout) for p in data["pages"])
     fit_script = (
-        "<script>" + (ASSETS / "text-pages/fit.js").read_text() + "</script>" if has_text else ""
+        "<script>" + (Path(__file__).resolve().parent / "fit.js").read_text() + "</script>"
+        if has_text
+        else ""
     )
     visual = (
         data
@@ -220,14 +239,22 @@ def build(
     font_timeout=20,
 ):
     data = json.loads(data_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(
+            "内容 JSON 顶层应为对象，包含 post 和 pages；请勿传入数组、字符串或 null。"
+        )
     if new_post and not data.get("style"):
         raise ValueError(f"新作品须按内容和素材明确选择 style：{', '.join(STYLES)}。")
     style = data.setdefault("style", "white-dialogue")
-    if style not in STYLES:
+    if not isinstance(style, str) or style not in STYLES:
         raise ValueError(f"未知模板 {style}，可用模板为 {', '.join(STYLES)}。")
     layout = STYLES[style]
     style_dir = ASSETS / style
-    post = data["post"]
+    post = data.get("post")
+    if not isinstance(post, dict):
+        raise ValueError(
+            '缺少有效 post 对象；请在内容 JSON 中填写 post: {"title": "标题", "body": "正文", "tags": []}，保留已有 pages 后重试。'
+        )
     if not all(isinstance(post.get(k), str) and post[k].strip() for k in ("title", "body")):
         raise ValueError("post 需要非空 title 和 body。")
     for k in ("tags", "alternative_titles"):
@@ -237,6 +264,7 @@ def build(
             raise ValueError(f"post.{k} 应为字符串数组。")
     if out.exists() and any(out.iterdir()):
         raise ValueError("请为本次笔记指定一个新的或空的交付目录。")
+    check_page_shapes(data)
     if layout is paper_handwriting:
         backgrounds.prepare(data, offline)
     check(data, assets_dir, layout)
@@ -311,7 +339,7 @@ def build(
         from export import export
 
         report = export(out / "artwork.html", out / "pages", browser)
-        frozen = (out / "artwork.html").read_text(encoding="utf-8")
+        frozen = Path(report["frozen_html"]).read_text(encoding="utf-8")
         resolved = "".join(re.findall(r'<style data-note-fonts="[^"]*">.*?</style>', frozen, re.S))
         status = (
             '<meta name="note-font-status" content="'
@@ -356,15 +384,21 @@ if __name__ == "__main__":
     )
     parser.add_argument("--font-timeout", type=float, default=20)
     args = parser.parse_args()
-    build(
-        args.data,
-        args.assets or args.data.parent,
-        args.out,
-        not args.html_only,
-        args.browser,
-        args.offline,
-        new_post=args.new_post,
-        font_assets=args.font_assets,
-        font_mode=args.font_mode,
-        font_timeout=args.font_timeout,
-    )
+    try:
+        build(
+            args.data,
+            args.assets or args.data.parent,
+            args.out,
+            not args.html_only,
+            args.browser,
+            args.offline,
+            new_post=args.new_post,
+            font_assets=args.font_assets,
+            font_mode=args.font_mode,
+            font_timeout=args.font_timeout,
+        )
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as error:
+        parser.exit(
+            1,
+            f"情感图文构建失败：{error}\n请修正上述输入或依赖问题，核对本次目录内已完成的文件；保留原稿，用新的交付目录重试。\n",
+        )

@@ -1,8 +1,12 @@
 # JSON输入
 
+顶层 `tags` 与 `sources` 必须是数组；无话题或没有外部来源时可为 `[]`，不能为了通过校验虚构来源。用户提供的照片仍在照片对象的 `source` 中注明用户提供。
+
 顶层：title、body、tags数组、sources来源数组、pages；style 可为 photo-recipe、photo-collage、illustrated-recipe 或 cream-soft，命令行 --style 优先。新作按[模板选择](template-selection.md)明确风格，并用 --new-post 构建；缺少风格时报错。旧工程不带此参数时保留 photo-recipe 的兼容默认。旧 comic、cream-line、retro-diner 分别兼容为 illustrated-recipe、photo-recipe、photo-collage。旧photo-grid也转到photo-collage。演示用 demo:true；图页不加固定演示页眉。
 每页共用：type、title、subtitle。不要用固定页眉、页脚或 NOTE 承载主要信息；实际需要的结论、条件与提醒写入对应内容字段。旧输入中的 note、sourceNote 会保留在材料集的页面说明中，来源仍记录在顶层 sources。
 照片对象：{"src":"相对JSON路径.jpg","alt":"照片内容","source":"来源URL或用户提供说明"}。支持PNG/JPG/WebP；构建时复制到制作目录并改为本地相对路径。网页图先下载核实，不能填未取得的文件。可选focalPoint:[x,y]（0–1）调整裁切焦点；细节标注页始终完整居中，不按焦点裁切。
+
+`focalPoint` 必须恰好包含两个有限数字，范围均为 0–1，例如 `[0.5,0.5]` 表示居中。字符串、布尔值、NaN、无穷大、超范围或长度错误均无效；修正该数组，或省略此可选字段以使用居中默认值，不将无效值静默截断。
 
 - overview：photos 1–3张；points:[{label,text}] 1–3条；旧bubble字段可保留但新模板不显示固定气泡。
 - ingredients：servings；items:[{name,amount,group,image}] 1–6项，image为上面的照片对象；用户实拍优先，缺图默认联网搜索真实食材照片并下载核对。数量不能空。若无法取得图片或用户要求图解，填写imageFallback说明具体原因，并可选icon为tomato/cucumber/beet/mango/egg/oil/salt/bowl；页面显示“图解示意 · 暂缺实物图”，不得无声降级。每张搜索图片的来源、作者、许可加入顶层sources。

@@ -1,8 +1,10 @@
 """Real FontFace decoding with deterministic transport; no model or CDN dependency."""
 
+import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -38,35 +40,58 @@ def document(bootstrap):
     )
 
 
+def locked_bootstrap(timeout=2):
+    """Use a licensed test face with a fixed digest, without editing runtime locks."""
+    bootstrap = fonts.bootstrap(["Barlow"], timeout=timeout)
+    match = re.search(
+        r'(<script id="note-font-config" type="application/json">)(.*?)(</script>)', bootstrap
+    )
+    config = json.loads(match.group(2))
+    config["lockedFaces"] = [
+        {
+            "family": "Barlow",
+            "weight": "700",
+            "style": "normal",
+            "unicodeRange": "",
+            "url": "https://font.test/test.woff2",
+            "sha256": hashlib.sha256((FIXTURE / "barlow.woff2").read_bytes()).hexdigest(),
+        }
+    ]
+    return bootstrap[: match.start(2)] + json.dumps(config) + bootstrap[match.end(2) :]
+
+
+def show_html(page, content):
+    # A secure synthetic document gives the real loader its browser Web Crypto API.
+    page.route(
+        "https://artwork.test/", lambda route: route.fulfill(body=content, content_type="text/html")
+    )
+    page.goto("https://artwork.test/")
+
+
 def test_cdn_fonts_freeze_into_html_and_reopen_without_network(browser):
     page = browser.new_page()
     requests = []
 
     def route(request):
         requests.append(request.request.url)
-        headers = {"Access-Control-Allow-Origin": "*"}
-        if "/fonts/css2" in request.request.url:
-            css = "@font-face{font-family:Barlow;font-weight:700;src:url(https://font.test/test.woff2)}"
-            request.fulfill(body=css, content_type="text/css", headers=headers)
-        else:
-            request.fulfill(
-                body=(FIXTURE / "barlow.woff2").read_bytes(),
-                content_type="font/woff2",
-                headers=headers,
-            )
+        request.fulfill(
+            body=(FIXTURE / "barlow.woff2").read_bytes(),
+            content_type="font/woff2",
+            headers={"Access-Control-Allow-Origin": "*"},
+        )
 
-    page.route("https://**/*", route)
-    page.set_content(document(fonts.bootstrap(["Barlow"], timeout=2)))
+    page.route("https://font.test/**", route)
+    show_html(page, document(locked_bootstrap()))
     result = fonts.freeze(page)
     assert result[0]["source"] == "cdn" and result[0]["status"] == "loaded"
-    assert len(requests) == 2 and "700" in requests[0]
+    assert requests == ["https://font.test/test.woff2"]
     frozen = page.content()
     assert "data:application/octet-stream;base64," in frozen
     assert not page.locator("script[data-note-font-loader]").count()
     page.close()
     offline = browser.new_page()
     offline.route("**/*", lambda route: pytest.fail("Frozen font requested network"))
-    offline.set_content(frozen)
+    show_html(offline, frozen)
     assert offline.evaluate(
         'async()=> (await document.fonts.load(\'700 24px "Barlow"\',"Hello")).length'
     )
@@ -89,7 +114,7 @@ def test_cdn_failure_uses_licensed_local_font(browser):
             shutil.copyfile(FIXTURE / file, directory / file)
         (directory / "fonts.json").write_text(json.dumps([local]))
         config = fonts.bootstrap(["Barlow"], directory, timeout=2)
-    page.set_content(document(config))
+    show_html(page, document(config))
     result = fonts.freeze(page)
     assert result[0]["source"] == "local-woff2" and "cdn:" in result[0]["reason"]
     assert "SIL OPEN FONT LICENSE" in page.content()
@@ -102,7 +127,7 @@ def test_empty_cdn_response_falls_back_without_remote_faces(browser):
         "https://**/*",
         lambda route: route.fulfill(body="", headers={"Access-Control-Allow-Origin": "*"}),
     )
-    page.set_content(document(fonts.bootstrap(["Barlow"], timeout=0.3)))
+    show_html(page, document(locked_bootstrap(timeout=0.3)))
     result = fonts.freeze(page)
     assert result[0]["source"] == "system" and result[0]["status"] == "fallback"
     assert page.evaluate("document.fonts.size") == 0
@@ -116,24 +141,35 @@ def test_font_timeout_does_not_install_a_late_face(browser):
     page = browser.new_page()
 
     def route(request):
-        headers = {"Access-Control-Allow-Origin": "*"}
-        if "/fonts/css2" in request.request.url:
+        time.sleep(0.25)
+        try:
             request.fulfill(
-                body="@font-face{font-family:Barlow;font-weight:700;src:url(https://font.test/slow.woff2)}",
-                headers=headers,
+                body=(FIXTURE / "barlow.woff2").read_bytes(),
+                headers={"Access-Control-Allow-Origin": "*"},
             )
-        else:
-            time.sleep(0.25)
-            try:
-                request.fulfill(body=(FIXTURE / "barlow.woff2").read_bytes(), headers=headers)
-            except Exception:
-                pass  # An aborted request may no longer accept a response.
+        except Exception:
+            pass  # A timeout-aborted request may no longer accept a response.
 
-    page.route("https://**/*", route)
-    page.set_content(document(fonts.bootstrap(["Barlow"], timeout=0.05)))
+    page.route("https://font.test/**", route)
+    show_html(page, document(locked_bootstrap(timeout=0.05)))
     result = fonts.freeze(page)
     assert result[0]["status"] == "fallback" and "timed out" in result[0]["reason"].lower()
     page.wait_for_timeout(350)
     assert page.evaluate("document.fonts.size") == 0
     assert not page.locator("style[data-note-fonts]").count()
+    page.close()
+
+
+def test_corrupt_pinned_font_is_rejected_without_installing_a_face(browser):
+    page = browser.new_page()
+    page.route(
+        "https://font.test/**",
+        lambda route: route.fulfill(
+            body=b"changed resource", headers={"Access-Control-Allow-Origin": "*"}
+        ),
+    )
+    show_html(page, document(locked_bootstrap()))
+    result = fonts.freeze(page)
+    assert result[0]["status"] == "fallback" and "SHA256 mismatch" in result[0]["reason"]
+    assert page.evaluate("document.fonts.size") == 0
     page.close()

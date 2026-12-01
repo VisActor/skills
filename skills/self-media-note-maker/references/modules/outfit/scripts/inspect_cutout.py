@@ -2,13 +2,19 @@
 """Read a transparent PNG and suggest coarse colors; never edit image pixels."""
 
 import argparse
+import io
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+from file_output import require_new, write_new
+
 
 def inspect(path, region=None, proof=None):
+    if proof:
+        require_new(proof)
     from PIL import Image
 
     with Image.open(path) as source:
@@ -39,7 +45,12 @@ def inspect(path, region=None, proof=None):
             sample = Image.new("RGBA", thumb.size, color)
             sample.alpha_composite(thumb)
             sheet.paste(sample.convert("RGB"), (i * thumb.width, 0))
-        sheet.save(proof)
+        stream = io.BytesIO()
+        file_format = Image.registered_extensions().get(Path(proof).suffix.lower())
+        if file_format not in ("PNG", "JPEG", "WEBP"):
+            raise ValueError("Use a new .png, .jpg or .webp filename for --proof")
+        sheet.save(stream, format=file_format)
+        write_new(proof, stream.getvalue())
     bounds = region or (0, 0, w, h)
     x0, y0, x1, y1 = bounds
     if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):

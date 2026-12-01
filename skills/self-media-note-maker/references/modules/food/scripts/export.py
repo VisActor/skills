@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
 from urllib.parse import quote
 
+from browser_resources import browser_path as select_browser
 from font_resources import freeze
 from playwright.sync_api import sync_playwright
 
@@ -56,7 +57,7 @@ def cream_state(page):
     )
 
 
-def export(out, *, review_materials=False):
+def _export(out, progress, *, review_materials=False):
     m = json.loads((out / "manifest.json").read_text())
     results = []
     style = m.get("style", "photo-recipe")
@@ -64,11 +65,13 @@ def export(out, *, review_materials=False):
         raise ValueError("Unknown output style")
     with local_origin(out) as origin, sync_playwright() as pw:
         kwargs = {"headless": True, "args": ["--allow-file-access-from-files"]}
-        if os.getenv("FOOD_BROWSER"):
-            kwargs["executable_path"] = os.environ["FOOD_BROWSER"]
+        selected_browser = select_browser(os.getenv("FOOD_BROWSER"))
+        if selected_browser:
+            kwargs["executable_path"] = selected_browser
         browser = pw.chromium.launch(**kwargs)
         page = browser.new_page(viewport={"width": 1080, "height": 1440}, device_scale_factor=1)
         for p in m["pages"]:
+            progress["step"] = "校验与导出 " + p["file"]
             file = (out / p["file"]).resolve()
             if not file.is_relative_to(out.resolve()) or file.suffix != ".html":
                 raise ValueError("Page file must be generated HTML inside output directory")
@@ -76,7 +79,6 @@ def export(out, *, review_materials=False):
             font_resolution = freeze(page)
             state = cream_state(page)
             state["fontResolution"] = font_resolution
-            file.write_text(page.content(), encoding="utf-8")
             if state["size"] != [1080, 1440]:
                 raise ValueError("Unexpected page dimensions")
             if state["bad"]:
@@ -89,12 +91,16 @@ def export(out, *, review_materials=False):
             page.locator(".page").screenshot(path=str(png))
             state.update(file=png.name, sha256=hashlib.sha256(png.read_bytes()).hexdigest())
             results.append(state)
+            progress["completed"].append(str(png))
+            progress["pages"] = list(results)
         browser.close()
+    progress["step"] = "写入渲染报告"
     font_strategy = "system Chinese serif + sans; awaited fonts and image decode"
     if style == "illustrated-recipe":
-        font_strategy = (
-            "CDN -> optional local WOFF2 -> system fallback; resolved before layout, frozen in HTML"
-        )
+        progress["step"] = "写入渲染报告"
+    font_strategy = (
+        "CDN -> optional local WOFF2 -> system fallback; resolved before layout, frozen in HTML"
+    )
     (out / "render-report.json").write_text(
         json.dumps(
             {"size": [1080, 1440], "style": style, "pages": results, "fontStrategy": font_strategy},
@@ -104,8 +110,11 @@ def export(out, *, review_materials=False):
     )
     from publish_images import publish
 
+    progress["step"] = "生成独立图文交付"
     delivery = publish(out, None, [out / p["file"] for p in results], scene="美食", caption=m)
+    progress["completed"].append(str(delivery / "图文.html"))
     if review_materials:
+        progress["step"] = "材料集打包"
         with zipfile.ZipFile(out / "images.zip", "w", zipfile.ZIP_DEFLATED) as archive:
             for result in results:
                 archive.write(out / result["file"], result["file"])
@@ -124,6 +133,42 @@ def export(out, *, review_materials=False):
     )
 
 
+def export(out, *, review_materials=False):
+    out = Path(out).resolve()
+    manifest = out / "manifest.json"
+    if not manifest.is_file():
+        raise ValueError("缺少 manifest.json；请先构建图文 HTML，再导出图片。")
+    m = json.loads(manifest.read_text())
+    outputs = [out / p["file"].replace(".html", ".png") for p in m.get("pages", [])]
+    report = out / "export-status.json"
+    if report.exists() or any(p.exists() for p in outputs) or (out / "render-report.json").exists():
+        raise ValueError(
+            "输出目录已有导出结果；先核对 export-status.json 与实际文件，再在新的工作目录构建并导出，避免覆盖原产物。"
+        )
+    progress = {
+        "status": "running",
+        "step": "启动导出",
+        "pages": [],
+        "completed": [],
+        "skipped": [],
+    }
+    try:
+        _export(out, progress, review_materials=review_materials)
+        progress["status"] = "success"
+    except Exception as exc:
+        progress.update(
+            status="partial_failure" if progress["completed"] else "failed",
+            failed_step=progress["step"],
+            error=str(exc),
+            skipped=["未完成页面", "完整发布交付与未完成的打包步骤"],
+            next_step="核对 completed 文件与本报告；补齐缺图或修正失败页后，换新工作目录构建导出，不覆盖已有文件。",
+        )
+        raise ValueError(json.dumps(progress, ensure_ascii=False)) from exc
+    finally:
+        report.write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
+    return progress
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
@@ -133,4 +178,8 @@ if __name__ == "__main__":
         help="在工作目录另外生成材料集、图片 ZIP 和可编辑稿",
     )
     args = parser.parse_args()
-    export(args.out.resolve(), review_materials=args.review_materials)
+    try:
+        export(args.out.resolve(), review_materials=args.review_materials)
+    except (ValueError, OSError) as exc:
+        print("导出未完成：" + str(exc), file=sys.stderr)
+        sys.exit(1)

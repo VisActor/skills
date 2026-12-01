@@ -10,7 +10,19 @@ import argparse
 import html
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+from file_output import require_new, write_new
+
+
+def object_value(value, label):
+    if not isinstance(value, dict):
+        raise ValueError(
+            f"{label}: provide a JSON object, not null, an array or a string; see geographic-map.md"
+        )
+    return value
 
 
 def coordinate(value):
@@ -58,7 +70,8 @@ def project_factory(bbox, width, height, padding=45):
 
 
 def render(spec, width=650, height=850):
-    source = spec.get("source", {})
+    object_value(spec, "Map input")
+    source = object_value(spec.get("source", {}), "source")
     for key in ("name", "url", "attribution", "retrieved"):
         if not isinstance(source.get(key), str) or not source[key].strip():
             raise ValueError(f"Map source.{key} is required")
@@ -66,26 +79,32 @@ def render(spec, width=650, height=850):
         raise ValueError("Map source URL must be HTTP(S)")
     project = project_factory(spec.get("bbox"), width, height)
     stops = spec.get("stops", [])
+    if not isinstance(stops, list):
+        raise ValueError("stops: provide an array of 1–8 stop objects; see geographic-map.md")
     if not 1 <= len(stops) <= 8:
         raise ValueError("Use 1–8 stops; split dense routes across pages")
     indexed = {}
     for stop in stops:
+        object_value(stop, "stops[]")
         key = stop.get("id")
         if not isinstance(key, str) or not key or key in indexed:
             raise ValueError("Stop ids must be unique nonempty strings")
-        if not stop.get("label") or not stop.get("source"):
+        if any(
+            not isinstance(stop.get(k), str) or not stop[k].strip() for k in ("label", "source")
+        ):
             raise ValueError("Every stop needs a label and coordinate source")
-        indexed[key] = (stop, project(stop["coordinates"]))
+        indexed[key] = (stop, project(stop.get("coordinates")))
     order = spec.get("order", list(indexed))
     if (
         not isinstance(order, list)
+        or any(not isinstance(k, str) for k in order)
         or len(order) != len(indexed)
         or len(set(order)) != len(order)
         or set(order) != set(indexed)
     ):
         raise ValueError("order must contain each stop id exactly once")
     features = spec.get("features", [])
-    if not features:
+    if not isinstance(features, list) or not features:
         raise ValueError("A geographic map requires sourced base geometry")
     styles = {
         "green": ("#d9e4da", "#cad9cd", 1),
@@ -102,11 +121,16 @@ def render(spec, width=650, height=850):
         f'<rect width="{width}" height="{height}" fill="#e9eeea"/>',
     ]
     for feature in features:
-        geom = feature.get("geometry", {})
-        kind = feature.get("properties", {}).get("kind")
-        if kind not in styles:
+        object_value(feature, "features[]")
+        geom = object_value(feature.get("geometry", {}), "features[].geometry")
+        kind = object_value(feature.get("properties", {}), "features[].properties").get("kind")
+        if not isinstance(kind, str) or kind not in styles:
             raise ValueError(f"Unknown feature kind: {kind}")
         typ, coords = geom.get("type"), geom.get("coordinates")
+        if not isinstance(coords, list):
+            raise ValueError(
+                "features[].geometry.coordinates: provide an array of WGS84 coordinates; Polygon uses an array of closed rings"
+            )
         if typ not in ("LineString", "Polygon"):
             raise ValueError("Supported geometry: LineString or Polygon (including holes)")
         rings = coords if typ == "Polygon" else [coords]
@@ -169,10 +193,16 @@ def main():
     parser.add_argument("--width", type=int, default=650)
     parser.add_argument("--height", type=int, default=850)
     args = parser.parse_args()
-    spec = json.loads(args.input.read_text(encoding="utf-8"))
-    svg = render(spec, args.width, args.height)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(svg, encoding="utf-8")
+    try:
+        require_new(args.output)
+        spec = json.loads(args.input.read_text(encoding="utf-8"))
+        svg = render(spec, args.width, args.height)
+        write_new(args.output, svg)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.exit(
+            1,
+            f"Map generation failed: {error}\nCorrect the stated input using references/geographic-map.md; keep existing artifacts and retry with a new --output filename.\n",
+        )
 
 
 if __name__ == "__main__":

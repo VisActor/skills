@@ -1,6 +1,8 @@
 ---
 name: xiaohongshu-food-post
 description: 根据美食主题、食谱或照片生成小红书文案、逐页脚本与图文HTML，可按要求导出PNG。支持实拍食谱、实拍拼图、插画食谱和奶油柔影。适用于食谱、美食搭配与餐单图文；视频由独立xiaohongshu-food-video负责。
+metadata:
+  version: "0.15.0"
 ---
 
 # 小红书爆款食谱笔记
@@ -69,3 +71,4 @@ python scripts/export.py --out /绝对路径/delivery
 三套新母版位于 `assets/recipe/<style>/templates/`，共享排版基本样式，各自保留独立构图；奶油柔影仍在 `assets/cream-soft/templates/`。`--style` 优先于 JSON 的 `style`，新作必须明确选择。旧工程不带 `--new-post` 时保留省略风格的兼容行为，不用于新作决策。导出用临时本地预览服务；插画素材由可用的图像生成工具或用户提供，文字和页面始终由原生 HTML 排版。保证同一对象在各页的名称、用量与结论一致；容量超限拆同类续页，数据缺失先修正输入。
 
 导出器按图集页序生成成品目录，预览使用构建时保存的标题、正文和话题。需要单独检查材料集、图片 ZIP 或可编辑稿时才使用 `--review-materials`，这些文件写入制作工作目录。
+导出使用新的工作目录，保留已确认 HTML。`scripts/export.py` 将逐页状态写入 `export-status.json`；后页失败时，报告区分已生成 PNG、失败页和跳过的成品/打包步骤。重试前核对报告与实际文件，修复缺图或布局后在新目录构建导出；不要覆盖旧产物或把部分成功报为整套完成。

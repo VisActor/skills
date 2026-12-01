@@ -88,8 +88,30 @@ def inline_local_fonts(source, base):
     return re.sub(r"@font-face\s*\{[^}]*\}", face, source, flags=re.I)
 
 
-def prepare(source_path, output, browser_path=None, seed=None, options=None):
+def lossless_png(raw, page_id):
     from PIL import Image
+
+    with Image.open(io.BytesIO(raw)) as image:
+        compressed = io.BytesIO()
+        image.save(compressed, format="PNG", optimize=True)
+        png = compressed.getvalue()
+        with Image.open(io.BytesIO(png)) as check:
+            if (
+                check.mode != image.mode
+                or check.size != image.size
+                or check.tobytes() != image.tobytes()
+            ):
+                raise ValueError(
+                    f"Paper compression changed pixels on page {page_id}. "
+                    "Stopped before writing this texture or ready.html. Keep earlier textures for diagnosis; "
+                    "check Pillow PNG encoding without colour conversion or lossy optimization, "
+                    "then regenerate with the same seed/options in a new empty output directory. "
+                    "Do not export an incomplete ready.html or bypass the pixel check."
+                )
+    return png
+
+
+def prepare(source_path, output, browser_path=None, seed=None, options=None):
     from playwright.sync_api import sync_playwright
 
     source_path, output = Path(source_path).resolve(), Path(output).resolve()
@@ -143,13 +165,7 @@ def prepare(source_path, output, browser_path=None, seed=None, options=None):
                     params,
                 )
                 raw = base64.b64decode(result["data"].split(",", 1)[1])
-                with Image.open(io.BytesIO(raw)) as image:
-                    compressed = io.BytesIO()
-                    image.save(compressed, format="PNG", optimize=True)
-                    png = compressed.getvalue()
-                    with Image.open(io.BytesIO(png)) as check:
-                        if check.tobytes() != image.tobytes():
-                            raise ValueError("Paper compression changed pixels")
+                png = lossless_png(raw, item["id"])
                 name, key = f"paper-{index:02d}.png", f"p{index}"
                 (output / name).write_bytes(png)
                 data_url = "data:image/png;base64," + base64.b64encode(png).decode()
@@ -232,7 +248,10 @@ def main():
     try:
         result = prepare(args.html, args.output, args.browser, args.seed, options)
     except Exception as exc:
-        p.exit(1, f"Paper preparation failed: {exc}\n")
+        p.exit(
+            1,
+            f"Paper preparation failed: {exc}\nInput HTML was not changed. Stop final export; inspect any completed paper PNGs, correct the reported cause, then use a new empty --output directory.\n",
+        )
     print(
         json.dumps(
             {

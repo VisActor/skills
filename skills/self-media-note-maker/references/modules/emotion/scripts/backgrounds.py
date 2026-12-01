@@ -124,12 +124,24 @@ def prepare(data, offline=False):
 
 def composition(page, file):
     # Sample the same centered portrait crop used by CSS object-fit: cover.
+    if not isinstance(page, dict):
+        raise ValueError("背景分析需要页面对象；请检查 pages 中的页面内容。")
+    if page.get("position") is not None and page["position"] not in PLACEMENTS:
+        raise ValueError("position 应为 top/center/bottom/left/right，请按背景留白选择。")
+    if page.get("ink") is not None and page["ink"] not in INKS:
+        raise ValueError("ink 应为 dark 或 light，请按背景对比度选择。")
+    if page.get("position") and page.get("ink"):
+        page["background_analysis"] = {
+            "status": "manual",
+            "reason": "使用稿件显式指定的位置和墨色；需人工检查文字对比度。",
+        }
+        return
     try:
         from PIL import Image, ImageOps, ImageStat
-    except ImportError:
-        page.setdefault("position", "top")
-        page.setdefault("ink", "light")
-        return
+    except ImportError as error:
+        raise ValueError(
+            "背景自动分析失败：缺少 Pillow，未自动选择落字位置或墨色。请补齐 requirements.txt 依赖后重试；或在页面显式填写 position（top/center/bottom/left/right）和 ink（dark/light），人工检查对比度后再构建。"
+        ) from error
     with Image.open(file) as original:
         crop = ImageOps.fit(ImageOps.exif_transpose(original).convert("L"), (90, 120))
     zones = {
@@ -151,6 +163,7 @@ def composition(page, file):
         if score > best_score:
             best_score, best_position, best_ink = score, name, ink
     page["position"], page["ink"] = best_position, best_ink
+    page["background_analysis"] = {"status": "analyzed", "position": best_position, "ink": best_ink}
 
 
 def credits(data):

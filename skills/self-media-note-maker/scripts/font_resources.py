@@ -40,12 +40,12 @@ def bootstrap(families, assets=None, mode="auto", timeout=20, licenses=None):
         "families": families,
         "local": local,
         "licenses": licenses or {},
-        "cdn": "https://miaoda.feishu.cn/fonts/css2",
+        "lockedFaces": json.loads((ROOT / "assets/font-lock.json").read_text())["faces"],
         "mode": mode,
         "timeout": timeout,
     }
     payload = json.dumps(config, ensure_ascii=False).replace("<", "\\u003c")
-    code = (ROOT / "assets/font-loader.js").read_text(encoding="utf-8")
+    code = (ROOT / "scripts/font-loader.js").read_text(encoding="utf-8")
     return (
         '<script id="note-font-config" type="application/json">'
         + payload

@@ -11,6 +11,9 @@ import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+from browser_resources import browser_path as select_browser
+
 AUDIT = r"""async () => {
   const errors = [];
   const pages = [...document.querySelectorAll('[data-page]')];
@@ -166,7 +169,7 @@ def export(
         )
         environment = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(environment)
-        report["environment"] = environment.check(browser_path)
+        report["environment"] = environment.check(select_browser(browser_path))
         if not report["environment"]["ok"]:
             report["errors"].extend(report["environment"]["errors"])
             raise ValueError("Export prerequisites unavailable; see environment in report.json")
@@ -174,8 +177,9 @@ def export(
 
         with sync_playwright() as pw:
             options = {"headless": True}
-            if browser_path:
-                options["executable_path"] = browser_path
+            selected_browser = select_browser(browser_path)
+            if selected_browser:
+                options["executable_path"] = selected_browser
             with pw.chromium.launch(**options) as browser:
                 context = browser.new_context(
                     viewport={"width": 1600, "height": 1600},
@@ -270,7 +274,7 @@ def export(
                         Path(__file__).with_name("content_layout.js").read_text()
                     )
                 if page.locator("article.route .map").count():
-                    page.evaluate((magazine / "route-layout.js").read_text())
+                    page.evaluate((Path(__file__).resolve().parent / "route-layout.js").read_text())
                 report.update(page.evaluate(AUDIT))
                 if report["externalRequests"]:
                     report["errors"].append(

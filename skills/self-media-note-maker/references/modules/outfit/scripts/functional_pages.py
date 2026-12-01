@@ -16,7 +16,7 @@ import outfit_journal
 import post_copy
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = json.loads((ROOT / "references/page-routing.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((ROOT / "assets/page-routing.json").read_text(encoding="utf-8"))
 E = common.E
 
 

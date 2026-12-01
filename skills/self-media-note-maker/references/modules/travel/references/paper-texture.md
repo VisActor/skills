@@ -40,7 +40,7 @@ python scripts/export.py --html /绝对路径/paper-ready/ready.html --output /�
 
 - 输入页面为 `article[data-style="paper-collage"][data-page]`，每页有 `[data-paper-layer]`。母版已配置这些标记。
 - 不传 `--seed` 时读取每页 `data-paper-seed`；传入时从基准种子按页加7919并取uint32，适用于任意页数。可传 `--width --height --folds --strength --grain --warmth`；宽高必须与实际页面一致。
-- 输出 `ready.html`、逐页纸纹 PNG、`paper-manifest.json`，包含实际参数、折痕、绘制时间和背景解码检查。所有照片、中文、图形仍原生保留，脚本替换标记的纸纹层，并内嵌 `@font-face` 引用的本地 WOFF2（相对输入HTML解析）。复制母版时一并复制同目录的两份WOFF2；已有data URL字体原样保留，不加载远程字体。
+- 输出 `ready.html`、逐页纸纹 PNG、`paper-manifest.json`，包含实际参数、折痕、绘制时间和背景解码检查。所有照片、中文、图形仍原生保留，脚本替换标记的纸纹层。母版不附带 WOFF2，无须复制不存在的字体文件；如工作 HTML 显式声明了本次提供的本地 `@font-face`，固化脚本按输入HTML目录解析并内嵌实际文件，已有 data URL 字体原样保留。未声明本地字体时直接保留字体栈，后续由[共用导出字体链路](fonts.md)处理；固化阶段自身不下载远程字体。
 - 纸纹生成在独立空白浏览器页中进行；输入 HTML 保持脚本禁用。固化脚本不准备照片、不修正文案、不替代共用导出器的最终检查。
 
 ## 避免静态导出时纹理丢失
@@ -50,3 +50,12 @@ python scripts/export.py --html /绝对路径/paper-ready/ready.html --output /�
 固化脚本先**无损压缩 PNG并校验像素不变**，再用直接 `background-image:url(data:...)` 声明匹配每页纸纹层，避免大 data URL 经自定义属性展开。每页主纸面与照片纸纹共用一个规则。脚本检查实际 computed background、解码与页面尺寸；失败不输出成功的 ready.html。最终仍需检查导出 PNG 的空白纸面与375px预览，确认折痕／颗粒没有消失，也未压过正文。
 
 浏览器实时预览可用短 Blob URL，替换纹理时先保留旧 URL 至新图片加载，再 revoke；交付时改为静态内嵌 PNG。不要把临时 Blob URL 当作离线永久资源。
+
+## 固化失败后的处理
+
+| 现象 | 处理 |
+| --- | --- |
+| `Paper compression changed pixels` | 停止最终导出。本页纸纹与 `ready.html` 不会写入，前面已完成的纸纹保留供排查；输入 HTML 不变。检查 Pillow 的 PNG 编码与运行环境，排除颜色转换或有损优化后，用相同 seed/options 在新的空目录重新固化。不能跳过像素检查或把部分纸纹当作整组成功。 |
+| 页面与纸纹尺寸不一致 | 核对 article 的实际宽高与 `--width/--height`，保持整数像素且两者一致；修正制作副本后换新空目录重做，不能拉伸成品蒙混通过。 |
+| 输出目录非空 | 保留旧目录，另选新的 `--output`；不要删除已确认成品后盲目重跑。 |
+| 浏览器或字体文件缺失 | 指向宿主已有的浏览器或本次授权 WOFF2；未取得资源时停止此步骤，列出缺项，不改写用户文案。 |

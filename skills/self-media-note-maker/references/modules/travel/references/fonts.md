@@ -6,7 +6,7 @@
 
 `scripts/export.py` 自动调用同目录 `font_loading.py`，处理页面实际声明为首选的非系统字体，包括 Noto Sans SC／Noto Serif SC 与 Barlow Condensed：
 
-1. 从 `[data-page]` 内文本节点的计算样式收集字符、字重和字体，包含 HTML 与 SVG 文本。按实际需要向飞书 `https://miaoda.feishu.cn/fonts/css2` 请求字体样式；使用现代浏览器标识获取 WOFF2 分段，不假定所有请求都返回相同格式。
+1. 从 `[data-page]` 内文本节点的计算样式收集字符、字重和字体，包含 HTML 与 SVG 文本；按本包根目录 `assets/font-lock.json` 的发布快照选择分段。运行时不请求或执行远端字体 CSS，只下载快照内锁定 URL 的 WOFF2，并在解码前校验 SHA256。
 2. 只下载与实际字符、字重相交的字体分段；等待 `document.fonts.load()` 成功后才检查布局和截图。CDN 阶段所有字体共用20秒期限，超时或失败依次尝试可选本地 WOFF2、系统字体栈。
 3. CDN 文件先下载再以 data URI 安装，不把远程 stylesheet 留在文档中。安装失败时移除临时样式及字体对象，避免迟到字体改变排版。成功字体与许可说明内嵌进交付 HTML，重开不再依赖 CDN；整页仍是无脚本的静态 HTML。
 4. `report.json` 的 `fontResolution` 记录 family、weights、glyphCount、status、source 和失败原因；同一记录写入 HTML 的 `magazine-font-status` 元数据，渲染期间也可读 `window.__MAGAZINE_FONTS__`。发生系统回退时在交付说明中如实告知，不把 CSS 中写了字体名等同于加载成功。

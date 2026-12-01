@@ -42,6 +42,8 @@ def E(v):
 
 
 def need(obj, key):
+    if not isinstance(obj, dict):
+        raise ValueError(f"{key}: expected an object containing this field; provide a JSON object")
     v = obj.get(key)
     if v is None or v == "" or v == []:
         raise ValueError("Required field: " + key)
@@ -49,8 +51,17 @@ def need(obj, key):
 
 
 def limit(values, lo, hi, name):
-    if not isinstance(values, list) or not lo <= len(values) <= hi:
-        raise ValueError(name + ": split over-capacity content into continuation pages")
+    if not isinstance(values, list):
+        raise ValueError(f"{name}: must be an array; provide {lo}–{hi} entries in []")
+    if len(values) < lo:
+        raise ValueError(
+            f"{name}: missing entries; add {lo}–{hi} valid entries"
+            + (" with src, source and alt" if "photos" in name else "")
+        )
+    if len(values) > hi:
+        raise ValueError(
+            f"{name}: {len(values)} entries exceed {hi}; split over-capacity content into continuation pages"
+        )
 
 
 def icon(name):
@@ -64,16 +75,44 @@ class Builder:
         self.out = out
         self.images = {}
         self.fallbacks = []
-        for k in ("title", "body", "tags", "sources", "pages"):
+        for k in ("title", "body", "pages"):
             need(self.data, k)
         limit(self.data["pages"], 1, 60, "pages")
-        if not isinstance(self.data["tags"], list) or not isinstance(self.data["sources"], list):
-            raise ValueError("tags and sources must be arrays")
+        for i, page in enumerate(self.data["pages"]):
+            if not isinstance(page, dict):
+                raise ValueError(
+                    f"pages[{i}]: provide a page object containing type, title and page-specific fields"
+                )
+        if not isinstance(self.data.get("tags"), list) or not isinstance(
+            self.data.get("sources"), list
+        ):
+            raise ValueError(
+                "tags and sources must be arrays; use [] when no tags or external sources apply"
+            )
         (out / "assets/photos").mkdir(parents=True, exist_ok=True)
         (out / "assets/design").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "assets/cream-soft/style.css", out / "assets/design/style.css")
 
     def image(self, item, contain=False):
+        if not isinstance(item, dict):
+            raise ValueError(
+                "photo: provide an object with src, source and alt; omit an optional photo instead of using null"
+            )
+        focal = item.get("focalPoint", [0.5, 0.5])
+        if (
+            not isinstance(focal, list)
+            or len(focal) != 2
+            or any(
+                isinstance(x, bool)
+                or not isinstance(x, (int, float))
+                or not math.isfinite(x)
+                or not 0 <= x <= 1
+                for x in focal
+            )
+        ):
+            raise ValueError(
+                "photo.focalPoint: provide [x, y] with two finite numbers in 0..1, for example [0.5, 0.5]; correct it or omit focalPoint for centre placement"
+            )
         src = (self.base / need(item, "src")).resolve()
         need(item, "source")
         need(item, "alt")
@@ -90,19 +129,6 @@ class Builder:
             shutil.copyfile(src, dest)
         rel = str(dest.relative_to(self.out))
         self.images[item["src"]] = rel
-        focal = item.get("focalPoint", [0.5, 0.5])
-        if (
-            not isinstance(focal, list)
-            or len(focal) != 2
-            or any(
-                isinstance(x, bool)
-                or not isinstance(x, (int, float))
-                or not math.isfinite(x)
-                or not 0 <= x <= 1
-                for x in focal
-            )
-        ):
-            raise ValueError("Invalid focal point")
         if contain:
             focal = [0.5, 0.5]
         return (
@@ -275,14 +301,16 @@ class Builder:
             pins = []
             rows = []
             for i, x in enumerate(p["annotations"], 1):
-                if any(
+                if not isinstance(x, dict) or any(
                     isinstance(x.get(k), bool)
                     or not isinstance(x.get(k), (int, float))
                     or not math.isfinite(x[k])
                     or not 0 <= x[k] <= 1
                     for k in ("x", "y")
                 ):
-                    raise ValueError("Invalid photo coordinate")
+                    raise ValueError(
+                        f"annotations[{i - 1}].x/y: provide finite numbers in 0..1, for example x: 0.5, y: 0.5; measure the point on the original photo and correct these fields"
+                    )
                 left = ((4 - dw) / 2 + x["x"] * dw) / 4 * 100
                 top = ((3 - dh) / 2 + x["y"] * dh) / 3 * 100
                 pins.append(
@@ -340,12 +368,22 @@ class Builder:
         else:
             limit(p["rows"], 1, 7, "meal rows")
             limit(p["columns"], 1, 3, "meal columns")
-            for x in p["rows"]:
-                if len(x["meals"]) != len(p["columns"]):
-                    raise ValueError("Meal cells must match columns")
+            for i, x in enumerate(p["rows"]):
+                meals = need(x, "meals")
+                if not isinstance(meals, list):
+                    raise ValueError(
+                        f"rows[{i}].meals: must be an array; provide one non-empty string per column"
+                    )
+                if len(meals) != len(p["columns"]):
+                    raise ValueError(
+                        f"rows[{i}].meals: expected {len(p['columns'])} entries, one per column"
+                    )
+                if any(not isinstance(m, str) or not m.strip() for m in meals):
+                    raise ValueError(
+                        f"rows[{i}].meals: each entry must be a non-empty string; supply the meal text"
+                    )
             photos = p.get("photos", [])
-            if photos:
-                limit(photos, 1, 3, "meal photos")
+            limit(photos, 0, 3, "meal-plan.photos")
             rows = "".join(
                 '<section class="meal-row"><span class="meal-day" data-check>'
                 + E(need(x, "day"))
@@ -458,5 +496,11 @@ if __name__ == "__main__":
     ap.add_argument("--input", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    m = Builder(a.input.resolve(), a.out.resolve()).build()
+    try:
+        m = Builder(a.input.resolve(), a.out.resolve()).build()
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as error:
+        ap.exit(
+            1,
+            f"Cream recipe build failed: {error}\nCorrect the indicated field; keep partial files and retry in a new --out directory.\n",
+        )
     print(json.dumps({"pages": len(m["pages"]), "out": str(a.out)}, ensure_ascii=False))

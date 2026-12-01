@@ -62,11 +62,25 @@ class MediaBuilder:
     def __init__(self, input_path, out):
         self.base = input_path.parent
         self.data = json.loads(input_path.read_text())
-        for field in ("title", "body", "tags", "sources"):
+        if not isinstance(self.data, dict):
+            raise ValueError(
+                "Input must be a JSON object containing title, body, tags, sources and pages"
+            )
+        for field in ("title", "body"):
             req(self.data, field)
+        for field in ("tags", "sources"):
+            if not isinstance(self.data.get(field), list):
+                raise ValueError(
+                    f"{field}: must be an array; use [] when none are available, without inventing entries"
+                )
+        if not all(isinstance(tag, str) for tag in self.data["tags"]):
+            raise ValueError("tags: use an array of strings, or [] for no topics")
         count(self.data, "pages", 1, 60)
-        if not isinstance(self.data["tags"], list) or not isinstance(self.data["sources"], list):
-            raise ValueError("tags and sources must be arrays")
+        for i, page in enumerate(self.data["pages"]):
+            if not isinstance(page, dict):
+                raise ValueError(
+                    f"pages[{i}]: provide a page object with type, title and the fields required for that page"
+                )
         self.out = out
         self.out.mkdir(parents=True, exist_ok=True)
         (out / "assets/photos").mkdir(parents=True, exist_ok=True)
@@ -75,6 +89,25 @@ class MediaBuilder:
         self.fallbacks = []
 
     def image(self, item, extra="", mode=None, centered=False):
+        if not isinstance(item, dict):
+            raise ValueError(
+                "photo: provide an object with src, alt and source; omit an optional photo instead of using null"
+            )
+        focal = item.get("focalPoint", [0.5, 0.5])
+        if (
+            not isinstance(focal, list)
+            or len(focal) != 2
+            or any(
+                isinstance(v, bool)
+                or not isinstance(v, (int, float))
+                or not math.isfinite(v)
+                or not 0 <= v <= 1
+                for v in focal
+            )
+        ):
+            raise ValueError(
+                "photo.focalPoint: use [x, y] with two finite numbers in 0..1, for example [0.5, 0.5]; correct the value or omit focalPoint to use the image centre"
+            )
         src = (self.base / req(item, "src")).resolve()
         req(item, "alt")
         req(item, "source")
@@ -92,19 +125,6 @@ class MediaBuilder:
             shutil.copyfile(src, destination)
         rel = str(destination.relative_to(self.out))
         self.used_images[item["src"]] = rel
-        focal = item.get("focalPoint", [0.5, 0.5])
-        if (
-            not isinstance(focal, list)
-            or len(focal) != 2
-            or any(
-                isinstance(v, bool)
-                or not isinstance(v, (int, float))
-                or not math.isfinite(v)
-                or not 0 <= v <= 1
-                for v in focal
-            )
-        ):
-            raise ValueError("Invalid photo focalPoint")
         if centered:
             focal = [0.5, 0.5]
         fit = mode or item.get("fit", "cover")

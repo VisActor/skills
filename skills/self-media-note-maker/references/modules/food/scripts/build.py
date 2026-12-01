@@ -16,11 +16,17 @@ ALIASES = {
 
 
 def normalize_style(value):
+    if not isinstance(value, str):
+        raise ValueError("style must be a string: " + ", ".join(STYLES))
     return ALIASES.get(value, value)
 
 
 def build(inp, out, style=None, *, new_post=False):
     data = json.loads(inp.read_text())
+    if not isinstance(data, dict):
+        raise ValueError(
+            "Input JSON root must be an object containing title, body, tags, sources and pages; arrays, null and strings are not valid note inputs"
+        )
     if new_post and style is None and not data.get("style"):
         raise ValueError(
             "New food posts require an explicit style chosen from the content and assets: "
@@ -49,7 +55,13 @@ if __name__ == "__main__":
         help="Require an explicit style for a new work; omitted style is only for legacy replays.",
     )
     args = parser.parse_args()
-    result = build(args.input.resolve(), args.out.resolve(), args.style, new_post=args.new_post)
+    try:
+        result = build(args.input.resolve(), args.out.resolve(), args.style, new_post=args.new_post)
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as error:
+        parser.exit(
+            1,
+            f"Food build failed: {error}\nCorrect the input or dependency described above; keep completed files and use a new output directory for the next attempt.\n",
+        )
     print(
         json.dumps(
             {"pages": len(result["pages"]), "style": result["style"], "out": str(args.out)},

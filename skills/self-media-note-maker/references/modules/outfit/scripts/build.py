@@ -440,7 +440,7 @@ def comic_pages(p, sources, images, browser_path):
                 "comic-collection.js",
                 "comic-procedural.js",
             ):
-                page.add_script_tag(content=(ROOT / "assets" / name).read_text(encoding="utf-8"))
+                page.add_script_tag(content=(ROOT / "scripts" / name).read_text(encoding="utf-8"))
             result = []
             for gi, group in enumerate(groups(p["looks"]), 1):
                 c = {

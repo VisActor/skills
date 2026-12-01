@@ -3,6 +3,7 @@ name: xiaohongshu-outfit-post
 description: 输入穿搭主题或图片，独立生成小红书标题、正文、话题、逐页脚本、PNG组图和HTML。支持格纹造型拆解、剪贴手账及真实局部展示；适用于穿搭图文制作或只写稿。视频制作由独立xiaohongshu-outfit-video负责。
 license: LicenseRef-Proprietary
 metadata:
+  version: "2.18.0"
   requires:
     python: ">=3.10"
     python_packages: ["playwright>=1.49,<2", "Pillow>=10,<13"]
@@ -70,6 +71,8 @@ metadata:
 
 在豆包工作先查看宿主 byted-mediakit-image 提供的操作。若支持 remove-image-background，以原图调用人物分割（human），下载返回的结果图并测 alpha。失败时用本包 `scripts/remove_portrait_background.py --image 原图 --output 人物.png --model 模型路径`，或换同造型的已核实透明素材。分别在深浅底放大对照原图的头发、袖口、腰带、包带和鞋尖。漏切、白边或残留背景时换分割结果并复查。保留拍摄环境仅用于脚本明确要求的实景或照片页。两种风格的造型拆解都要给每个细节绑定实物图或量取原图归一化裁框 `crop: [x,y,w,h]`；对照领口、袖口、裤脚和配件的位置逐项检查。新作按 `python3 scripts/build.py --new-post --input post.json --output build` 构建。按既有设计重导旧工程可用原构建命令。
 
+人物抠图每次使用新的 PNG 路径，例如 `人物-v2.png`。本地抠图脚本拒绝覆盖已有目标，同路径重跑会停止且保留旧图；宿主抠图工具也要先另存并比较，确认采用新图后再更新本稿素材引用。
+
 新作按选定叙事生成页序。在风格一中，步骤、分析、案例和时间阶段分别使用独立的拆解页，配上对应动作、原因、证据或阶段标签。收尾建议不另起一页。中段按实际文案重复，已有明确页数或大纲时沿用。
 
 ## 执行：文案先于图文
@@ -79,6 +82,8 @@ metadata:
 多套总览的文字说明与相应人物同列，完整显示每套的名称和穿法。剪贴手账的分析、步骤和案例优先展示主造型，再用相邻便签解释细节。
 
 **已有逐页原稿的无损接入。** 对于 `pages[{role,title,line,items[{label,text,image_query}]}]` 形态的总览、拆解脚本，可用 `scripts/bind_storyboard.py --script script.json --assets assets.json --output bound-pages.json` 绑定；assets.json 将查询对应到素材 ID 或含 image、crop 的对象。各造型用 hero_query 标识全身照，细节框的坐标以该照为基准，完整素材记录仍放入 post.json.sources。合并 bound-pages 的 pages 与原发布稿构建。原句以 `text_mode: preserve` 保留，模板按容量续页并记录 source_page/source_items；不要让模型重写整篇原稿来适配参数。其他功能页仍按对应协议明确绑定，不能静默改成拆解页。新增素材只能来自本稿已有的画面需求，搜索首条和下载成功都不代表图片匹配。
+
+`bind_storyboard.py --output` 和 `inspect_cutout.py --proof` 均要求新文件名，已有目标会停止且保留旧字节。重绑分镜或重做深浅底检查图时另存 `bound-pages-v2.json`、`edge-proof-v2.png`，比较后再采用，不能覆盖原定稿或原照片。
 
 **穿搭对比页。** 把两套造型按脚本顺序并排，尽量让人能在同一高度看到腰线和裤脚。每个比较维度都写两侧照片里看得见的差异，说明贴着对应照片放。有需要时，在最后一张对比或拆解页补一句能用自己衣柜验证的小动作。验收时同时看手机缩略图和逐页脚本。
 

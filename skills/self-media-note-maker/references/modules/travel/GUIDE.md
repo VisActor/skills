@@ -3,6 +3,7 @@ name: xiaohongshu-travel-post
 description: 根据旅行主题、定稿或照片生成小红书文案、逐页脚本、PNG组图与HTML，支持原色摄影杂志和旅行剪贴手记。适用于旅行图文或只写稿；视频由独立xiaohongshu-travel-video负责。
 license: LicenseRef-Proprietary
 metadata:
+  version: "0.19.0"
   requires:
     python: ">=3.10"
     python_packages: ["playwright>=1.49,<2", "Pillow>=10,<13"]

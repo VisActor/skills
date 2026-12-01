@@ -4,10 +4,47 @@ Assets are acquired outside this module and supplied by image_query. No prose is
 rewritten here. Page capacity may cause continuation, with source indices kept.
 """
 
+import sys
 from copy import deepcopy
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+from file_output import require_new, write_new
 
 
 def bind(script, assets):
+    if (
+        not isinstance(script, dict)
+        or not isinstance(script.get("pages"), list)
+        or not script["pages"]
+    ):
+        raise ValueError(
+            "script: provide a JSON object with a nonempty pages array; preserve the original page order"
+        )
+    if not isinstance(assets, dict):
+        raise ValueError(
+            "assets: provide an object mapping image_query to acquired image ids, not null or an array"
+        )
+    for index, p in enumerate(script["pages"], 1):
+        if (
+            not isinstance(p, dict)
+            or not isinstance(p.get("role"), str)
+            or not isinstance(p.get("title"), str)
+        ):
+            raise ValueError(f"pages[{index - 1}]: provide an object with role and title strings")
+        if not isinstance(p.get("items", []), list) or any(
+            not isinstance(i, dict) for i in p.get("items", [])
+        ):
+            raise ValueError(
+                f"pages[{index - 1}].items: provide an array of item objects with label, text and image_query"
+            )
+        for item in p.get("items", []):
+            if not isinstance(item.get("label"), str) or not isinstance(
+                item.get("image_query"), str
+            ):
+                raise ValueError(
+                    f"pages[{index - 1}].items: each item needs string label and image_query; bind acquired images without rewriting text"
+                )
     pages = []
     all_visuals = [
         i for p in script["pages"] for i in p.get("items", []) if i.get("image_query") in assets
@@ -101,9 +138,15 @@ def main():
     )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    pages = bind(json.loads(args.script.read_text()), json.loads(args.assets.read_text()))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"pages": pages}, ensure_ascii=False, indent=2))
+    try:
+        require_new(args.output)
+        pages = bind(json.loads(args.script.read_text()), json.loads(args.assets.read_text()))
+        write_new(args.output, json.dumps({"pages": pages}, ensure_ascii=False, indent=2))
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.exit(
+            1,
+            f"Storyboard binding failed: {error}\nCorrect the script/assets mapping; keep the original draft and use a new --output filename for the next attempt.\n",
+        )
 
 
 if __name__ == "__main__":

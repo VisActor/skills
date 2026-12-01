@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import time
 from pathlib import Path
-from urllib.parse import urlencode, urljoin, urlparse
+from urllib.parse import urljoin, urlparse
 
-CDN = "https://miaoda.feishu.cn/fonts/css2"
+LOCK = json.loads((Path(__file__).resolve().parents[4] / "assets/font-lock.json").read_text())
+LOCK_DIGESTS = {f["url"]: f["sha256"] for f in LOCK["faces"]}
 FAMILIES = ("Noto Sans SC", "Noto Serif SC")
 COLLECT = r"""families => {
   const found = new Map();
@@ -127,6 +129,11 @@ def local_faces(assets):
 
 
 def get_bytes(request, url, deadline, limit=32 * 1024 * 1024):
+    expected = LOCK_DIGESTS.get(url)
+    if not expected:
+        raise ValueError(
+            "Font URL is not in the release lock; use licensed local WOFF2 or system fallback"
+        )
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.username or parsed.password:
         raise ValueError("Font resources must use HTTPS")
@@ -141,7 +148,11 @@ def get_bytes(request, url, deadline, limit=32 * 1024 * 1024):
     try:
         if not response.ok:
             raise ValueError(f"Font HTTP {response.status}")
+        if response.url != url:
+            raise ValueError("Font resource redirect is not pinned")
         data = response.body()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("Font SHA256 mismatch; refuse resource and use fallback")
         if len(data) > limit:
             raise ValueError("Font resource exceeds size limit")
         return data
@@ -205,12 +216,11 @@ def resolve_fonts(page, request, assets, mode="auto", timeout=20):
             failures.append("existing-html: " + result["reason"])
         chosen = None
         if mode == "auto":
-            weights = sorted({int(r["weight"]) for r in needed})
-            query = family + ":wght@" + ";".join(map(str, weights))
-            url = CDN + "?" + urlencode({"family": query, "display": "swap"})
+            url = "release-font-lock:" + LOCK["version"]
             try:
-                css = get_bytes(request, url, deadline, 4 * 1024 * 1024).decode("utf-8")
-                faces = select_faces(page.evaluate(PARSE, css), needed)
+                faces = select_faces(
+                    [{**f, "src": "url(" + f["url"] + ")"} for f in LOCK["faces"]], needed
+                )
                 if not faces:
                     raise ValueError("CDN returned no matching font faces")
                 require_weights(faces, needed)

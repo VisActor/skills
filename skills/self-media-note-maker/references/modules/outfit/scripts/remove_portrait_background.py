@@ -10,11 +10,22 @@ from PIL import Image, ImageOps
 
 
 def remove(source, destination, model):
+    source, destination, model = Path(source), Path(destination), Path(model)
+    if source.resolve() == destination.resolve() or destination.suffix.lower() != ".png":
+        raise ValueError("Choose a separate PNG output path")
+    if destination.exists() or destination.is_symlink():
+        raise ValueError(
+            "Output already exists; the previous cutout was not changed. Choose a new PNG path for this attempt, then compare the results before replacing any confirmed material."
+        )
+    if not source.is_file():
+        raise ValueError("Source image is missing; supply an existing image using --image.")
+    if not model.is_file():
+        raise ValueError(
+            "Local model is missing; supply an existing u2net_human_seg.onnx using --model, or use the host's subject mask."
+        )
     import numpy as np
     import onnxruntime as ort
 
-    if source.resolve() == destination.resolve() or destination.suffix.lower() != ".png":
-        raise ValueError("Choose a separate PNG output path")
     with Image.open(source) as image:
         rgb = ImageOps.exif_transpose(image).convert("RGB")
     # U2Net human segmentation uses RGB at 320 square and ImageNet normalization.
@@ -37,7 +48,14 @@ def remove(source, destination, model):
         candidate = Path(tmp) / "portrait.png"
         rgb.save(candidate)
         inspect(candidate)
-        candidate.replace(destination)
+        try:
+            # Both paths are on the same filesystem. Link creation is atomic and
+            # refuses an output created by another attempt during inference.
+            os.link(candidate, destination)
+        except FileExistsError as error:
+            raise ValueError(
+                "Output appeared during segmentation; it was not replaced. Choose a new PNG output path and retry."
+            ) from error
 
 
 if __name__ == "__main__":

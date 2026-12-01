@@ -23,6 +23,8 @@
 
 **继续编辑**：在 editable.html 中点文字修改、双击插画替换；保存 HTML 后可用 scripts/export.py --html <编辑稿> --out <新目录>/pages 重新截图打包。需要更新整套交付时，在编辑器导出 JSON，按上面的命令重建。插画是独立资源；对白和框线不烘焙进图片。
 
+重导不修改 `--html` 原稿；固化稿另存为新目录的 `exported.html`，并生成 `export-report.json`。已有导出位置会拒绝写入。中途失败时先核对报告里的 completed、failed_step、skipped 和原稿 SHA，再修正问题、选择新目录重试；不在旧目录反复覆盖，也不把部分截图称为完整成品。
+
 字体优先 LXGW WenKai，采用 CDN → 可选本地 WOFF2 → 系统栈；不分发字体二进制。文字样例描述虚构情境，插画由本次制作。详见[字体协议](../../../fonts.md)。
 
 仅需标题的封面，使用 type 为 resonance、variant 为 text，填写 title 即可。文字摘录可在任意位置插入或重复。text 保留主动换行，source 只在有出处时填写，image 引用适合这一页的素材。

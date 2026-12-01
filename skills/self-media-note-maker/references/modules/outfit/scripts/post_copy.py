@@ -212,10 +212,11 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(
-        json.dumps(
-            write_draft(json.loads(args.input.read_text(encoding="utf-8")), args.output),
-            ensure_ascii=False,
-            indent=2,
+    try:
+        result = write_draft(json.loads(args.input.read_text(encoding="utf-8")), args.output)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.exit(
+            1,
+            f"Draft creation failed: {error}\nCorrect the authored title/sections and retry in a new output directory; do not replace a confirmed draft.\n",
         )
-    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
