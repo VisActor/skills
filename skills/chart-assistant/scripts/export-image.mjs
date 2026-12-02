@@ -17,7 +17,63 @@ const MAX_INPUT_BYTES = 1024 * 1024;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidth, dpr = 2, background = 'transparent', validateStructure = false } = {}) {
+function sortHorizontalRanking(commonOption, sortBy, sortOrder) {
+  const [element] = commonOption.elements;
+  const options = element.options;
+  const data = options.data?.value;
+  const config = options.config;
+  const [category, measure] = Array.isArray(data?.columns) ? data.columns : [];
+  const binding = config?.mappingSpec !== undefined ? config.mappingSpec : options.mappingSpec;
+  if (options.chartType !== 'horizontalBarGroup' || options.data?.type !== 'standard' ||
+      !Array.isArray(data?.data) || data.columns?.length !== 2 || category === measure ||
+      measure !== sortBy || binding?.x !== category || !Array.isArray(binding?.y) ||
+      binding.y.length !== 1 || binding.y[0] !== measure) {
+    throw new Error('数值排序要求单个 horizontalBarGroup，显式映射本地标准数据的类别列和唯一指标列');
+  }
+  if (commonOption.url || options.data.url || options.data.sourceBinding?.mode === 'live' || data.source ||
+      data.columnSorts?.some(sort => sort && sort !== 'NORMAL')) {
+    throw new Error('数值排序要求直接内联且未启用列排序的本地快照');
+  }
+
+  const categories = new Set();
+  const ranked = data.data.map(row => {
+    const name = row?.[category];
+    if (typeof name !== 'string' || !name.trim() || categories.has(name)) {
+      throw new Error('数值排序要求每行的类别为唯一非空文本');
+    }
+    categories.add(name);
+    const value = row[measure];
+    if (value != null && value !== '' && !Number.isFinite(value)) {
+      throw new Error(`排序字段「${measure}」只接受 JSON 数值或缺失值`);
+    }
+    return { row, value: Number.isFinite(value) ? value : undefined };
+  });
+  const direction = sortOrder === 'desc' ? -1 : 1;
+  ranked.sort((a, b) => {
+    if (a.value === undefined) return b.value === undefined ? 0 : 1;
+    if (b.value === undefined) return -1;
+    return (a.value - b.value) * direction;
+  });
+  const rows = ranked.map(({ row }) => row[category]);
+  const currentModels = config?.modelSpec !== undefined ? config.modelSpec : options.modelSpec;
+  if (currentModels != null && !Array.isArray(currentModels)) throw new Error('modelSpec 必须为组件编辑数组');
+  const bandOrder = { type: 'band', domain: rows, inverse: false };
+  let hasCategoryAxis = false;
+  const modelSpec = (currentModels ?? []).map(model => {
+    if (model?.specKey !== 'axes' || (model.id !== 'axis-left' && model.target?.field !== category)) return model;
+    hasCategoryAxis = true;
+    return { ...model, spec: { ...model.spec, ...bandOrder } };
+  });
+  if (!hasCategoryAxis) modelSpec.push({ id: 'axis-left', specKey: 'axes', specIndex: 0, spec: bandOrder });
+
+  return { ...commonOption, elements: [{ ...element, options: {
+    ...options,
+    data: { ...options.data, value: { ...data, data: ranked.map(({ row }) => row), rows } },
+    config: { ...config, modelSpec }
+  } }] };
+}
+
+export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidth, sortBy, sortOrder, dpr = 2, background = 'transparent', validateStructure = false } = {}) {
   for (const [name, number] of Object.entries({ width, height, layoutWidth, autoLayoutWidth, dpr })) {
     if (number !== undefined && (!Number.isInteger(number) || number < 1)) throw new Error(`${name} 必须是正整数`);
   }
@@ -25,6 +81,10 @@ export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidt
   if (width * height * dpr * dpr > 8_000_000) throw new Error('图片像素总量超过 8M');
   if (typeof background !== 'string' || !/^(transparent|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8})$/.test(background)) {
     throw new Error('background 必须为 transparent 或十六进制颜色');
+  }
+  const shouldSort = sortBy !== undefined || sortOrder !== undefined;
+  if (shouldSort && (typeof sortBy !== 'string' || !sortBy.trim() || !['asc', 'desc'].includes(sortOrder))) {
+    throw new Error('请同时提供排序指标列和排序方向 asc/desc');
   }
   let input;
   if (Array.isArray(value)) input = { type: 'editorData', editorData: value };
@@ -39,6 +99,12 @@ export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidt
   }
   if (!input) throw new Error('输入必须是 commonOption、record 或 ILayerData[]');
   if (input.type === 'editorData' && input.editorData.length !== 1) throw new Error('图片导出只支持一个画布');
+  const singleChart = input.type === 'commonOption' && input.commonOption.elements?.length === 1 && input.commonOption.elements[0]?.type === 'chart';
+  if (layoutWidth !== undefined && !singleChart) throw new Error('layoutWidth 仅支持单图表 commonOption；保存态和多元素画布保留原布局');
+  if (shouldSort) {
+    if (!singleChart) throw new Error('数值排序仅支持单图表 commonOption');
+    input.commonOption = sortHorizontalRanking(input.commonOption, sortBy, sortOrder);
+  }
   // 导出时由完整结构校验一次覆盖纹理；独立请求构造仍保留原有纹理检查。
   // 保存态只检查实际保存配置，不检查 record 中的旧 commonOption。
   if (validateStructure && input.type === 'commonOption') {
@@ -48,8 +114,6 @@ export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidt
     const textureErrors = validateTextureLayouts(input);
     if (textureErrors.length) throw new Error(`纹理参数无效：${textureErrors.join('\n')}`);
   }
-  const singleChart = input.type === 'commonOption' && input.commonOption.elements?.length === 1 && input.commonOption.elements[0]?.type === 'chart';
-  if (layoutWidth !== undefined && !singleChart) throw new Error('layoutWidth 仅支持单图表 commonOption；保存态和多元素画布保留原布局');
   const targetLayoutWidth = layoutWidth ?? (singleChart ? autoLayoutWidth : undefined);
   return { protocol_version: '1.0', input, output: { format: 'png', ...(targetLayoutWidth !== undefined ? { layoutWidth: targetLayoutWidth } : {}), ...(width !== undefined ? { width } : {}), ...(height !== undefined ? { height } : {}), dpr, background } };
 }
@@ -114,6 +178,8 @@ export async function exportImage({
   height,
   layoutWidth,
   autoLayoutWidth,
+  sortBy,
+  sortOrder,
   dpr = 2,
   background = 'transparent',
   endpoint = DEFAULT_ENDPOINT,
@@ -138,7 +204,7 @@ export async function exportImage({
   } finally {
     await file.close();
   }
-  const payload = buildRequest(value, { width, height, layoutWidth, autoLayoutWidth, dpr, background, validateStructure: true });
+  const payload = buildRequest(value, { width, height, layoutWidth, autoLayoutWidth, sortBy, sortOrder, dpr, background, validateStructure: true });
   const { bytes, headers } = await requestPng(endpoint, payload, timeoutMs, maxResponseBytes);
   if (
     bytes.length < 45 ||
@@ -197,6 +263,8 @@ export function parseArgs(argv) {
     output: 'outputPath',
     width: 'width',
     'layout-width': 'layoutWidth',
+    'sort-by': 'sortBy',
+    'sort-order': 'sortOrder',
     height: 'height',
     dpr: 'dpr',
     background: 'background',

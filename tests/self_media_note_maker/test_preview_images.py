@@ -10,7 +10,7 @@ import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2] / "skills/self-media-note-maker/references/modules"
-SCENES = ("outfit", "food", "emotion")
+SCENES = ("outfit", "travel", "food", "emotion")
 
 
 def publisher(scene):
@@ -62,6 +62,7 @@ def test_preview_keeps_copy_and_png_bytes_across_views(browser, tmp_path, scene)
     page.wait_for_function(
         "document.getElementById('preview-frame').contentDocument.getElementById('hero').naturalWidth === 32"
     )
+    assert frame.locator("#hero").get_attribute("src").startswith("blob:")
     assert frame.locator("#title").text_content() == data["title"]
     assert (
         frame.locator("#body-opening").text_content() + frame.locator("#body-rest").text_content()
