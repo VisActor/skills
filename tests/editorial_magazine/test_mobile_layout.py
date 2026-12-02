@@ -1,5 +1,6 @@
 """Behavior checks for editorial-magazine edition bootstrapping."""
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -48,3 +49,18 @@ def test_start_layout_never_overwrites_an_existing_draft(tmp_path):
     assert result.returncode != 0
     assert output.read_text(encoding="utf-8") == "keep me"
     assert "already exists" in result.stderr
+
+
+def test_outfit_draft_combines_three_page_roles_in_reading_order(tmp_path):
+    output = tmp_path / "outfit-book.html"
+    subprocess.run(
+        [sys.executable, str(SCRIPT), "outfits", str(output), "--with-details"],
+        check=True,
+    )
+    html = output.read_text(encoding="utf-8")
+    assert re.findall(r'<article\b[^>]*\bdata-template="([^"]+)"', html) == [
+        "outfits-cover",
+        "outfits",
+        "outfit-detail",
+    ]
+    assert html.count('data-page-role="cover"') == 1
