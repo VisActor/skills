@@ -28,7 +28,15 @@ node scripts/export-image.mjs --input ./chart.json --output ./chart.png
 # 用户明确要求白底及布局宽高约束
 node scripts/export-image.mjs --input ./chart.json --output ./chart-white.png \
   --width 1200 --height 675 --dpr 2 --background '#ffffff'
+
+# 用户明确要求按唯一指标从大到小排列横条时
+node scripts/export-image.mjs --input ./chart.json --output ./ranking.png \
+  --sort-by '净新增会员' --sort-order desc
 ```
+
+用户明确要求按指标值排序并导出一张横条 PNG 时，对本地内联快照使用 `horizontalBarGroup`。标准数据只放类别列和指标列，用 `mappingSpec.x` 和单项 `mappingSpec.y` 显式绑定。原始数值用 JSON number 表示，保留负值、零和缺失，不把数值转成带单位字符串。把实际指标列名交给 `--sort-by`，方向 `--sort-order` 取 `asc` 或 `desc`。排序移动完整行，保留并列原始顺序，把缺失项放最后，并按排序结果从上到下布置类别轴。保存态、实时来源、复合排序沿用各自流程；不传这两个参数时按原配置渲染。
+
+混合正负的横条可把类别轴的 `domainLine.visible/onZero` 同时打开，让 0 线可见；保留数值标签，在出图后确认零的标签和负值方向。交付排序请求前核对实际 PNG 的类别顺序和标签。
 
 输出目录须已存在，输出文件须为新路径。脚本检查 PNG 类型、文件头、实际像素尺寸及服务返回的尺寸元数据，并原子保存；不覆盖已有文件。成功 stdout 是小型 JSON：`path` 为绝对文件路径，`width/height` 为像素尺寸，`logicalWidth/logicalHeight` 为实际内容的逻辑尺寸（可能有小数），`dpr` 为倍率，可能附带请求 ID 和渲染版本。将该真实文件作为宿主附件或图片交付，默认不展开中间 JSON 或 Base64。
 
