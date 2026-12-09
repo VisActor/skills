@@ -4,7 +4,8 @@
 
 | 意图 | canonical path |
 | --- | --- |
-| 标题/轴/图例/region/series/tooltip/crosshair | `attribute.modelSpec[]` 对应 `specKey` |
+| 风神透视图的整表图例 | [表格元素的 `attribute.legends`](aeolus.md#透视图图例)，换边和对齐也写在这里，保留表格的 `layout` 对象 |
+| chart 元素的标题/轴/图例/region/series/tooltip/crosshair | `attribute.modelSpec[]` 对应 `specKey` |
 | 字段映射 | `attribute.mappingSpec` |
 | 全局 theme/色板 | layer `theme` + chart `attribute.theme/color` |
 | 单一分组/图例项样式 | `attribute.dataGroupSpec[group]` |
@@ -14,9 +15,9 @@
 | 柱条连接线 | `attribute.barLink` |
 | 堆叠策略 | `attribute.stackType` |
 | 双轴同步域 | `attribute.syncAxisDomain` |
-| 组件位置/尺寸（图例、标题、region 等） | `attribute.layout[]` 条目（按 id 或 specKey+specIndex 命中已有条目，不新增） |
+| chart 元素的组件位置/尺寸（图例、标题、region 等） | `attribute.layout[]` 条目（按 id 或 specKey+specIndex 命中已有条目，不新增） |
 
-仅改 `modelSpec` 的 `orient/position` 不会移动已被手工布局钉住的组件（已保存的 layout 条目优先）；移动组件或改尺寸必须同写 layout 条目，`offset` 是画布绝对像素值：
+对于 chart 元素，仅改 `modelSpec` 的 `orient/position` 不会移动已被手工布局钉住的组件（已保存的 layout 条目优先）；移动组件或改尺寸必须同写 layout 条目，`offset` 是画布绝对像素值：
 
 ```json
 "layout": [{"id": "legend-discrete", "layout": {"y": {"offset": 258}}}]
@@ -61,7 +62,7 @@
 
 - 标题：`specKey: title`；支持 visible、rich text、text/subtext style。结论标题不要拆成多个互相覆盖的 title model。
 - 坐标轴：`specKey: axes`；按 orient/id 区分，常见配置 visible、title、label、grid、domainLine、tick、min/max、zero。非轴图禁止生成。
-- 图例：`specKey: legends`；支持 visible、position、item/style。wordCloud/gauge 与部分风神类型不支持常规图例。
+- 风神透视图的共享图例按[透视图图例](aeolus.md#透视图图例)编辑。普通图表图例使用 `specKey: legends`；支持 visible、position、item/style。wordCloud/gauge 与部分风神类型不支持常规图例。
 - region：背景、堆叠顺序、tooltip/crosshair 开关等。
 - tooltip：`specKey: tooltip`，至少可配置 visible，内容/样式透传。
 - crosshair：`specKey: crosshair`，字段为 x/y 或 category/value；仅实际模板产生对应 field 时启用。
