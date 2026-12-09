@@ -24,7 +24,7 @@
 | `butterfly` | 左右对称比较两侧指标 | `x`, `leftY`, `rightY` | 每侧多指标即为该侧堆叠层 |
 | `dumbbell` | 同一对象多个端点值的差距与方向 | `x`, `y`（2~6 个端点指标） | — |
 | `bullet` | 实际值对目标与评价区间的达成情况 | `x`, `y`（实际 → 目标 → 至多 3 个递增阈值） | — |
-| `kpiCard` | 一行一个指标的单卡或卡组 | `name`, `value` | `key`, `unit`, `yoy`, `mom`, `completion`, `direction` |
+| `kpiCard` | 一行一个指标的单卡或卡组 | `name`, `value` | `key`, `unit`, `yoy`, `mom`, `completion`, `direction`，宿主支持时可成对绑定 [`referenceLabel`, `referenceValue`](kpi-card.md#可编辑的卡内基准) |
 | `smallMultiples` | 多指标并列面板共用尺度比较 | `x`, `y`（1~6 个同单位指标） | `series`（1~2 个文本维度，面板内分组/堆叠） |
 | `line` | 时间/有序趋势 | `x`, `y` | 第二维度 |
 | `area` | 趋势与累计量级 | `x`, `y` | 第二维度 |

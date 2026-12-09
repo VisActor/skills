@@ -55,8 +55,35 @@
 - 风神 `double_axis` 不支持本地 `syncAxisDomain` 和本地 stackType 编辑。
 - 风神 waterfall 在编辑 UI 中可能关闭常规 legend，即使本地 waterfall 可显示。
 - 风神 scatter/histogram 属于 value-chart marker 路径，但实际字段、size/group、数据编辑取决于 plugin 返回结构。
-- 风神表格、组合图、透视图和地图没有对应的内置模板字段模型，必须按插件 modelSpec 编辑，不能生成内置 mappingSpec 假装支持。
+- 风神表格、组合图、透视图和地图按插件解析出的元素类型编辑。图表组件沿用插件的 `modelSpec`，表格按[表格协议](components.md#2-table)编辑，均不生成内置 `mappingSpec`。
 - Aeolus `chartType` 缺失时只承诺布局、来源、主题等外层能力；不生成 series 专属配置。
+
+## 透视图图例
+
+先读已有元素和插件解析结果。对 `type:"table"`、`attribute.temp:"aeolus"` 的 PivotChart，确认整表有单个离散图例且有图例项，再把增量深合并到 `attribute.legends`。首次编辑时这个覆盖字段可能尚不存在。仅凭 `chartType`、透视表名称或来源 URL 无法判断。没有图例、连续图例或多图例时不按此协议写入；缺少解析结果时先请求宿主回读。
+
+- `orient` 选上、下、左、右四边。`position` 的 `start/middle/end` 在上下边表示左、中、右，在左右边表示上、中、下。只支持四边吸附。若用户要求自由定位，说明限制并确认可接受的边和对齐方式。
+- 只改用户指定的[图例字段](components.md#2-table)。保留表格尺寸、来源、其他样式和单元格配置。不要改 `modelSpec`、`chartOptions` 或表格 `layout`，不要把坐标或生成的系列 `data` 写入图例增量。换边后的留白、分页和限宽由插件按数据和表宽计算。
+
+以下各段都是同一张透视图的 `attribute` 增量。写回完整记录时保留未修改字段。
+
+“把图例移到右侧居中，字号改为 14。”
+
+```json
+{"legends":{"orient":"right","position":"middle","item":{"label":{"style":{"fontSize":14}}}}}
+```
+
+“只把图例符号改成 12 像素的圆，符号和文字间隔 6 像素。” 保留上一步的位置、字号和原有文字颜色。
+
+```json
+{"legends":{"item":{"shape":{"space":6,"style":{"symbolType":"circle","size":12}}}}}
+```
+
+“先隐藏图例。” 再次显示只把 `visible` 改为 `true`，保留样式和位置。
+
+```json
+{"legends":{"visible":false}}
+```
 
 ## 同步和失败策略
 
