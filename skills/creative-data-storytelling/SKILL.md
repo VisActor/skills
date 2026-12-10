@@ -1,6 +1,10 @@
 ---
 name: creative-data-storytelling
 description: 将数据、文本档案或研究发现制作成面向公众的交互式数据故事。围绕读者追问组织证据与叙事，设计数据关系的可视化表达及前后衔接，结合连续舞台、自然阅读和按需探索，完成数据故事的研究、设计、实现与修订。
+metadata:
+  display_name: VisActor-数据故事
+  display_description: 把数据、档案或研究发现做成可交互的网页故事，让读者跟随图形的变化，看清差异、趋势和构成。
+  icon: ./assets/icon.png
 ---
 
 # 创意数据叙事
