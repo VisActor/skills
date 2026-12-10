@@ -35,9 +35,43 @@ AUDIT = r"""() => {
         errors.push(`Page ${index+1}: content image requires acquired photo/generated illustration; replace SVG or missing asset`);
       }
     }
+    // These reading areas are separate by design. Check their painted text and
+    // photos even when a grid cell's CSS permits visible overflow.
+    const outfitAreas = '.detail-header, .detail-note, .full-look, .item, .detail-summary, .detail-footer';
+    const areaBounds = new Map();
+    const possibleCollisions = [];
+    if (page.matches('[data-template="outfit-detail"]') ||
+        (page.querySelector('.breakdown > .full-look') && page.querySelector('.breakdown > .item'))) {
+      for (const area of page.querySelectorAll(outfitAreas)) {
+        if (area.parentElement !== page && !area.parentElement.matches('.breakdown')) continue;
+        if (area.checkVisibility({visibilityProperty:true}))
+          areaBounds.set(area, {bounds:area.getBoundingClientRect(), content:[]});
+      }
+    }
+    const intersects = (a,b) => Math.min(a.right,b.right) - Math.max(a.left,b.left) > 1 &&
+      Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) > 1;
+    const checkOutfitContent = (owner, rect, label) => {
+      const area = areaBounds.get(owner);
+      area.content.push(rect);
+      if (!within(rect,area.bounds)) {
+        errors.push(`Page ${index+1}: 穿搭拆解页的${label}超出所属区域（${owner.className}）`);
+        return;
+      }
+      for (const [neighbor,other] of areaBounds) {
+        if (neighbor !== owner && intersects(rect,other.bounds))
+          possibleCollisions.push({owner,neighbor,rect,label});
+      }
+    };
     for (const el of [page,...page.querySelectorAll('*')]) {
       if (el.closest('defs,title,desc,clipPath,mask,style')) continue;
       const css = getComputedStyle(el), r = el.getBoundingClientRect();
+      const owner = areaBounds.size ? el.closest(outfitAreas) : null;
+      const inOutfitArea = areaBounds.has(owner);
+      if (inOutfitArea && el.tagName === 'IMG' && el.checkVisibility({visibilityProperty:true})) {
+        if (r.width < 1 || r.height < 1)
+          errors.push(`Page ${index+1}: 穿搭拆解页的图片没有可用空间（${owner.className}）`);
+        else checkOutfitContent(owner,r,'图片');
+      }
       if (css.display === 'none' || css.visibility === 'hidden' || (!r.width && !r.height)) continue;
       if (!within(r,box)) errors.push(`Page ${index+1}: outside page: ${describe(el)}`);
       const svg = el.ownerSVGElement;
@@ -53,10 +87,26 @@ AUDIT = r"""() => {
         if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim() || svg) continue;
         const range = document.createRange(); range.selectNodeContents(child);
         for (const rect of range.getClientRects()) {
+          if (inOutfitArea && rect.width && rect.height) {
+            // A DOM Range includes font ascent/descent outside the CSS line
+            // box. Tight Noto headings can extend 5px into empty leading.
+            const em = parseFloat(css.fontSize);
+            const line = Math.max(em,parseFloat(css.lineHeight) || em);
+            const insetY = Math.max(0,(rect.height - line) / 2);
+            const insetX = Math.min(rect.width / 4,em * 0.05);
+            checkOutfitContent(owner,{top:rect.top+insetY,bottom:rect.bottom-insetY,
+              left:rect.left+insetX,right:rect.right-insetX},'文字');
+          }
           if (!within(rect,box)) errors.push(`Page ${index+1}: text outside page: ${describe(el)}`);
           if (css.overflow !== 'visible' && !within(rect,r)) errors.push(`Page ${index+1}: clipped text: ${describe(el)}`);
         }
       }
+    }
+    // A neighbor's padding may extend into empty space; only its actual
+    // text/photo footprints participate in potential inter-slot collisions.
+    for (const {owner,neighbor,rect,label} of possibleCollisions) {
+      if (areaBounds.get(neighbor).content.some(other => intersects(rect,other)))
+        errors.push(`Page ${index+1}: 穿搭拆解页的${label}与相邻区域重叠（${owner.className} / ${neighbor.className}）`);
     }
     return {page:index+1,width:box.width,height:box.height,fontFamily:style.fontFamily};
   });
@@ -84,6 +134,13 @@ def export(
     output.mkdir(parents=True, exist_ok=True)
     report = {"ok": False, "pages": [], "errors": [], "externalRequests": []}
     try:
+        spec = importlib.util.spec_from_file_location("magazine_environment", Path(__file__).with_name("check_environment.py"))
+        environment = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(environment)
+        report["environment"] = environment.check(browser_path)
+        if not report["environment"]["ok"]:
+            report["errors"].extend(report["environment"]["errors"])
+            raise ValueError("Export prerequisites unavailable; see environment in report.json")
         from playwright.sync_api import sync_playwright
 
         with sync_playwright() as pw:
@@ -128,7 +185,24 @@ def export(
                         ...[...document.images].map(i => i.decode().catch(() => {}))]),
                     new Promise((_, reject) => setTimeout(() => reject(Error('Resources timed out')), 15000))
                 ])""")
+                bound_biography = page.locator('[data-template="biography"][data-bio-bound="1"]').count()
+                if page.locator('meta[name="biography-overview"][content="bind"]').count():
+                    awaiting = page.evaluate("""() => {
+                        const pages = [...document.querySelectorAll('[data-page]')];
+                        if (pages.length < 2) return false;
+                        const r = pages[1].getBoundingClientRect();
+                        return r.width === 1080 && (r.height === 1440 || r.height === 1920)
+                            && !pages[1].matches('[data-template="biography"][data-bio-bound="1"]');
+                    }""")
+                    if awaiting:
+                        raise ValueError('人物组图第 2 页仍为未绑定草稿，请用 start_layout.py biography '
+                                         '--book 和 --content 填入已整理的全景页稿件后导出。')
+                if bound_biography:
+                    fit_script = Path(__file__).with_name('biography_fit.js').read_text(encoding='utf-8')
+                    report['biographyFit'] = page.evaluate(fit_script)
                 report.update(page.evaluate(AUDIT))
+                if bound_biography:
+                    report['errors'][:0] = report['biographyFit']['errors']
                 if not inner_pages_only and page.locator("[data-page]").count() > 1:
                     biography_errors = page.evaluate("""() => {
                         const pages = [...document.querySelectorAll('[data-page]')];
@@ -180,7 +254,7 @@ def export(
                     meta["file"] = filename
                 # Freeze resolved fonts and status into the delivered static document.
                 final_html = (
-                    page.content() if report["fontResolution"] else html.read_text(encoding="utf-8")
+                    page.content() if report["fontResolution"] or bound_biography else html.read_text(encoding="utf-8")
                 )
                 context.close()
         (output / "magazine.html").write_text(final_html, encoding="utf-8")
