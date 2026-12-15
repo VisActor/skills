@@ -1,0 +1,102 @@
+{
+  "同年实际相对预算的变化": {
+    "pivotMarkers": {
+      "markLine": [{
+        "id": "east-2023-budget-to-actual",
+        "name": "total-diff-line",
+        "from": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2023年"},
+          "measureId": "210001"
+        },
+        "to": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2023年"},
+          "measureId": "210002"
+        },
+        "label": {"position": "middle", "formatConfig": {"content": "percentage", "fixed": 0}}
+      }]
+    }
+  },
+  "两地区同年实际的层值差": {
+    "pivotMarkers": {
+      "markLine": [{
+        "id": "east-north-layer",
+        "name": "hierarchy-diff-line",
+        "from": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2024年"},
+          "measureId": "210002",
+          "level": "member",
+          "boundary": "end"
+        },
+        "to": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华北"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2024年"},
+          "measureId": "210002",
+          "level": "member",
+          "boundary": "end"
+        },
+        "label": {"formatConfig": {"content": "layerValueDiff", "fixed": 1}}
+      }]
+    }
+  },
+  "实际的两年复合增长率": {
+    "pivotMarkers": {
+      "markLine": [{
+        "id": "east-actual-cagr",
+        "name": "growth-line",
+        "from": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2022年"},
+          "measureId": "210002"
+        },
+        "to": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2024年"},
+          "measureId": "210002"
+        },
+        "period": 2,
+        "label": {"formatConfig": {"content": "CAGR", "fixed": 1}}
+      }]
+    }
+  },
+  "共享值轴的目标线": {
+    "pivotMarkers": {
+      "markLine": [{
+        "id": "target-1000",
+        "name": "reference-line",
+        "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+        "scope": "track",
+        "axisRef": {"orient": "left"},
+        "value": 1000
+      }]
+    }
+  },
+  "华东目标区间": {
+    "pivotMarkers": {
+      "markArea": [{
+        "id": "east-band",
+        "name": "mark-area",
+        "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华东"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+        "scope": "cell",
+        "axisRef": {"orient": "left"},
+        "ranges": {"y": [800, 1200]}
+      }]
+    }
+  },
+  "标出华北实际": {
+    "pivotMarkers": {
+      "markPoint": [{
+        "id": "north-actual",
+        "name": "mark-point",
+        "target": {
+          "cell": {"rowPath": [], "colPath": [{"dimensionKey": "110001", "value": "华北"}], "indicator": {"mode": "pivot", "indicatorKey": "10002"}},
+          "dimensions": {"110002": "2022年"},
+          "measureId": "210002"
+        },
+        "itemContent": {"type": "text", "text": {"text": "华北实际"}, "offsetX": 35, "offsetY": -50}
+      }]
+    }
+  }
+}

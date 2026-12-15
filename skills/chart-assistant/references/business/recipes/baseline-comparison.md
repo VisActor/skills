@@ -23,7 +23,7 @@
 
 明确要求参照柱在后时用 `overlapBar`／`overlapHorizontalBar`，`mappingSpec.overlapBaseline:"column"`，`y` 的首项为基准、第二项为实际；不得用 `sum` 把预算＋实际当整体。需要差异标注时仍核对当前模板支持，不因重叠图已出现就称标注成功。
 
-用户指定 `dumbbell`、`bullet`、`smallMultiples` 时保留选型并核对能力；哑铃、小多图不支持差异类 marker，子弹图需真实目标与递增阈值，不能把普通图差异配置复制进去。无法满足显式标注要求时说明该部分限制，不静默丢弃。
+用户指定 `dumbbell`、`bullet`、`smallMultiples` 时保留选型并核对能力；哑铃不支持差异类 marker，子弹图需真实目标与递增阈值。[小多图](../../template-catalog-specialized.md#smallmultiples)的非饼图面板可以在同一指标内比较，用 `target.panel` 绑定该指标。无法满足显式标注要求时说明该部分限制，不静默丢弃。
 
 ## 3. 计算事实与动态标注
 
