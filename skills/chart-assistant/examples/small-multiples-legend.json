@@ -1,0 +1,49 @@
+{
+  "commonOption": {
+    "elements": [{
+      "id": "regional-sales",
+      "type": "chart",
+      "position": {"x": 0, "y": 0, "width": 920, "height": 420},
+      "options": {
+        "chartType": "smallMultiples",
+        "data": {
+          "type": "standard",
+          "value": {
+            "columns": ["年份", "华东销售额", "华南销售额", "渠道"],
+            "rows": ["1", "2", "3", "4", "5", "6", "7", "8"],
+            "columnFormats": [
+              {"dataType": "date", "timeUnit": "year"},
+              {"dataType": "number"},
+              {"dataType": "number"},
+              {"dataType": "text"}
+            ],
+            "data": [
+              {"年份": 2022, "华东销售额": 65, "华南销售额": 100, "渠道": "线上"},
+              {"年份": 2022, "华东销售额": 30, "华南销售额": 65, "渠道": "门店"},
+              {"年份": 2023, "华东销售额": 82, "华南销售额": 110, "渠道": "线上"},
+              {"年份": 2023, "华东销售额": 40, "华南销售额": 60, "渠道": "门店"},
+              {"年份": 2024, "华东销售额": 78, "华南销售额": 121, "渠道": "线上"},
+              {"年份": 2024, "华东销售额": 50, "华南销售额": 55, "渠道": "门店"},
+              {"年份": 2025, "华东销售额": 105, "华南销售额": 150, "渠道": "线上"},
+              {"年份": 2025, "华东销售额": 60, "华南销售额": 50, "渠道": "门店"}
+            ]
+          }
+        },
+        "config": {
+          "mappingSpec": {"x": "年份", "y": ["华东销售额", "华南销售额"], "series": ["渠道"]},
+          "smallMultiplesChartType": "bar",
+          "smallMultiplesColumns": 2,
+          "modelSpec": [{
+            "id": "legend-discrete",
+            "specKey": "legends",
+            "specIndex": 0,
+            "spec": {"visible": true, "orient": "bottom", "position": "middle", "padding": [16, 0, 0, 0]}
+          }]
+        },
+        "enableDataEdit": true,
+        "enableTypeChange": true
+      }
+    }]
+  },
+  "option": {"loadContribute": "view"}
+}
