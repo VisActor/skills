@@ -88,6 +88,7 @@ interface TableAttribute {
   enableConditionFormat?: boolean;
   conditionFormat?: unknown[];
   chartOptions?: Record<string,{col:number;row:number;options?:object}>;
+  pivotMarkers?: { markLine?: object[]; markArea?: object[]; markPoint?: object[] };
   legends?: {
     visible?: boolean;
     orient?: "top"|"bottom"|"left"|"right";
@@ -112,6 +113,7 @@ interface TableAttribute {
 
 特殊规则：
 
+- [风神透视图标注](pivot-markers.md)只用于已解析的 PivotChart。以业务字段和路径绑定，不能借用 `cellStyle` 或 `chartOptions` 的行列坐标。
 - [风神透视图图例](aeolus.md#透视图图例)使用上面的 `legends` 对象。只有已确认的单个离散图例支持换边、对齐和图例项样式。图例文字颜色写 `item.label.style.fill`，下划线用数值 `1` 开启、`0` 关闭。只隐藏图例符号写 `item.shape.visible: false`，不要沿用普通图表的 `item.shape.style.visible`。
 - 单元格样式对应源码 `table/spec-process/interface.ts` 的 TableCellStyle；背景写 `bgColor`、文字色写 `color`，不套用图表的 `fill`。四边线宽数组按上、右、下、左排列；不把源码扩展索引签名作为任意样式字段入口。
 - 行/列/内容行列/单元格的局部覆盖通过编辑更新合并。重置时保留目标坐标并写 `style:false`，例如 `cellStyle[key]:{col:0,row:0,style:false}`；运行时删除该 key，并清理同一映射内指向相同目标的其他 key。内容行/列按 row/col 匹配清理，不以区间边界区分重置目标。`{}` 是空增量，不表示重置；theme 的四类样式只接收 TableCellStyle，不接受 false。

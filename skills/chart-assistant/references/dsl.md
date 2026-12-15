@@ -1,6 +1,6 @@
 # 图表助手 DSL 完整契约
 
-本文列出开发阶段使用的 DSL。新建业务标注默认使用 `target`、`reference-line` 和 `marker.quadrant`，完整输入与实际能力边界见 [语义标注](semantic-marker-anchors.md)；旧定位仅用于已有配置或显式自由几何。
+本文列出开发阶段使用的 DSL。风神插件解析为 PivotChart 表格时，编辑 [attribute.pivotMarkers](pivot-markers.md)。普通图新建业务标注默认使用 `target`、`reference-line` 和 `marker.quadrant`，完整输入与实际能力边界见 [语义标注](semantic-marker-anchors.md)；旧定位仅用于已有配置或显式自由几何。
 
 ## 1. 三层协议，不要混用
 

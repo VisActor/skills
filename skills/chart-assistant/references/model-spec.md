@@ -181,6 +181,8 @@ type CrosshairModelSpec = ModelIdentity & {specKey:"crosshair";spec:{visible?:bo
 
 Legend 的复合对象随离散/连续图例不同，只写已知意图所需字段。`padding` 的数组顺序为 `[top,right,bottom,left]`，控制图例组件与相邻布局区域的留白；`item.spaceRow/spaceCol` 只控制图例项彼此间距。需要离散图例且没有用户、参考图或数据布局依据时，回退底部居中：`orient:"bottom"`、`position:"middle"`、`padding:[16,0,0,0]`；编辑已有布局保留原位置，左对齐的显式要求使用 `position:"start"`。不要用猜测的坐标模拟间距。Crosshair 只修改实际模板生成的方向字段。Tooltip 内容若需要函数格式化，应让运行时生成。
 
+内置[小多图](template-catalog-specialized.md#smallmultiples)在整张图的 `modelSpec` 中配置一个共享的 `legend-discrete`。图例项跟随颜色映射，无需按面板创建多个图例。切换图型或改变系列映射后，重新核对图例项再修改单项样式。
+
 独立来源／脚注与图例不是同一区域；按图表含图例的实际边界分配画布文字位置，保留可读间距。窄尺寸需要更多行时调整相关区域，不把脚注压在图例上。
 
 ### 普通标题最小配置

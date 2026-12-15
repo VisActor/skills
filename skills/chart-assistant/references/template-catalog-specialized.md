@@ -32,7 +32,33 @@
 - 数据：宽表——一个共同类别字段（`x`）和 **1–6 个**同单位指标（`y`，每个指标一个面板，字段名作默认面板标题，映射顺序即面板顺序）；可选 `series` 通道绑定 1–2 个文本维度列，面板内按该维度分组（柱状/横向柱/折线）或堆叠（堆叠柱/横向堆叠/面积）。共同类别 × 系列组合在每个面板内必须唯一。长表先透视为宽表，不要把文本维度直接映射为指标。
 - 配置：`smallMultiplesChartType`（`bar`/`stackedBar`/`horizontalBar`/`horizontalStackedBar`/`line`/`area`/`pie`，统一切换全部面板，默认 `bar`）；`smallMultiplesColumns`（1–4，默认 2，不超过面板数）。堆叠类面板按各类目累计值统一刻度，保证面板间可比较；饼图面板按共同类别汇总各系列的同单位指标，每类别一个扇区、共用类别颜色、无坐标轴，源数据和系列映射保持不变。
 - 编辑：面板图型与列数、常规标签、轴；系列通道增减与排序；绑定系列后全面板共用一套系列颜色。
-- 限制：不支持差异类标注、`seriesLabel`、`totalLabel`、`barLink`；图例默认关闭；面板最少 1 个、最多 6 个指标；折线按数据类别顺序连接，不会自动排序时间。
+- 限制：不支持 `seriesLabel`、`totalLabel`、`barLink`。面板最少 1 个、最多 6 个指标；折线按数据类别顺序连接，不会自动排序时间。
+- 七种图型的所有面板共用一个离散图例，默认关闭。需要说明颜色时，在 `options.config.modelSpec` 中加入下方条目。已有同一图例时合并改动，保留其他组件和图例项样式。隐藏时改为 `visible:false`。位置、对齐和文字样式见[模型协议](model-spec.md)。
+
+```json
+{"id":"legend-discrete","specKey":"legends","specIndex":0,"spec":{"visible":true,"orient":"bottom","position":"middle","padding":[16,0,0,0]}}
+```
+
+- 先确认颜色含义。直角坐标图绑定 `series` 后，颜色区分系列或系列组合。[分渠道销售额示例](../examples/small-multiples-legend.json)用面板标题区分华东和华南，底部图例只列出“线上”和“门店”。未绑定 `series` 时，柱图和条图按共同类别着色，折线和面积图按面板指标着色。饼图始终按共同类别着色，即使保留了系列映射也按类别汇总。
+- 原生小多图的标注写在 `options.config.marker`。standard 数据的六种直角坐标面板支持参考线、点、区域、总计差异、层级差异和复合增长。饼图只保留手动位置点，不生成数据绑定标注。
+- 每条[语义标注](semantic-marker-anchors.md)必须带 `target.panel`，取 `mappingSpec.y` 中的原始指标字段。不要用位置、标题或内部系列 ID。面板重排后跟随指标，移除后隐藏。需要每个面板都标注时分别生成，使用不同 ID。禁止跨面板连线，显式填写的 `metric` 必须与面板指标一致。
+- [完整示例](../examples/small-multiples-markers.json)在华东画目标线，在华南比较 2022 至 2024 年销售额。点和差异端点的 `match` 保留原始字段类型，有系列分组时写全系列维度。堆叠总计差异和复合增长只指定类目，层级差异可以比较面板内不同系列。复合增长沿用年度周期规则。
+- 按编辑条默认方式添加差异或复合增长时，选中面板就用该面板，整图入口用首个面板，生成时仍要写明 `target.panel`。折线和面积的分层比较沿同一组系列维度取相邻类目，分组柱的总计差异优先比较同类目成员。年度复合增长优先比较同一指标的不同年份，跳过同年点对。连续添加跳过同类型已用点对，不自动跨线或换面板。按用户要求可显式比较同面板内不同系列。
+- 例如把[分渠道销售额示例](../examples/small-multiples-legend.json)切换到折线图，连续比较华南线上销售额时，第一条的 `target` 为 `{"panel":"华南销售额","from":{"match":{"年份":2022,"渠道":"线上"}},"to":{"match":{"年份":2023,"渠道":"线上"}}}`，下一条取线上 2023 至 2024 年。整栈总量仍只写年份。
+- 下列记录可分别放入对应的标注数组。修改范围时保留面板身份。
+
+```json
+{
+  "markPoint": [{"id":"last-year","name":"mark-point","target":{"panel":"华南销售额","match":{"年份":2025}},"itemContent":{"type":"text","text":{"formatConfig":{"content":"value","prefix":"销售额 "}}}}],
+  "markArea": [{"id":"period","name":"mark-area","target":{"panel":"华东销售额","ranges":[{"field":"年份","from":2022,"to":2023}]}}],
+  "markLine": [
+    {"id":"layer","name":"hierarchy-diff-line","target":{"panel":"华东销售额","from":{"match":{"年份":2022}},"to":{"match":{"年份":2023}}}},
+    {"id":"cagr","name":"growth-line","target":{"panel":"华南销售额","from":{"match":{"年份":2022}},"to":{"match":{"年份":2024}}}}
+  ]
+}
+```
+
+- 风神 PivotChart 表格使用[透视图标注](pivot-markers.md)。[多个独立图表](../examples/data-driven-trend-panels.json)拼成的面板可按各自元素 ID 分别使用普通图标注。[指标数据条表格](business/recipes/platform-comparison.md)按表格编辑。
 - 示例：`{"x":"季度","y":["华东销售额","华南销售额"],"series":["渠道"]}`。
 - MBB：面板标题即指标名，颜色各面板一致；堆叠只用于构成明确的面板。
 

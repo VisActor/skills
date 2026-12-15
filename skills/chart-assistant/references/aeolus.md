@@ -58,6 +58,10 @@
 - 风神表格、组合图、透视图和地图按插件解析出的元素类型编辑。图表组件沿用插件的 `modelSpec`，表格按[表格协议](components.md#2-table)编辑，均不生成内置 `mappingSpec`。
 - Aeolus `chartType` 缺失时只承诺布局、来源、主题等外层能力；不生成 series 专属配置。
 
+## 透视图标注
+
+风神插件解析成 PivotChart 表格的透视图和组合图，按[透视图标注](pivot-markers.md)编辑 `attribute.pivotMarkers`。支持总计差异、层级差异、复合增长、参考线、区域和位置点。上表的普通图差异类型清单不适用于这些表格。标注与整表图例相互独立。
+
 ## 透视图图例
 
 先读已有元素和插件解析结果。对 `type:"table"`、`attribute.temp:"aeolus"` 的 PivotChart，确认整表有单个离散图例且有图例项，再把增量深合并到 `attribute.legends`。首次编辑时这个覆盖字段可能尚不存在。仅凭 `chartType`、透视表名称或来源 URL 无法判断。没有图例、连续图例或多图例时不按此协议写入；缺少解析结果时先请求宿主回读。

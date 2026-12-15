@@ -1,5 +1,7 @@
 # Marker 与分析标注完整契约
 
+风神 PivotChart 表格使用独立的[透视图标注](pivot-markers.md)协议。内置[小多图](template-catalog-specialized.md#smallmultiples)用 `target.panel` 选定面板后复用普通图标注。
+
 新建业务标注先读 [semantic-marker-anchors.md](semantic-marker-anchors.md)，默认用 `target`；API/Agent 缺省协议为 `editor-marker-authoring/v1`、能力为 `core-semantic-v1`，新生成不走旧 spec 或坐标兜底。本文补充共享样式、存储位置及旧定位兼容；下列 coordinates、position 和百分比几何只用于旧配置或显式自由几何，不是新建业务标注的前置步骤。
 
 Marker 的持久化位置分为四类，不能都塞进 `marker.markLine`：
@@ -105,6 +107,8 @@ type VLine = CommonMarker & { name: 'v-line'; x: number | string };
 | `type: "type-step"` | `total-diff-line`、`hierarchy-diff-line` 的折线连接类型；旧 spec 必须声明，语义 target 的生成规则见语义文档。 |
 | `connectDirection` | 两类 step 差异的连接方向：`top`、`bottom`、`left`、`right`。方向属于展示配置，不用于指定比较对象或轴绑定。默认值随图方向与差异类型不同：纵向图 total 默认 `top`、hierarchy 默认 `right`；横向条形图相反，total 默认 `right`、hierarchy 默认 `top`。 |
 | `expandDistance` | 两类 step 差异沿连接方向的扩展距离；公共类型为字符串，百分比（如 `"30%"`）相对于绘图区宽度/高度，也可写像素数值。 |
+
+普通折线、面积、柱状图和小多图的总计差异默认省略 `expandDistance`，让编辑器根据标签宽度和比较范围自动排层。相邻比较能放下就共用一层，跨越多段的比较排在外层。仅在用户要求固定高度或保留已有手动位置时写入该字段。分组柱快捷添加年度复合增长时，优先取同一指标的不同年份，避免用同年两个指标计算增长。
 
 两类 step 差异的默认形态即类型身份，按参考图直接定型：纵向图中 `total-diff-line` 是跨接两端点上方的顶部横括号，整线实线（cornerRadius 6）、仅 endSymbol 单箭头；`hierarchy-diff-line` 是端点侧面的差异竖段，multiSegment 三段折线、两侧虚线 `[3,3]` 中间实线、start+end 双端符号；横向条形图两者方向对应旋转。这些是运行时默认值，模型按参考图形态判别类型并填写业务 target，不复刻默认 `connectDirection`/`expandDistance`；显式改方向只是样式覆盖，不改变类型。完整判别规则见 [按参考图判别差异类型](semantic-marker-anchors.md#按参考图判别差异类型)。
 

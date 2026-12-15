@@ -10,7 +10,8 @@
 | 全局 theme/色板 | layer `theme` + chart `attribute.theme/color` |
 | 单一分组/图例项样式 | `attribute.dataGroupSpec[group]` |
 | 单个 mark 样式 | `attribute.markStyle[]` |
-| 标注 | `attribute.marker` |
+| 风神透视图标注 | [表格元素的 `attribute.pivotMarkers`](pivot-markers.md) |
+| 普通图标注 | `attribute.marker` |
 | 散点趋势线/分区 | `attribute.trendLine`, `partitionArea` |
 | 柱条连接线 | `attribute.barLink` |
 | 堆叠策略 | `attribute.stackType` |
@@ -82,7 +83,7 @@
 
 ## 6. marker
 
-先读 [markers.md](markers.md)；它定义全部 marker 类型、坐标单位和运行时生成边界。单个 label/grid/legend item/mark 编辑见 [element-editing.md](element-editing.md)。
+已解析的风神 PivotChart 表格直接按[透视图标注](pivot-markers.md)处理。以下规则适用于普通图，先读 [markers.md](markers.md)。单个 label/grid/legend item/mark 编辑见 [element-editing.md](element-editing.md)。
 
 先调用/模拟模板的 addable 检查，再添加：
 
