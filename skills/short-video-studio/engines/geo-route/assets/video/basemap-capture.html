@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}#capture{width:972px;height:1000px}</style><div id="capture"></div><script>
+window.captureBasemap=async config=>{
+ if(window.providerMap)window.providerMap.remove();window.mapReady=false;window.mapErrors=[];
+ if(!window.maplibregl){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=config.libraryUrl;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+ const el=document.querySelector('#capture');el.style.width=config.width+'px';el.style.height=config.height+'px';const style=await fetch(config.styleUrl).then(r=>{if(!r.ok)throw Error('Map service style unavailable');return r.json()});
+ const layers=config.sourceLayers||['water','waterway','park','landcover','landuse','transportation'];
+ style.layers=style.layers.filter(l=>l.type==='background'||layers.includes(l['source-layer'])&&l.type!=='symbol'&&!(config.excludeLayerPattern&&new RegExp(config.excludeLayerPattern,'i').test(l.id)));delete style.terrain;
+ window.providerMap=new maplibregl.Map({container:'capture',style,interactive:false,attributionControl:false,canvasContextAttributes:{preserveDrawingBuffer:true},fadeDuration:0});providerMap.on('error',e=>mapErrors.push(e.error?.message||String(e)));
+ providerMap.on('load',()=>{providerMap.fitBounds([[config.bbox[0],config.bbox[1]],[config.bbox[2],config.bbox[3]]],{padding:config.padding??80,duration:0});providerMap.once('idle',()=>{window.mapReady=true})});
+};
+</script>

@@ -1,0 +1,70 @@
+{
+  "questionTitle": "零基础入门先学哪门编程语言？",
+  "hookSpoken": "零基础想学编程，到底先学哪门语言？入门友好度排行来了，看看第一名是谁。",
+  "ttsRate": "+12%",
+  "bgmVolume": 0.22,
+  "introBadge": "编程语言入门友好度榜",
+  "introSub": "零基础先学哪个不走弯路？",
+  "pyramidTitle": "入门友好度 · 10 门语言完整榜单",
+  "pyramidCta": "你的第一门语言是哪个？评论区报个到！",
+  "topItems": [
+    {
+      "rank": 5,
+      "code": "Swift",
+      "nickname": "苹果生态 · 上手顺滑",
+      "dims": "语法现代",
+      "reason": "做 iPhone App 最直接，但离不开 Mac 环境",
+      "color": "#fb923c",
+      "spoken": "第五名，Swift。语法现代，做苹果应用最直接，但离不开 Mac。"
+    },
+    {
+      "rank": 4,
+      "code": "Java",
+      "nickname": "企业常青树 · 岗位多",
+      "dims": "资料海量",
+      "reason": "就业面广，就是样板代码多，刚开始略啰嗦",
+      "color": "#f87171",
+      "spoken": "第四名，Java。岗位多资料多，就是样板代码偏啰嗦。"
+    },
+    {
+      "rank": 3,
+      "code": "Go",
+      "nickname": "简洁派 · 后端利器",
+      "dims": "关键字少",
+      "reason": "语法极简、并发好用，写服务端很快出成果",
+      "color": "#38bdf8",
+      "spoken": "第三名，Go。关键字少语法极简，写后端服务很快就能出成果。"
+    },
+    {
+      "rank": 2,
+      "code": "JS",
+      "nickname": "浏览器即环境 · 所见即所得",
+      "dims": "零安装",
+      "reason": "打开浏览器就能写，改一行页面马上变，正反馈最快",
+      "color": "#facc15",
+      "spoken": "第二名，JavaScript。打开浏览器就能写，改一行页面马上变，正反馈最快。"
+    },
+    {
+      "rank": 1,
+      "code": "Python",
+      "nickname": "入门之王 · 像写英语",
+      "dims": "可读性强",
+      "reason": "语法接近自然语言，数据分析、自动化、AI 一路通",
+      "color": "#4ade80",
+      "spoken": "第一名，Python！语法像写英语，从办公自动化到 AI 一路都能用。"
+    }
+  ],
+  "pyramidOrder": [
+    "Python",
+    "JS",
+    "Go",
+    "Java",
+    "Swift",
+    "Kotlin",
+    "C#",
+    "TypeScript",
+    "C++",
+    "Rust"
+  ],
+  "pyramidSpoken": "十门语言的完整入门友好度都在这张图里，暂停看看你学的排第几层。"
+}

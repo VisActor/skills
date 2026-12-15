@@ -16,6 +16,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [unit-data-storytelling](skills/unit-data-storytelling/SKILL.md) | Create interactive data stories in which each data unit represents a record or a fixed quantity. As readers scroll, particles can gather into a familiar image, then scatter and regroup by time, category, or value in a full-screen view, showing how individual records fit into a larger pattern. |
 | [editorial-magazine](skills/editorial-magazine/SKILL.md) | Magazine-style HTML / PNG series for news, biographies, outfits, travel, chronological stories and explainers; defaults to a mobile-readable 3:4 edition and retains a classic 9:16 edition |
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | Outfit, travel, food and emotion image posts, including captions, per-page storyboards, editable HTML and PNG export |
+| [short-video-studio](skills/short-video-studio/SKILL.md) | Code-driven short-video studio with 21 presentation-form templates (chat simulation, concept explainers, rankings, comparisons, photo stories, product launches and 3D map routes), delivering voiced MP4, editable HTML projects and JSON recipes |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | Biography posters with photo walls, center grids, photo rings and editable timelines |
 | [person-poster](skills/person-poster/SKILL.md) | Person-led data posters with native VChart, editable HTML and high-resolution PNG |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | Compact business dashboards with metrics, filters and further analysis |
@@ -23,7 +24,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | Self-service chart editing with field drag-and-drop and live data exploration |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 3D globe dashboards for regional analysis and linked evidence |
 
-`self-media-note-maker` retains its existing [separate license notice](skills/self-media-note-maker/LICENSE.txt); font license notices remain for optional user-supplied faces; no font binaries are bundled.
+`self-media-note-maker` and `short-video-studio` retain their existing separate license notices ([self-media-note-maker](skills/self-media-note-maker/LICENSE.txt), [short-video-studio](skills/short-video-studio/LICENSE.txt)); font license notices remain for optional user-supplied faces; no font binaries are bundled.
 
 ### Related VisActor Skills
 
@@ -67,6 +68,7 @@ npx skills add VisActor/skills --skill chart-storytelling
 npx skills add VisActor/skills --skill creative-data-storytelling
 npx skills add VisActor/skills --skill editorial-magazine
 npx skills add VisActor/skills --skill self-media-note-maker
+npx skills add VisActor/skills --skill short-video-studio
 npx skills add VisActor/skills --skill life-chronicle
 npx skills add VisActor/skills --skill person-poster
 npx skills add VisActor/skills --skill visactor-light-dashboard
@@ -124,6 +126,7 @@ To update a manually imported Skill, download its package from a newer Release a
 | unit-data-storytelling | Modern browser with ES modules; Node.js for module checks; optional Python 3.9+ (standard library) for the bundled preview/audit tool. Bundled examples use local assets without a required CDN or chart library |
 | editorial-magazine | Python 3.10+, dependencies in its [requirements.txt](skills/editorial-magazine/requirements.txt), and Chromium/Chrome for PNG export; font CDN with system fallbacks |
 | self-media-note-maker | Python 3.10+, [Playwright and Pillow](skills/self-media-note-maker/requirements.txt), and Chromium/Chrome for PNG export; image search, generation and cutouts use host capabilities |
+| short-video-studio | Python 3.10+ (`numpy`, `Pillow`, optional `edge-tts`), Node.js, `ffmpeg`/`ffprobe` and Chromium/Chrome for frame capture and MP4 encoding; bundled CC-BY music tracks include attribution notices |
 | life-chronicle | Python 3.10+, dependencies in its [requirements.txt](skills/life-chronicle/requirements.txt), and Chromium/Chrome for PNG export; pinned VInfo and font CDN, see [environment setup](skills/life-chronicle/references/environment.md) |
 | person-poster | Python 3.10+, Pillow, Python Playwright/Chromium; public VChart 2.1.7 CDN or a sourced local copy; see [requirements.txt](skills/person-poster/scripts/requirements.txt) and [environment setup](skills/person-poster/references/environment.md) for POSIX/PowerShell installation and capability limits |
 
@@ -186,6 +189,7 @@ npx skills add ./skills/creative-data-storytelling
 npx skills add ./skills/unit-data-storytelling
 npx skills add ./skills/editorial-magazine
 npx skills add ./skills/self-media-note-maker
+npx skills add ./skills/short-video-studio
 npx skills add ./skills/life-chronicle
 npx skills add ./skills/person-poster
 ```

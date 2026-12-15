@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=__WIDTH__,height=__HEIGHT__">
+  <title>__TITLE__</title>
+  <script src="lib/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; background: __BACKGROUND__; }
+    #root { position: relative; width: __WIDTH__px; height: __HEIGHT__px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-width="__WIDTH__" data-height="__HEIGHT__" data-start="0" data-duration="__DURATION__" data-fps="__FPS__">
+    __HOSTS__
+    __AUDIO__
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

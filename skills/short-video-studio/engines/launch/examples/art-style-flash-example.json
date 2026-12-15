@@ -1,0 +1,77 @@
+{
+  "title": "NovaKit — 128 BPM Art-Style Flash Promo",
+  "mechanism": "art-style-flash",
+  "aspect": "3:4",
+  "width": 1080,
+  "height": 1440,
+  "fps": 30,
+  "bpm": 128,
+  "brand": "NovaKit / skills",
+  "installCmd": "$ npx skills add novakit/skills",
+  "repoUrl": "github.com/novakit/skills",
+  "opener": {
+    "logoChar": "N",
+    "leftDigits": "12",
+    "rightDigits": "UI",
+    "subtitle": "ONE REPO · VISUAL SKILL MATRIX"
+  },
+  "chapters": [
+    {
+      "num": "01",
+      "kicker": "CHAPTER 01 · INTERACTIVE DATA",
+      "title": "交互图表与看板",
+      "subtitle": "Dashboard · Chart Story · Unit Story",
+      "theme": "blueprint",
+      "tags": ["light-dashboard", "chart-storytelling"],
+      "items": [
+        { "label": "轻量化交互看板", "pill": "DASHBOARD", "sub": "折线面积图 · 环形占比 · 交互明细表" },
+        { "label": "交互数据叙事", "pill": "CHART STORY", "sub": "零幻觉 Spec 驱动动态趋势曲线" }
+      ]
+    },
+    {
+      "num": "02",
+      "kicker": "CHAPTER 02 · OPTICS & SPATIAL",
+      "title": "3D 空间大屏",
+      "subtitle": "WebGL 3D Globe · Map2D",
+      "theme": "prism",
+      "tags": ["map3d-dashboard", "map2d-dashboard"],
+      "items": [
+        { "label": "WebGL 3D 全球态势", "pill": "3D GLOBE", "sub": "实时自转立体地球与空间联动面板" }
+      ]
+    },
+    {
+      "num": "03",
+      "kicker": "CHAPTER 03 · EDITORIAL MAGAZINE",
+      "title": "杂志风图文",
+      "subtitle": "Travel · Outfit · News · Opinion",
+      "theme": "gold",
+      "tags": ["editorial-magazine · 3:4 PRINT-GRADE"],
+      "items": [
+        { "label": "旅行封面杂志画报", "pill": "TRAVEL", "sub": "大图压字与多日行程卡片排版" },
+        { "label": "时尚穿搭与金融简报", "pill": "EDITORIAL", "sub": "自动控距与出版级信息层级" }
+      ]
+    },
+    {
+      "num": "04",
+      "kicker": "CHAPTER 04 · INTERACTIVE WEB PREVIEW",
+      "title": "爆款图文",
+      "subtitle": "Multi-Device Web Preview",
+      "theme": "pop",
+      "tags": ["📱 手机 / Pad / PC 多端切换", "📋 一键复制文案 · 导出 PNG"],
+      "items": [
+        {
+          "label": "交互式网页预览产物",
+          "pill": "WEB APP",
+          "browserBar": true,
+          "urlLabel": "preview.html · 抖音等自媒体多端交互预览页",
+          "sub": "实时翻页查看 · 复制标题正文 · 打包下载高清组图"
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "tagline": "One repo. Visual skills that ship.",
+    "ctaCmd": "$ npx skills add novakit/skills",
+    "url": "github.com/novakit/skills"
+  }
+}

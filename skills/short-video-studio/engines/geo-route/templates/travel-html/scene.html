@@ -1,0 +1,11 @@
+<template>
+  <style>__CSS__</style>
+  <div id="root" data-composition-id="__SCENE_ID__" data-width="__WIDTH__" data-height="__HEIGHT__">
+    __ELEMENTS__
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    __TWEENS__
+    window.__timelines[__SCENE_ID_JSON__] = tl;
+  </script>
+</template>

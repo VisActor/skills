@@ -1,0 +1,48 @@
+{
+  "mechanism": "equal-kcal-pk",
+  "hookSpoken": "同样两百大卡，分量能差多少？",
+  "hookSub": "不是少吃才会瘦，选对能量密度才能吃饱掉秤",
+  "ttsRate": "+12%",
+  "bgmVolume": 0.2,
+  "rounds": [
+    {
+      "kcalLabel": "200 大卡",
+      "leftName": "1 个葡式蛋挞",
+      "leftWeight": "仅 55g · 两口没了",
+      "leftSatiety": 18,
+      "leftImage": "assets/pk_eggtart_small.jpg",
+      "rightName": "草莓+圣女果+黄瓜拼盘",
+      "rightWeight": "足足 620g · 吃到撑！",
+      "rightSatiety": 94,
+      "rightImage": "assets/pk_fruit_platter_big.jpg",
+      "ratioBadge": "同样 200 大卡 · 分量相差 11.2 倍！",
+      "sub": "左边 1 个蛋挞两口咽完；右边满满一大盘果蔬足足一斤多！",
+      "spoken": "第一组，同样两百大卡：左边只有一个小小的蛋挞，两口就没了；右边却是整整一斤多的草莓圣女果和黄瓜拼盘，分量差了十一倍！"
+    },
+    {
+      "kcalLabel": "280 大卡",
+      "leftName": "半块干吃炸方便面",
+      "leftWeight": "仅 60g · 越吃越馋",
+      "leftSatiety": 24,
+      "leftImage": "assets/pk_fried_noodle_small.jpg",
+      "rightName": "香煎鸡胸+甜玉米+西兰花",
+      "rightWeight": "整盘 520g · 碳蛋纤齐全",
+      "rightSatiety": 98,
+      "rightImage": "assets/pk_healthy_plate_big.jpg",
+      "ratioBadge": "同样 280 大卡 · 饱腹时长差 4 小时！",
+      "sub": "左边半块泡面干巴巴；右边有肉有菜有粗粮，硬控饥饿 5 小时！",
+      "spoken": "第二组，同样两百八十大卡：左边只够啃半块干方便面，右边却是一整盘香煎鸡胸肉配甜玉米和西兰花，硬控饥饿五小时！"
+    }
+  ],
+  "outroSpoken": "看懂能量密度再也不用饿肚子减肥，点个收藏，每顿都吃饱变瘦！",
+  "outroSub": "学会用高体积、低能量密度食物替换糖油炸弹\n不用挨饿也能轻松制造热量缺口！",
+  "labels": {
+    "docTitle": "相同低热量你会怎么选",
+    "bracketTop": "相同低热量",
+    "bracketBottom": "你会怎么选",
+    "outroHeadline": "会选比少吃更重要！",
+    "defaultUnit": "大卡",
+    "hookCaption": "同样热量，选错两口没了，选对吃到撑！",
+    "outroCaption": "选高体积低热量密度食物，不用挨饿也能瘦！"
+  }
+}

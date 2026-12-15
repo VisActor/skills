@@ -1,0 +1,28 @@
+{
+  "id": "low-chat",
+  "label": "再低一点",
+  "language": "chinese",
+  "speed": 1.0,
+  "seed": 53,
+  "model": "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit",
+  "model_revision": "50f45ef0047cde7e84c2ef04326acb8ada2436a7",
+  "reference_audio": "reference.wav",
+  "reference_text": "reference.txt",
+  "reference_sha256": "cd82c46f25f9ca7ea747a5921819468b4cc313a5a2435b39840771ea126bbee0",
+  "preview": "preview.m4a",
+  "pitch": {
+    "floor_hz": 75,
+    "ceiling_hz": 450,
+    "reference_median_hz": 233.02185,
+    "max_register_lowering_semitones": 3,
+    "extra_lowering_semitones": 0.75
+  },
+  "source": {
+    "url": "https://www.douyin.com/video/7706535787243842033",
+    "reference_start_seconds": 1,
+    "reference_duration_seconds": 6.72,
+    "role": "user-selected voice conditioning, not final narration"
+  },
+  "preview_text": "三套秋天通勤搭配，上班照着穿",
+  "note": "User-selected synthetic voice preset; no exact speaker identity or endorsement claim. Model weights are not bundled."
+}

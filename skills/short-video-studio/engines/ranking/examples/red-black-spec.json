@@ -1,0 +1,73 @@
+{
+  "mechanism": "red-black-cards",
+  "hookSpoken": "减脂红黑榜对比，照着吃不踩坑！",
+  "ttsRate": "+14%",
+  "bgmVolume": 0.2,
+  "items": [
+    {
+      "name": "纯燕麦",
+      "listType": "red",
+      "kcal": "377 kcal (泡发仅68大卡)",
+      "benefit": "富含可溶性β-葡聚糖，强饱腹、平稳餐后血糖",
+      "image": "assets/oats_white.jpg",
+      "spoken": "燕麦，易瘦红榜。富含贝塔葡聚糖，饱腹感极强还能稳血糖。"
+    },
+    {
+      "name": "白灼虾仁",
+      "listType": "red",
+      "kcal": "85 kcal / 100g",
+      "benefit": "高蛋白、极低脂肪，热量远低于猪牛羊肉",
+      "image": "assets/shrimp_white.jpg",
+      "spoken": "虾仁，易瘦红榜。每百克才八十五大卡，优质高蛋白几乎没脂肪。"
+    },
+    {
+      "name": "嫩豆腐",
+      "listType": "red",
+      "kcal": "58 kcal / 100g",
+      "benefit": "优质植物蛋白 + 高含水量，清爽解腻负担极低",
+      "image": "assets/tofu_white.jpg",
+      "spoken": "嫩豆腐，易瘦红榜。植物蛋白丰富，煮汤凉拌清爽零负担。"
+    },
+    {
+      "name": "蒸红薯",
+      "listType": "red",
+      "kcal": "86 kcal / 100g",
+      "benefit": "天然膳食纤维促肠道蠕动，替代精制米面首选",
+      "image": "assets/sweet_potato_white.jpg",
+      "spoken": "蒸红薯，易瘦红榜。富含膳食纤维，代替白米饭越吃越轻盈。"
+    },
+    {
+      "name": "水果烘焙麦片",
+      "listType": "black",
+      "kcal": "465 kcal / 100g",
+      "benefit": "糖浆低温油炸膨化，披着健康外衣的糖油混合物",
+      "image": "assets/cereal_assassin_white.jpg",
+      "spoken": "注意避雷烘焙水果麦片！裹满糖浆和油，热量比米饭高四倍。"
+    },
+    {
+      "name": "葡式蛋挞",
+      "listType": "black",
+      "kcal": "375 kcal / 100g",
+      "benefit": "起酥黄油 + 淡奶油 + 白砂糖，小小一个顶一碗半米饭",
+      "image": "assets/pk_eggtart_small.jpg",
+      "spoken": "还要小心葡式蛋挞！层层起酥全是黄油，炫两个直接白跑五公里。"
+    }
+  ],
+  "outroSpoken": "一边红榜放心炫，一边刺客绕着走，赶紧收藏起来对照着吃！",
+  "labels": {
+    "docTitle": "易瘦食物 vs 易胖食物图鉴",
+    "goodStamp": "🟢 易瘦红榜 · 放心吃",
+    "badStamp": "🔴 易胖刺客 · 减脂避雷",
+    "goodPill": "🟢 红榜推荐",
+    "badPill": "🔴 热量刺客",
+    "goodVerdict": "✓ 闭眼放心炫",
+    "badVerdict": "✕ 减脂快避雷",
+    "summaryTitle": "减脂饮食红黑榜 · 一张图存好",
+    "goodColumn": "🟢 易瘦红榜（高饱腹低负担）",
+    "badColumn": "🔴 易胖刺客（隐形糖油炸弹）",
+    "introTopTag": "🔥 减脂必存图鉴 · 红黑双榜对照",
+    "introRedLabel": "易瘦红榜食物",
+    "introBlackLabel": "易胖热量刺客",
+    "introBottomLine": "减脂期照着吃不踩坑！"
+  }
+}

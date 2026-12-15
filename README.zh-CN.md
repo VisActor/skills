@@ -16,6 +16,7 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [unit-data-storytelling](skills/unit-data-storytelling/SKILL.md) | 用单元可视化讲述交互式数据故事，每个数据单元代表一条记录或固定数量。在随滚动推进的全屏画面中，点阵可以聚成读者熟悉的形象，再以粒子动画散开，按时间、类别或数值重排，让读者看见个体在整体中的位置。 |
 | [editorial-magazine](skills/editorial-magazine/SKILL.md) | 杂志风图文：新闻、生平、穿搭、旅行、时序故事与科普，默认采用手机易读的 3:4 版，保留经典 9:16 版，导出 HTML / PNG |
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | 自媒体爆款图文笔记，覆盖穿搭、旅行、美食、情感，包含文案、逐页脚本、可编辑 HTML 与 PNG 导出 |
+| [short-video-studio](skills/short-video-studio/SKILL.md) | VisActor-爆款短视频：面向抖音等自媒体的纯代码短视频工坊，内置 21 套按展现形式命名的模版（仿真聊天、概念图解、金字塔/倒数/从夯到拉/红黑榜、等量 PK、照片叙事、产品快闪发布与 3D 地图路线），交付有声 MP4、可编辑 HTML 工程与配方 |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | 人物生平海报：照片墙、中心网格、照片环与可编辑时间线 |
 | [person-poster](skills/person-poster/SKILL.md) | 人物主导的数据信息图，原生 VChart 图表、可编辑 HTML 与高清 PNG |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | 经营概览、指标监测与专题分析，支持筛选联动和进一步探索 |
@@ -23,7 +24,7 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | 自助图表编辑器，支持字段拖拽、图型切换与实时数据探索 |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 三维地球看板，分析地域差异并联动证据与记录 |
 
-`self-media-note-maker` 保留原有的[独立许可声明](skills/self-media-note-maker/LICENSE.txt)，保留可选字体的 OFL 声明，运行包不含字体二进制。
+`self-media-note-maker` 与 `short-video-studio` 均保留原有的独立许可声明（[self-media-note-maker](skills/self-media-note-maker/LICENSE.txt)、[short-video-studio](skills/short-video-studio/LICENSE.txt)），保留可选字体的 OFL 声明，运行包不含字体二进制。
 
 ### VisActor 相关 Skills
 
@@ -66,6 +67,7 @@ npx skills add VisActor/skills --skill chart-storytelling
 npx skills add VisActor/skills --skill creative-data-storytelling
 npx skills add VisActor/skills --skill editorial-magazine
 npx skills add VisActor/skills --skill self-media-note-maker
+npx skills add VisActor/skills --skill short-video-studio
 npx skills add VisActor/skills --skill life-chronicle
 npx skills add VisActor/skills --skill person-poster
 npx skills add VisActor/skills --skill visactor-light-dashboard
@@ -123,6 +125,7 @@ npx skills add VisActor/VTable --skill vtable-development-assistant
 | unit-data-storytelling | 支持 ES modules 的现代浏览器；Node.js 用于模块检查；可选 Python 3.9+（标准库）用于自带的预览与资源检查工具。内置示例使用本地素材，不依赖指定 CDN 或图表库 |
 | editorial-magazine | Python 3.10+、其 [requirements.txt](skills/editorial-magazine/requirements.txt) 中的依赖，以及用于导出 PNG 的 Chromium/Chrome；字体从 CDN 加载，支持系统回退 |
 | self-media-note-maker | Python 3.10+、[Playwright 与 Pillow](skills/self-media-note-maker/requirements.txt)，以及用于 PNG 导出的 Chromium/Chrome；搜图、生图与抠图由宿主提供 |
+| short-video-studio | Python 3.10+（`numpy`、`Pillow`，可选 `edge-tts`）、Node.js、`ffmpeg`/`ffprobe` 与 Chromium/Chrome 用于逐帧渲染与 MP4 编码；随附免版税 CC-BY 配乐与署名说明 |
 | life-chronicle | Python 3.10+、其 [requirements.txt](skills/life-chronicle/requirements.txt) 中的依赖，以及用于导出 PNG 的 Chromium/Chrome；固定版本的 VInfo 与字体 CDN，详见[环境说明](skills/life-chronicle/references/environment.md) |
 | person-poster | Python 3.10+、Pillow、Python Playwright/Chromium；公开 VChart 2.1.7 CDN 或有来源记录的同版本本地副本，见 [requirements.txt](skills/person-poster/scripts/requirements.txt) 和含 POSIX/PowerShell 安装及能力边界的[环境说明](skills/person-poster/references/environment.md) |
 
@@ -185,6 +188,7 @@ npx skills add ./skills/creative-data-storytelling
 npx skills add ./skills/unit-data-storytelling
 npx skills add ./skills/editorial-magazine
 npx skills add ./skills/self-media-note-maker
+npx skills add ./skills/short-video-studio
 npx skills add ./skills/life-chronicle
 npx skills add ./skills/person-poster
 ```

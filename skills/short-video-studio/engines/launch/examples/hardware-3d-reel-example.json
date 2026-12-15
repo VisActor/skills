@@ -1,0 +1,60 @@
+{
+  "mechanism": "hardware-3d-reel",
+  "aspect": "3:4",
+  "fps": 30,
+  "duration": 32.0,
+  "voiceGender": "male",
+  "brand": {
+    "name": "OpenKit Studio",
+    "tagline": "开源免费 · 全套视觉与数据创作能力",
+    "command": "$ npx openkit-studio init",
+    "platforms": "macOS · Web · CLI · MIT"
+  },
+  "opener": {
+    "windowTitle": "OpenKit Studio 片头",
+    "badge": "LIVE REEL",
+    "audioTag": "OpenKit-Studio.repo",
+    "question": "能让全套开源视觉工具，跟着鼓点跳起来吗？"
+  },
+  "pivot": {
+    "text": "那就从这一行命令开始"
+  },
+  "studio": {
+    "title": "OpenKit · Multi-Skill Studio",
+    "exportLabel": "↑ 导出",
+    "items": [
+      { "label": "01 · interactive-story" },
+      { "label": "02 · live-dashboard" },
+      { "label": "03 · data-editor" }
+    ]
+  },
+  "focus3d": {
+    "inspectorTitle": "屏幕 3D · 实时引擎",
+    "metricLabel": "SKILLS",
+    "metricValue": "12",
+    "items": [
+      { "url": "openkit-map3d · 3D Globe" }
+    ]
+  },
+  "exploded": {
+    "sidebarTitle": "多模态素材库",
+    "items": [
+      { "name": "01 · poster-studio", "bg": "#0f172a" },
+      { "name": "02 · editorial-magazine", "bg": "#1e293b" }
+    ]
+  },
+  "finale": {
+    "ctaLabel": "↑ 一键安装 · 立即体验",
+    "brand": "OpenKit Studio",
+    "tagline": "开源免费 · 全套视觉与数据 Agent 能力",
+    "command": "$ npx openkit-studio init",
+    "footer": "Claude Code · Codex · 豆包工作 · MIT"
+  },
+  "narration": [
+    { "start": 0.3, "spoken": "能让全套开源工具，跟着鼓点直接起飞吗？" },
+    { "start": 4.1, "spoken": "那就从这一行命令开始。" },
+    { "start": 9.8, "spoken": "交互报告、实时看板，全装进一条丝滑工作流。" },
+    { "start": 16.8, "spoken": "3D 立体视口多角度切换，每帧都是真机实时渲染。" },
+    { "start": 23.0, "spoken": "海报、画报、竖屏组图，一键导出，开源免费！" }
+  ]
+}

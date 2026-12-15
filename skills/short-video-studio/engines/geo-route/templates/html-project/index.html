@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=720,height=960">
+<title>HTML production starter</title>
+<script src="lib/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{width:720px;height:960px;margin:0;overflow:hidden;background:#F1CBD6}#root{position:relative;width:720px;height:960px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-width="720" data-height="960" data-start="0" data-duration="8" data-fps="30">
+  <div id="opening" class="clip" data-composition-id="opening" data-composition-src="compositions/opening.html" data-start="0" data-duration="1.5" data-width="720" data-height="960" data-track-index="1" data-track-kind="graphics"></div>
+  <div id="body" class="clip" data-composition-id="body" data-composition-src="compositions/body.html" data-start="1.5" data-duration="3" data-width="720" data-height="960" data-track-index="1" data-track-kind="graphics"></div>
+  <div id="ending" class="clip" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="4.5" data-duration="3.5" data-width="720" data-height="960" data-track-index="1" data-track-kind="graphics"></div>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines.main=gsap.timeline({paused:true});</script>
+</body></html>

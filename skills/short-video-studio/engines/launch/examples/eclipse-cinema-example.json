@@ -1,0 +1,50 @@
+{
+  "mechanism": "eclipse-cinema",
+  "aspect": "3:4",
+  "fps": 30,
+  "duration": 36.0,
+  "voiceGender": "male",
+  "brand": {
+    "name": "OpenKit Studio",
+    "tagline": "开源免费 · 全栈可视化与交互工作流",
+    "command": "$ npx openkit-studio init",
+    "platforms": "macOS · Web · CLI · MIT Open Source"
+  },
+  "hook": {
+    "line1": "还在手工拼接界面？",
+    "line2": "反复返工耗尽精力",
+    "prefix": "直到装上",
+    "brand": "OpenKit Studio"
+  },
+  "workspace": {
+    "title": "OpenKit Agent Workspace",
+    "sidebarItems": ["+ 新建工作流", "⌘ 插件库", "data-story", "map3d-view", "editorial-kit"],
+    "greeting": "你好，需要生成什么视觉作品？",
+    "prompt": "用 OpenKit 一键生成实时看板与交互数据故事",
+    "status": "OpenKit Studio · Ready"
+  },
+  "chapters": [
+    {
+      "title": "交互数据叙事",
+      "subtitle": "Interactive Storytelling",
+      "items": [
+        { "name": "story-engine", "desc": "滚动叙事网页与交互式演示报告" },
+        { "name": "particle-story", "desc": "高密度单元粒子聚合变形演示" }
+      ]
+    },
+    {
+      "title": "实时看板与 3D 视口",
+      "subtitle": "Live Dashboards & 3D",
+      "items": [
+        { "name": "globe-3d", "desc": "WebGL 3D 立体地球与多维空间看板" },
+        { "name": "chart-editor", "desc": "自助式交互分析与图表一键切换" }
+      ]
+    }
+  ],
+  "narration": [
+    { "start": 0.25, "spoken": "还在手工拼接图表和界面？直到装上 OpenKit Studio。" },
+    { "start": 5.0, "spoken": "一句话输入，多套开源可视化引擎直接接管。" },
+    { "start": 10.5, "spoken": "从交互数据故事到实时 3D 立体看板，一次生成。" },
+    { "start": 30.8, "spoken": "OpenKit Studio，开源免费，一行命令装进你的工作流。" }
+  ]
+}
