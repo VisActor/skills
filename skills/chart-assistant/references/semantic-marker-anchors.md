@@ -2,6 +2,8 @@
 
 ## 状态与使用条件
 
+本页针对 `type:"chart"`。风神插件返回的 PivotChart 表格走[透视图标注](pivot-markers.md)，包括该表格的复合增长。内置 [smallMultiples](template-catalog-specialized.md#smallmultiples) 在每条 `target` 中加 `panel`，值为 `mappingSpec.y` 中的原始指标字段，详见[双面板示例](../examples/small-multiples-markers.json)。其他图表不写 `panel`。
+
 本文用于开发阶段的模型生成：新建业务标注默认写 `target`，由图表助手内部完成定位。`marker-target/v1` 是协议说明名，不是要求模型添加的 JSON 字段。已有配置或用户明确要求自由几何时才保留旧定位，样式见 [markers.md](markers.md)。不以是否发布或 Skill 版本作为生成门禁。
 
 - 本地实现包含参考线、区域、点、三类差异、年度 CAGR、独立分区线和两阈值四象限；支持范围仍由实际模板、映射和来源决定，不表示任意组合可用。
