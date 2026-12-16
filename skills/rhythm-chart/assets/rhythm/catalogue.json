@@ -1,0 +1,18 @@
+{
+  "defaultTrack": null,
+  "musicCategories": {
+    "all": "全部",
+    "edm": "高燃电音",
+    "phonk": "强拍卡点",
+    "outro": "巅峰落幕"
+  },
+  "marketCategories": {
+    "all": "全部",
+    "stocks": "全球股市",
+    "crypto": "币圈风云",
+    "macro": "黄金原油与利率",
+    "society": "人口与地球变迁"
+  },
+  "music": {},
+  "markets": {}
+}

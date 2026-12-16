@@ -1,0 +1,966 @@
+{
+ "version": 1,
+ "count": 96,
+ "entries": [
+  {
+   "id": "sting/high-string-harmonics/Bb",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (A#_Bb)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/A",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "A",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (A)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/B",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "B",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (B)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/C#",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (C#_Db)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/C",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "C",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (C)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/Eb",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (D#_Eb)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/D",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "D",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (D)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/E",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "E",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (E)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/F#",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (F#_Gb)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/F",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "F",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (F)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/Ab",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (G#_Ab)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "sting/high-string-harmonics/G",
+   "role": "sting",
+   "family": "high-string-harmonics",
+   "mode": "major",
+   "key": "G",
+   "bpm": null,
+   "seconds": 3.307,
+   "path": "2. Riffs_Melodies - 连复段_旋律音色/6. High String Harmonics (Major) - 高音弦乐泛音（大调）/High String Harmonics (G)（高音弦乐泛音）.opus"
+  },
+  {
+   "id": "drum/120-bpm/metal-effect",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 4.407,
+   "path": "4. Drums - 鼓组音色/120 BPM/13. Metal Effect (120bpm)（金属音效）.opus"
+  },
+  {
+   "id": "drum/120-bpm/suspenseful-orchestral-drums",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 1.107,
+   "path": "4. Drums - 鼓组音色/120 BPM/18. Suspenseful Orchestral Drums (120bpm)（悬疑管弦鼓）.opus"
+  },
+  {
+   "id": "drum/120-bpm/war-drums",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 3.207,
+   "path": "4. Drums - 鼓组音色/120 BPM/23. War Drums (120bpm)（战鼓轰鸣）.opus"
+  },
+  {
+   "id": "drum/120-bpm/war-drums-2",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 4.606,
+   "path": "4. Drums - 鼓组音色/120 BPM/24. War Drums 2 (120bpm)（战鼓轰鸣2）.opus"
+  },
+  {
+   "id": "drum/120-bpm/ambient-reverse-groove",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 3.006,
+   "path": "4. Drums - 鼓组音色/120 BPM/3. Ambient Reverse Groove (120bpm)（氛围反向律动）.opus"
+  },
+  {
+   "id": "drum/120-bpm/battle-drums",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 3.107,
+   "path": "4. Drums - 鼓组音色/120 BPM/4. Battle Drums (120bpm)（战鼓）.opus"
+  },
+  {
+   "id": "drum/120-bpm/big-toms",
+   "role": "drum",
+   "family": "120-bpm",
+   "mode": "both",
+   "key": null,
+   "bpm": 120.0,
+   "seconds": 5.306,
+   "path": "4. Drums - 鼓组音色/120 BPM/5. BIG Toms (120bpm)（大嗵鼓）.opus"
+  },
+  {
+   "id": "drum/one-shot/industrial-hit-one-shot",
+   "role": "drum",
+   "family": "one-shot",
+   "mode": "both",
+   "key": null,
+   "bpm": null,
+   "seconds": 1.506,
+   "path": "4. Drums - 鼓组音色/One Shot/11. Industrial Hit (One Shot)（工业风撞击）.opus"
+  },
+  {
+   "id": "drum/one-shot/percussive-hit-one-shot",
+   "role": "drum",
+   "family": "one-shot",
+   "mode": "both",
+   "key": null,
+   "bpm": null,
+   "seconds": 1.506,
+   "path": "4. Drums - 鼓组音色/One Shot/12. Percussive Hit (One Shot)（打击乐重击）.opus"
+  },
+  {
+   "id": "drum/one-shot/punch-kick-one-shot",
+   "role": "drum",
+   "family": "one-shot",
+   "mode": "both",
+   "key": null,
+   "bpm": null,
+   "seconds": 1.506,
+   "path": "4. Drums - 鼓组音色/One Shot/13. Punch Kick (One Shot)（冲击底鼓）.opus"
+  },
+  {
+   "id": "drum/one-shot/battle-drum",
+   "role": "drum",
+   "family": "one-shot",
+   "mode": "both",
+   "key": null,
+   "bpm": null,
+   "seconds": 1.506,
+   "path": "4. Drums - 鼓组音色/One Shot/2. Battle Drum（战鼓）.opus"
+  },
+  {
+   "id": "drum/one-shot/distortion-hit-one-shot",
+   "role": "drum",
+   "family": "one-shot",
+   "mode": "both",
+   "key": null,
+   "bpm": null,
+   "seconds": 1.506,
+   "path": "4. Drums - 鼓组音色/One Shot/7. Distortion Hit (One Shot)（失真撞击）.opus"
+  },
+  {
+   "id": "transition/gentle/Bb",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (A#_Bb)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/A",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "A",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (A)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/B",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "B",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (B)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/C#",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (C#_Db)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/C",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "C",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (C)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/Eb",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (D#_Eb)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/D",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "D",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (D)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/E",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "E",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (E)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/F#",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (F#_Gb)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/F",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "F",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (F)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/Ab",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (G#_Ab)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/gentle/G",
+   "role": "transition",
+   "family": "gentle",
+   "mode": "major",
+   "key": "G",
+   "bpm": null,
+   "seconds": 4.106,
+   "path": "7. Melodic Transitions - 旋律过渡音色/1. Gentle (Major) - 柔和舒缓音色（大调）/Gentle (G)（柔和舒缓音色）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/Bb",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (A#_Bb)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/A",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "A",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (A)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/B",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "B",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (B)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/C#",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (C#_Db)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/C",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "C",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (C)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/Eb",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (D#_Eb)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/D",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "D",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (D)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/E",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "E",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (E)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/F#",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (F#_Gb)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/F",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "F",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (F)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/Ab",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (G#_Ab)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/reverse-piano/G",
+   "role": "transition",
+   "family": "reverse-piano",
+   "mode": "both",
+   "key": "G",
+   "bpm": null,
+   "seconds": 4.606,
+   "path": "7. Melodic Transitions - 旋律过渡音色/3. Reverse Piano (Major_Minor) - 反向钢琴（大小调通用）/Reverse Piano (G)（反向钢琴）.opus"
+  },
+  {
+   "id": "transition/strings-chord/Bb",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (A#m_Bbm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/A",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "A",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Am)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/B",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "B",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Bm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/C#",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (C#m_Dbm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/C",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "C",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Cm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/Eb",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (D#m_Ebm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/D",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "D",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Dm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/E",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "E",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Em)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/F#",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (F#m_Gbm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/F",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "F",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Fm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/Ab",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (G#m_Abm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/strings-chord/G",
+   "role": "transition",
+   "family": "strings-chord",
+   "mode": "minor",
+   "key": "G",
+   "bpm": null,
+   "seconds": 4.207,
+   "path": "7. Melodic Transitions - 旋律过渡音色/8. Strings Chord (Minor) - 弦乐和弦（小调）/String Chord (Gm)（弦乐和弦）.opus"
+  },
+  {
+   "id": "transition/low-haunting/Bb",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (A#m_Bbm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/A",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "A",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Am)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/B",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "B",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Bm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/C#",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (C#m_Dbm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/C",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "C",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Cm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/Eb",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (D#m_Ebm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/D",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "D",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Dm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/E",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "E",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Em)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/F#",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (F#m_Gbm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/F",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "F",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Fm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/Ab",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (G#m_Abm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/low-haunting/G",
+   "role": "transition",
+   "family": "low-haunting",
+   "mode": "minor",
+   "key": "G",
+   "bpm": null,
+   "seconds": 6.006,
+   "path": "7. Melodic Transitions - 旋律过渡音色/9. Low Haunting (Minor) - 低沉幽寂音色（小调）/Low Haunting (Gm)（低沉幽寂音色）.opus"
+  },
+  {
+   "id": "transition/piano-pings/Bb",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping A#_Bb（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/A",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "A",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping A（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/B",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "B",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping B（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/C#",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping C#_Db（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/C",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "C",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping C（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/Eb",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping D#_Eb（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/D",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "D",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping D（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/E",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "E",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping E（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/F#",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping F#_Gb（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/F",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "F",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping F（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/Ab",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping G#_Ab（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/piano-pings/G",
+   "role": "transition",
+   "family": "piano-pings",
+   "mode": "both",
+   "key": "G",
+   "bpm": null,
+   "seconds": 2.807,
+   "path": "PIANO PINGS/Piano Ping G（钢琴拨音）.opus"
+  },
+  {
+   "id": "transition/ping-boom/Bb",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "Bb",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor A#_Bb（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/A",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "A",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor A（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/B",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "B",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor B（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/C#",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "C#",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor C#_Db（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/C",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "C",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor C（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/Eb",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "Eb",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor D#_Eb（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/D",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "D",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor D（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/E",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "E",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor E（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/F#",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "F#",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor F#_Gb（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/F",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "F",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor F（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/Ab",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "Ab",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor G#_Ab（乒乓轰鸣）.opus"
+  },
+  {
+   "id": "transition/ping-boom/G",
+   "role": "transition",
+   "family": "ping-boom",
+   "mode": "both",
+   "key": "G",
+   "bpm": null,
+   "seconds": 5.506,
+   "path": "Ping Boom Major_Minor/Ping Boom Major_Minor G（乒乓轰鸣）.opus"
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VisActor 节奏图表</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252d1d'/%3E%3Crect x='7' y='13' width='4' height='10' rx='2' fill='%23d7f479'/%3E%3Crect x='14' y='7' width='4' height='16' rx='2' fill='%23d7f479'/%3E%3Crect x='21' y='10' width='4' height='13' rx='2' fill='%23d7f479'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main data-screen="library">
+  <header class="mobile-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>VisActor 节奏<span>图表</span></h1></div>
+    <nav class="screen-tabs segmented" aria-label="工作区">
+      <button type="button" data-screen="library" aria-controls="library-panel" aria-pressed="true">数据与画面</button>
+      <button type="button" data-screen="preview" aria-controls="preview-panel" aria-pressed="false">预览</button>
+      <button type="button" data-screen="director" aria-controls="director-panel" aria-pressed="false">章节与音乐</button>
+    </nav>
+  </header>
+  <div class="workspace">
+    <section class="library panel" id="library-panel" aria-label="数据、组件、画面与节拍">
+      <div class="segmented" role="tablist" aria-label="数据、拍点与分镜" id="library-tabs">
+        <button type="button" role="tab" id="materials-tab" aria-controls="materials" aria-selected="true">数据与画面</button>
+        <button type="button" role="tab" id="tracks-tab" aria-controls="tracks" aria-selected="false" tabindex="-1" hidden>节拍</button>
+        <button type="button" role="tab" id="shots-tab" aria-controls="shots" aria-selected="false" tabindex="-1">分镜</button>
+      </div>
+      <form id="assets">
+        <section id="materials" class="material-fields" role="tabpanel" aria-labelledby="materials-tab">
+          <div class="step-card market-picker" id="step-data">
+            <div class="step-head market-head">
+              <div class="step-head-left">
+                <label class="step-title" for="market-select">选数据</label>
+              </div>
+            </div>
+            <div id="market-categories" class="music-categories market-categories" role="tablist" aria-label="行情数据分类"></div>
+            <select id="market-select" name="market">
+              <option value="ndx" selected>纳斯达克 100 · NDX</option>
+              <option value="upload">上传行情 CSV</option>
+            </select>
+            <div id="market-info" class="muted" hidden>
+              <span id="market-coverage"></span>
+              <a id="market-provider" target="_blank" rel="noopener noreferrer">原址</a>
+            </div>
+            <label class="file" id="quotes-upload" hidden>
+              <span class="file-kind">行情 CSV</span>
+              <input type="file" name="quotes" accept=".csv,text/csv" disabled>
+              <span class="file-name" aria-hidden="true">选择文件</span>
+            </label>
+            <label class="file" id="evidence-upload" hidden>
+              <span class="file-kind">证据 JSON（可选）</span>
+              <input type="file" name="evidence" accept=".json,application/json" disabled>
+              <span class="file-name" aria-hidden="true">选择文件</span>
+            </label>
+          </div>
+
+          <div class="step-card component-modules" id="component-modules" aria-label="画面组件模块">
+            <div class="step-head">
+              <div class="step-head-left">
+                <span class="step-title">组件模块</span>
+              </div>
+            </div>
+            <div class="component-card" id="comp-dynamic-bar" data-enabled="true">
+              <label class="component-toggle-row" for="dynamic-bar-enabled">
+                <span class="component-title-wrap">
+                  <span class="component-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="component-text">
+                    <strong class="component-name">动态条形榜</strong>
+                  </span>
+                </span>
+                <input id="dynamic-bar-enabled" class="switch-input" type="checkbox" role="switch" checked>
+              </label>
+              <div class="component-options" id="dynamic-bar-options">
+                <label class="mini-field">
+                  <span>展示条数</span>
+                  <select id="dynamic-bar-top">
+                    <option value="3">Top 3</option>
+                    <option value="5" selected>Top 5</option>
+                    <option value="8">Top 8</option>
+                    <option value="10">Top 10</option>
+                  </select>
+                </label>
+                <label class="mini-field">
+                  <span>挂件位置</span>
+                  <select id="dynamic-bar-pos">
+                    <option value="top-right" selected>右上角</option>
+                    <option value="top-left">左上角</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="component-card" id="comp-chapter-bar" data-enabled="true">
+              <label class="component-toggle-row" for="chapter-bar-enabled">
+                <span class="component-title-wrap">
+                  <span class="component-icon component-icon-progress" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="component-text">
+                    <strong class="component-name">章节进度条</strong>
+                  </span>
+                </span>
+                <input id="chapter-bar-enabled" class="switch-input" type="checkbox" role="switch" checked>
+              </label>
+            </div>
+          </div>
+
+          <div class="step-card settings" id="settings-panel" aria-labelledby="settings-title">
+            <div class="step-head">
+              <div class="step-head-left">
+                <span id="settings-title" class="step-title">画面与节拍</span>
+              </div>
+              <button id="reset-view" type="button" class="quiet step-action">恢复默认</button>
+            </div>
+            <div class="settings-section settings-grid" id="chart-settings">
+              <div class="mini-field mini-field-full">
+                <span>图表样式</span>
+                <input type="hidden" id="chart" name="chart" value="glow">
+                <div id="chart-grid" class="chart-tile-grid" role="radiogroup" aria-label="图表样式"></div>
+              </div>
+              <label class="mini-field">
+                <span>配色</span>
+                <div class="theme-select-wrap">
+                  <select id="chart-theme"><option value="classic" selected>经典红绿</option></select>
+                  <span id="theme-swatch" class="theme-swatch" aria-hidden="true"><i></i><i></i></span>
+                </div>
+              </label>
+              <label class="mini-field">
+                <span>节拍器</span>
+                <select id="click-timbre" disabled>
+                  <option value="none" selected>关闭（仅原曲与特效音）</option>
+                  <option value="classic">经典</option>
+                </select>
+              </label>
+              <label class="mini-field mini-field-full" hidden>
+                <span>柱条基准</span>
+                <select id="bar-axis" hidden><option value="scene" selected>分镜基准</option><option value="zero">零基线</option></select>
+              </label>
+            </div>
+          </div>
+        </section>
+        <div class="asset-footer">
+          <div class="actions">
+            <button class="primary" id="generate" type="submit">生成影片</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <section class="report tracks" id="tracks" role="tabpanel" aria-labelledby="tracks-tab" hidden>
+        <p id="tracks-empty" class="muted empty-report">暂无节拍</p>
+        <div class="report-content" id="tracks-content" hidden>
+          <div class="section-head">
+            <span id="beat-source" class="muted"></span>
+            <a id="rhythm-download" download="rhythm-chart-beats.json">下载节拍 JSON</a>
+          </div>
+          <dl id="stats" class="stats"></dl>
+          <div>
+            <canvas id="timeline" height="86" aria-label="拍点时间轴"></canvas>
+            <div class="axis mono"><span>0:00</span><span id="audio-time"></span></div>
+          </div>
+          <div class="report-filters">
+            <select id="rhythm-view" aria-label="筛选拍点">
+              <option value="all">全部拍点</option>
+              <option value="turns" hidden>结构转折</option>
+              <option value="downbeat">重拍</option>
+              <option value="accent" hidden>响度重音</option>
+              <option value="offbeat">反拍</option>
+            </select>
+          </div>
+          <div class="paging" id="rhythm-paging">
+            <div class="page-body"><ol aria-label="节拍明细"></ol><p class="muted page-empty" hidden>暂无记录</p></div>
+            <div class="page-controls" aria-label="节拍分页">
+              <button type="button" data-page="prev">上一页</button><output aria-live="polite"></output><button type="button" data-page="next">下一页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="report shots" id="shots" role="tabpanel" aria-labelledby="shots-tab" hidden>
+        <p id="shots-empty" class="muted empty-report">暂无分镜</p>
+        <div class="report-content" id="shots-content" hidden>
+          <p id="date-range" class="muted"></p>
+          <p id="shot-caption" class="muted"></p>
+          <div id="sb-overview" class="sb-overview" hidden>
+            <canvas id="sb-attention" height="44" aria-label="章节与音乐切换时间轴"></canvas>
+            <ol id="sb-acts" class="sb-acts" aria-label="自动章节"></ol>
+          </div>
+          <div class="paging" id="shot-paging">
+            <div class="page-body"><ol aria-label="高燃命中"></ol><p class="muted page-empty" hidden>暂无记录</p></div>
+            <div class="page-controls" aria-label="分镜分页">
+              <button type="button" data-page="prev">上一页</button><output aria-live="polite"></output><button type="button" data-page="next">下一页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="preview panel" id="preview-panel" aria-labelledby="preview-title">
+      <div class="section-head preview-head">
+        <div id="preview-title" class="brand preview-brand" tabindex="-1">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1 class="preview-brand-title">VisActor 节奏<span>图表</span></h1>
+        </div><output id="film-time" class="mono" aria-label="预览时长"></output>
+        <div class="preview-tools" id="preview-tools" role="group" aria-label="画幅与导出">
+          <div class="framing-tools">
+            <label>画幅
+              <select id="aspect" aria-label="画幅比例">
+                <option value="9:16">9:16</option>
+                <option value="4:5">4:5</option>
+                <option value="2:3">2:3</option>
+                <option value="3:4" selected>3:4</option>
+                <option value="1:1">1:1</option>
+                <option value="4:3">4:3</option>
+                <option value="3:2">3:2</option>
+                <option value="16:9">16:9</option>
+                <option value="21:9">21:9</option>
+              </select>
+            </label>
+          </div>
+          <div class="encoding-tools">
+            <label>分辨率
+              <select id="resolution">
+                <option value="480">480p</option>
+                <option value="720">720p</option>
+                <option value="1080">1080p</option>
+                <option value="1440">1440p</option>
+                <option value="2160" selected>4K</option>
+              </select>
+            </label>
+            <label>帧率
+              <select id="fps">
+                <option>24</option><option>25</option><option>30</option><option>50</option><option selected>60</option>
+              </select>
+            </label>
+            <label title="视频目标码率">画质
+              <select id="video-quality" aria-label="视频画质码率">
+                <option value="standard">标准</option>
+                <option value="high">高码</option>
+                <option value="ultra" selected>超清</option>
+                <option value="master">母带</option>
+              </select>
+            </label>
+            <label title="音频码率">音质
+              <select id="audio-bitrate" aria-label="音频码率">
+                <option value="192k">192k</option>
+                <option value="256k">256k</option>
+                <option value="320k" selected>320k</option>
+                <option value="alac">ALAC</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="stage-actions" id="stage-actions" role="group" aria-label="截图与封面" hidden>
+          <button id="stage-snap" type="button" class="stage-chip" title="截取当前高清帧 PNG（S）">截图</button>
+          <button id="cover-studio-open" type="button" class="stage-chip stage-chip-featured" title="一键预览并下载 3:4 竖屏与 4:3 横屏封面（C）">封面</button>
+        </div>
+        <details id="exports" class="exports" hidden>
+          <summary>下载</summary>
+          <div class="export-links">
+            <button id="cover-download" type="button" class="export-link-btn export-link-featured" title="按当前导出分辨率一键下载 3:4 竖屏 + 4:3 横屏两张高清封面 PNG">下载双封面 (3:4 + 4:3)</button>
+            <button id="cover-studio-open-menu" type="button" class="export-link-btn" title="同时预览并微调 3:4 竖屏与 4:3 横屏封面">预览 / 定制封面…</button>
+            <hr class="export-sep">
+            <a id="film-download" download="rhythm-chart.html">离线 HTML</a>
+            <a id="film-video-json" download="video.json">Video.json</a>
+          </div>
+        </details>
+        <div class="export-actions">
+          <button class="secondary" id="export-video" type="button" disabled>导出 MP4</button>
+          <button class="secondary" id="cancel-export" type="button" hidden>终止导出</button>
+          <a id="video-download" download="rhythm-chart.mp4" hidden>下载 MP4</a>
+        </div>
+        <progress id="export-progress" aria-label="MP4 导出进度" value="0" max="1" hidden></progress>
+        <p id="export-status" class="status" role="status"></p>
+      </div>
+      <div class="preview-stage" id="preview-stage">
+        <p id="empty" class="preview-empty muted">暂无影片</p>
+        <iframe id="film" title="节奏图表影片" allowfullscreen hidden></iframe>
+      </div>
+      <div class="dock-resizer" id="bottom-dock-resizer" role="separator" aria-orientation="horizontal"
+           aria-label="上下拖拽调整轨道高度" title="向上拖拽加高轨道，双击切换展开/默认高度" hidden>
+        <span class="dock-resizer-grip" aria-hidden="true"></span>
+      </div>
+      <div class="bottom-dock" id="bottom-dock">
+        <div class="bottom-dock-bar" id="bottom-dock-bar" hidden>
+          <div class="segmented bottom-dock-tabs" role="tablist" aria-label="底部面板切换">
+            <button type="button" role="tab" id="dock-tab-chapters" data-dock-tab="chapters" aria-selected="false">章节编排</button>
+            <button type="button" role="tab" id="dock-tab-nle" data-dock-tab="nle" aria-selected="true">成片音轨</button>
+          </div>
+        </div>
+        <section class="step-card choreo-rail" id="step-choreography" aria-label="章节编排">
+          <div class="step-head choreo-rail-head">
+            <div class="step-head-left">
+              <span class="step-title">章节编排</span>
+            </div>
+            <div class="step-head-actions">
+              <button type="button" id="add-flashback-intro-btn" class="quiet step-action is-flame">+ 闪回开局</button>
+              <button type="button" id="add-ranking-outro-btn" class="quiet step-action is-gold">+ 排名落幕</button>
+            </div>
+          </div>
+          <div id="chapter-cards" class="chapter-cards is-horizontal" aria-label="横向章节手法与音乐配置"></div>
+        </section>
+        <section class="audio-dock" id="audio-dock" aria-labelledby="audio-title" hidden>
+        <div id="nle-dock-view" class="nle-view">
+          <div class="nle-toolbar">
+            <div class="nle-left-tools">
+              <h3 id="audio-title" class="nle-title">成片轨道</h3>
+              <div class="nle-transport" role="group" aria-label="播放控制">
+                <button id="nle-start" type="button" class="nle-icon-btn" title="回到片头（Home）" aria-label="回到片头">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button id="nle-prev-marker" type="button" class="nle-icon-btn" title="上一章节 / 高燃节点" aria-label="上一节点">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z"/></svg>
+                </button>
+                <button id="nle-step-back" type="button" class="nle-icon-btn" title="上一帧（,）" aria-label="上一帧">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="6" y2="18"/><polygon points="18 6 10 12 18 18 18 6" fill="currentColor"/></svg>
+                </button>
+                <button id="nle-play" type="button" class="secondary nle-play-btn" aria-pressed="false" title="播放 / 暂停（空格 / K）">播放</button>
+                <button id="nle-step-fwd" type="button" class="nle-icon-btn" title="下一帧（.）" aria-label="下一帧">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="18" y2="18"/><polygon points="6 6 14 12 6 18 6 6" fill="currentColor"/></svg>
+                </button>
+                <button id="nle-next-marker" type="button" class="nle-icon-btn" title="下一章节 / 高燃节点" aria-label="下一节点">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+                </button>
+              </div>
+              <output id="nle-time" class="mono nle-time">0:00.0 / 0:00.0</output>
+            </div>
+            <div class="nle-right-tools">
+              <span id="nle-tooltip" class="nle-hover-info mono" hidden></span>
+              <div class="nle-playback-tools" role="group" aria-label="倍速、循环与音量">
+                <select id="nle-rate" class="nle-rate-select" aria-label="播放倍速" title="播放倍速">
+                  <option value="0.25">0.25×</option>
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2.0×</option>
+                </select>
+                <button id="nle-loop" type="button" class="nle-icon-btn" aria-pressed="false" title="循环播放（R）" aria-label="循环播放">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+                <div class="nle-ab-group" role="group" aria-label="区间循环">
+                  <button id="nle-ab-in" type="button" class="nle-ab-btn" title="设区间起点 A（I）">A</button>
+                  <button id="nle-ab-out" type="button" class="nle-ab-btn" title="设区间终点 B（O）">B</button>
+                  <button id="nle-ab-clear" type="button" class="nle-ab-btn" title="清除区间循环（Shift+X）" hidden>×</button>
+                </div>
+                <div class="nle-vol-group" id="nle-vol-group">
+                  <button id="nle-mute" type="button" class="nle-icon-btn" aria-pressed="false" title="静音 / 恢复音量（M）" aria-label="静音"></button>
+                  <input id="nle-volume" class="nle-vol-slider" type="range" min="0" max="100" value="100" aria-label="预览音量">
+                </div>
+              </div>
+              <div class="nle-zoom-group" role="group" aria-label="时间轴缩放">
+                <button id="nle-zoom-out" type="button" class="quiet" title="缩小时间轴">−</button>
+                <button id="nle-zoom-fit" type="button" class="quiet" title="适应窗口"><span id="nle-zoom-label">适应</span></button>
+                <button id="nle-zoom-in" type="button" class="quiet" title="放大时间轴">+</button>
+              </div>
+              <button id="nle-height-toggle" type="button" class="nle-height-btn" aria-pressed="false" title="一键展开 / 还原轨道区高度（也可拖拽轨道顶边调整）">⇕ 展开</button>
+            </div>
+          </div>
+          <div class="nle-body">
+            <div class="nle-headers-col" aria-hidden="true">
+              <div class="nle-header-corner mono">轨道</div>
+              <div id="nle-headers" class="nle-headers"></div>
+            </div>
+            <div id="nle-viewport" class="nle-viewport" tabindex="0" role="region" aria-label="成片多轨道时间轴">
+              <div id="nle-stage" class="nle-stage">
+                <canvas id="nle-canvas" class="nle-canvas"></canvas>
+                <div id="nle-playhead" class="nle-playhead" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div id="nle-sfx-bar" class="nle-sfx-bar" hidden>
+            <div class="nle-sfx-head">
+              <div class="nle-sfx-info">
+                <span id="nle-sfx-dot" class="nle-sfx-dot" aria-hidden="true"></span>
+                <strong id="nle-sfx-title" class="nle-sfx-title"></strong>
+                <span id="nle-sfx-meta" class="mono nle-sfx-meta"></span>
+                <span id="nle-sfx-layers" class="mono nle-sfx-layers"></span>
+              </div>
+              <div class="nle-sfx-actions">
+                <button id="nle-sfx-prev" type="button" class="quiet" title="上一条音效（←）">◀</button>
+                <button id="nle-sfx-next" type="button" class="quiet" title="下一条音效（→）">▶</button>
+                <button id="nle-sfx-replay" type="button" class="secondary" title="独立试听此单条音效（不含其他重叠音效）">独奏单条</button>
+                <button id="nle-sfx-focus" type="button" class="quiet" title="放大并定位此音效">聚焦</button>
+                <button id="nle-sfx-mix" type="button" class="secondary" title="带 BGM 上下文播放对比">对比混音</button>
+                <button id="nle-sfx-parts-toggle" type="button" class="quiet" aria-expanded="true" title="展开/收起音效组成拆解">组成</button>
+                <button id="nle-sfx-close" type="button" class="quiet" title="取消选中">×</button>
+              </div>
+            </div>
+            <div id="nle-sfx-parts-wrap" class="nle-sfx-parts-wrap" hidden>
+              <div class="nle-sfx-parts-toolbar">
+                <div class="nle-sfx-parts-legend" aria-hidden="true">
+                  <span class="nle-role-tag" data-role="pre"><i></i>前奏气流</span>
+                  <span class="nle-role-tag" data-role="transient"><i></i>瞬态质感</span>
+                  <span class="nle-role-tag" data-role="body"><i></i>打击主体</span>
+                  <span class="nle-role-tag" data-role="sub"><i></i>低频重音</span>
+                  <span class="nle-role-tag" data-role="tail"><i></i>和声余韵</span>
+                </div>
+                <div class="nle-sfx-parts-tools">
+                  <span id="nle-sfx-parts-hint" class="muted nle-sfx-parts-hint">点击任意组成音条即可独立试听该单个声音</span>
+                  <button id="nle-sfx-reset-ms" type="button" class="quiet nle-mini-btn" hidden>重置 M/S</button>
+                </div>
+              </div>
+              <div class="nle-sfx-parts-axis">
+                <div class="nle-part-col-head mono" id="nle-sfx-parts-count">组成音</div>
+                <div class="nle-part-ruler" id="nle-sfx-parts-ruler"></div>
+              </div>
+              <div id="nle-sfx-parts-list" class="nle-sfx-parts-list" role="list" aria-label="音效组成部分明细"></div>
+            </div>
+          </div>
+        </div>
+        </section>
+      </div>
+    </section>
+    <aside class="director panel" id="director-panel" aria-label="章节划分、手法与音乐">
+      <div class="step-card" id="step-chapters">
+        <div class="step-head">
+          <div class="step-head-left">
+            <span class="step-title">章节划分</span>
+          </div>
+          <button type="button" id="chapter-reset-btn" class="quiet step-action">智能划分</button>
+        </div>
+        <div id="chapter-count-bar" class="segmented chapter-count-bar" role="radiogroup" aria-label="章节划分数量">
+          <button type="button" data-chapter-count="1" aria-pressed="false">1章</button>
+          <button type="button" data-chapter-count="2" aria-pressed="false">2章</button>
+          <button type="button" data-chapter-count="3" aria-pressed="false">3章</button>
+          <button type="button" data-chapter-count="4" aria-pressed="false">4章</button>
+          <button type="button" data-chapter-count="5" aria-pressed="false">5章</button>
+          <button type="button" data-chapter-count="6" aria-pressed="true">6章</button>
+        </div>
+        <div id="chapter-split-stage" class="chapter-split-stage">
+          <div class="chapter-split-track">
+            <canvas id="chapter-split-canvas" height="40" aria-label="行情走势与章节切分点预览"></canvas>
+            <div id="chapter-split-handles" class="chapter-split-handles"></div>
+          </div>
+          <div id="chapter-split-hint" class="chapter-split-hint muted" hidden></div>
+        </div>
+      </div>
+
+      <div id="technique-pool-wrap" class="step-card">
+        <div class="step-head">
+          <div class="step-head-left">
+            <span class="step-title">手法池</span>
+          </div>
+          <button type="button" id="technique-auto-btn" class="quiet step-action">智能手法</button>
+        </div>
+        <div id="technique-pool" class="technique-pool" role="list" aria-label="可拖拽章节手法"></div>
+      </div>
+
+      <div class="step-card music-picker" id="music-picker">
+        <input type="hidden" name="music" value="none" form="assets">
+        <div class="music-head">
+          <div class="step-head-left">
+            <span class="step-title">音乐池</span>
+          </div>
+          <div class="segmented music-modes" role="radiogroup" aria-label="音乐来源">
+            <button type="button" data-music-mode="library" aria-pressed="true">曲库</button>
+            <button type="button" data-music-mode="upload" aria-pressed="false">上传</button>
+            <button type="button" data-music-mode="none" aria-pressed="false">无音乐</button>
+          </div>
+        </div>
+        <div id="music-library-picker" class="music-library">
+          <div class="music-tools-row">
+            <div id="music-categories" class="music-categories" role="tablist" aria-label="音乐风格分类"></div>
+            <div class="music-quick-actions">
+              <button type="button" id="music-auto-mood-btn" class="quiet step-action">智能配曲</button>
+              <button type="button" id="music-single-btn" class="quiet step-action">单曲切段</button>
+            </div>
+          </div>
+          <div id="music-list" class="music-list" role="list" aria-label="可拖拽音乐曲库"></div>
+        </div>
+        <label class="file" id="audio-upload" hidden>
+          <span class="file-kind">歌曲文件</span>
+          <input type="file" name="audio" accept="audio/*,.flac,.ogg,.opus,.mp4" disabled form="assets">
+          <span class="file-name" aria-hidden="true">选择文件</span>
+        </label>
+      </div>
+    </aside>
+  </div>
+  <dialog id="cover-dialog" class="cover-dialog" aria-labelledby="cover-dialog-title">
+    <div class="cover-dialog-head">
+      <div class="cover-dialog-title-wrap">
+        <h2 id="cover-dialog-title">主题封面</h2>
+        <span class="cover-dialog-tag">3:4 竖屏 + 4:3 横屏 · 标题居中适配自媒体封面预览</span>
+      </div>
+      <button id="cover-close" type="button" class="quiet cover-close-btn" aria-label="关闭封面面板">×</button>
+    </div>
+    <div class="cover-dialog-body">
+      <div class="cover-dual-stage">
+        <div class="cover-preview-card">
+          <div class="cover-card-head">
+            <div class="cover-card-meta">
+              <span class="cover-ratio-badge">3:4 竖屏</span>
+              <output id="cover-size-portrait" class="mono cover-card-size"></output>
+            </div>
+            <button id="cover-download-3x4" type="button" class="stage-chip cover-card-dl" title="单独下载 3:4 竖屏高清封面 PNG">下载 3:4</button>
+          </div>
+          <div class="cover-preview-stage">
+            <canvas id="cover-preview-portrait" class="cover-preview-canvas is-portrait" aria-label="3:4 竖屏封面预览"></canvas>
+          </div>
+        </div>
+        <div class="cover-preview-card">
+          <div class="cover-card-head">
+            <div class="cover-card-meta">
+              <span class="cover-ratio-badge">4:3 横屏</span>
+              <output id="cover-size-landscape" class="mono cover-card-size"></output>
+            </div>
+            <button id="cover-download-4x3" type="button" class="stage-chip cover-card-dl" title="单独下载 4:3 横屏高清封面 PNG">下载 4:3</button>
+          </div>
+          <div class="cover-preview-stage">
+            <canvas id="cover-preview-landscape" class="cover-preview-canvas is-landscape" aria-label="4:3 横屏封面预览"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="cover-controls">
+        <div class="cover-fields-row cover-fields-top">
+          <label class="mini-field">
+            <span>构图</span>
+            <select id="cover-mode">
+              <option value="epic" selected>全周期全景</option>
+              <option value="climax">巅峰冲刺</option>
+              <option value="current">当前帧</option>
+            </select>
+          </label>
+          <label class="mini-field">
+            <span>眉标</span>
+            <input id="cover-kicker" type="text" maxlength="64" placeholder="自动提炼">
+          </label>
+        </div>
+        <div class="cover-fields-row cover-fields-bottom">
+          <label class="mini-field">
+            <span>主标题</span>
+            <input id="cover-title" type="text" maxlength="40" placeholder="自动提炼">
+          </label>
+          <label class="mini-field">
+            <span>副标题</span>
+            <input id="cover-tagline" type="text" maxlength="64" placeholder="自动提炼">
+          </label>
+        </div>
+        <div class="cover-actions">
+          <div class="cover-actions-left">
+            <button id="cover-reset-copy" type="button" class="quiet">恢复默认</button>
+            <span id="cover-dialog-status" class="cover-dialog-status muted" role="status"></span>
+          </div>
+          <button id="cover-confirm-download" type="button" class="primary">一键下载 3:4 + 4:3 PNG</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>
