@@ -42,9 +42,50 @@ UI = ASSETS/"rhythm"
 UI_SCRIPTS = Path(__file__).resolve().parent/"web"/"rhythm"
 FILES = {"film.html","film-rhythm.json","film-story.json","film-report.json","film-data.json","film.mp4","film-sfx.m4a",
          "film-master.m4a","video.json"}
+ALLOWED_FILES = {name: name for name in FILES}
 LIMIT = 128*1024*1024
 JSON_BODY_LIMIT = 16*1024*1024
 ACTIVE_EXPORT_STATES = {"rendering","cancelling"}
+
+
+def _resolve_static_asset(name):
+    for p in UI_SCRIPTS.glob("*.js"):
+        if p.name == name and p.is_file():
+            return p, "text/javascript; charset=utf-8"
+    for p in UI.glob("*.js"):
+        if p.name == name and p.is_file():
+            return p, "text/javascript; charset=utf-8"
+    for p in UI.glob("*.css"):
+        if p.name == name and p.is_file():
+            return p, "text/css; charset=utf-8"
+    return None, None
+
+
+def _trusted_track_id(raw_id, *, allow_sounds=True):
+    if not isinstance(raw_id, str):
+        return None
+    for key in TRACKS:
+        if key == raw_id:
+            return key
+    if allow_sounds and raw_id.startswith("sounds:"):
+        from hype import soundlib
+        entry = soundlib.get(raw_id.removeprefix("sounds:"))
+        if entry is not None:
+            return f"sounds:{entry.id}"
+    return None
+
+
+def _trusted_market_id(raw_id):
+    if not isinstance(raw_id, str):
+        return None
+    if raw_id == "upload":
+        return "upload"
+    for key in MARKETS:
+        if key == raw_id:
+            return key
+    return None
+
+
 def text_field(parts, name):
     part=parts.get(name)
     return part.get_payload(decode=True).decode("utf-8").strip() if part is not None else ""
@@ -62,13 +103,11 @@ def clip_range(parts, source):
 
 
 def audio_source(parts, track, temp):
-    if track in TRACKS:
-        source=track_path(track)
+    trusted = _trusted_track_id(track, allow_sounds=False)
+    if trusted is not None:
+        source=track_path(trusted)
         require(source.is_file(),"找不到所选内置音乐。")
-        beatmap=track_beats(track)
-    elif track not in ("none","upload") and Path(track).is_file():
-        source=Path(track)
-        beatmap=None
+        beatmap=track_beats(trusted)
     else:
         require(track=="upload","请选择内置音乐、上传歌曲或选择无音乐。")
         part=parts.get("audio")
@@ -393,11 +432,9 @@ def serve(port):
                     return
                 asset=re.fullmatch(r"/([a-z0-9-]+\.(js|css))",path)
                 if asset:
-                    name, ext = asset[1], asset[2]
-                    target = UI_SCRIPTS/name if ext == "js" and (UI_SCRIPTS/name).is_file() else UI/name
-                    if target.is_file():
-                        kind="text/javascript" if ext=="js" else "text/css"
-                        self.send_file(target,kind+"; charset=utf-8")
+                    target, kind = _resolve_static_asset(asset[1])
+                    if target is not None:
+                        self.send_file(target, kind)
                         return
                 if path=="/api/catalogue":
                     raw_cat, gz_cat = get_catalogue_bytes()
@@ -407,12 +444,14 @@ def serve(port):
                     self.chapters_preview_get()
                     return
                 track=re.fullmatch(r"/music/([a-z-]+)\.m4a",path)
-                if track and track[1] in TRACKS:
-                    try:
-                        self.send_file(track_path(track[1]),"audio/mp4",seekable=True)
-                    except FileNotFoundError:
-                        self.send_error(404)
-                    return
+                if track:
+                    tid = _trusted_track_id(track[1], allow_sounds=False)
+                    if tid is not None:
+                        try:
+                            self.send_file(track_path(tid),"audio/mp4",seekable=True)
+                        except FileNotFoundError:
+                            self.send_error(404)
+                        return
                 if path=="/api/export":
                     with job_lock:
                         job=export_snapshot(current_export())
@@ -427,8 +466,9 @@ def serve(port):
                 sfx_clip = re.fullmatch(r"/results/([a-f0-9]{32})/sfx/(event|part)/([0-9]+)\.wav", path)
                 if sfx_clip:
                     from hype.sfx_bank import render_bank_wav
-                    bank_dir = storage / sfx_clip[1]
-                    if not bank_dir.is_dir():
+                    with job_lock:
+                        bank_dir = outputs.get(sfx_clip[1])
+                    if bank_dir is None or not bank_dir.is_dir():
                         self.send_error(404)
                         return
                     try:
@@ -455,15 +495,19 @@ def serve(port):
                         self.send_error(404)
                     return
                 match=re.fullmatch(r"/results/([a-f0-9]{32})/([a-z-]+\.(?:html|json|mp4|m4a))",path)
-                if match and match[2] in FILES:
-                    result=storage/match[1]/match[2]
-                    try:
-                        kind={".html":"text/html; charset=utf-8",".json":"application/json; charset=utf-8",
-                              ".mp4":"video/mp4",".m4a":"audio/mp4"}[result.suffix]
-                        self.send_file(result,kind,seekable=result.suffix in (".mp4",".m4a"))
-                    except FileNotFoundError:
-                        self.send_error(404)
-                    return
+                if match:
+                    fname = ALLOWED_FILES.get(match[2])
+                    with job_lock:
+                        result_dir = outputs.get(match[1])
+                    if result_dir is not None and fname is not None:
+                        result=result_dir/fname
+                        try:
+                            kind={".html":"text/html; charset=utf-8",".json":"application/json; charset=utf-8",
+                                  ".mp4":"video/mp4",".m4a":"audio/mp4"}[result.suffix]
+                            self.send_file(result,kind,seekable=result.suffix in (".mp4",".m4a"))
+                        except FileNotFoundError:
+                            self.send_error(404)
+                        return
                 self.send_error(404)
 
             def do_DELETE(self):
@@ -542,19 +586,25 @@ def serve(port):
                     parts=self.form()
                     with build_lock, TemporaryDirectory() as temp:
                         temp=Path(temp)
-                        track=text_field(parts,"music") or "upload"
+                        raw_track=text_field(parts,"music") or "upload"
+                        if raw_track in ("none","upload"):
+                            track=raw_track
+                        else:
+                            track=_trusted_track_id(raw_track) or ""
                         music_tracks_raw=text_field(parts,"music_tracks")
                         music_tracks=None
                         if music_tracks_raw:
-                            from hype.auto_acts import is_resolvable_track
                             parsed_tracks=json.loads(music_tracks_raw) if music_tracks_raw.startswith("[") else [
                                 item.strip() for item in music_tracks_raw.split(",") if item.strip()
                             ]
                             require(isinstance(parsed_tracks,list) and parsed_tracks,"请选择至少一首音乐。")
+                            trusted_tracks=[]
                             for tid in parsed_tracks:
-                                require(is_resolvable_track(tid,TRACKS),f"找不到所选音乐：{tid}")
-                            music_tracks=parsed_tracks
-                            if not is_resolvable_track(track,TRACKS) and track not in ("none","upload"):
+                                resolved_tid=_trusted_track_id(tid)
+                                require(resolved_tid is not None,f"找不到所选音乐：{tid}")
+                                trusted_tracks.append(resolved_tid)
+                            music_tracks=trusted_tracks
+                            if not track and track not in ("none","upload"):
                                 track=music_tracks[0]
                             elif track=="upload" and "audio" not in parts:
                                 track=music_tracks[0]
@@ -578,9 +628,10 @@ def serve(port):
                                         require(isinstance(cam,str) and cam in CHAPTER_CAMERAS,f"不支持的章节手法：{cam}")
                                     ctid=ch.get("track")
                                     if ctid and track not in ("none","upload"):
-                                        from hype.auto_acts import is_resolvable_track
-                                        require(is_resolvable_track(ctid,TRACKS),f"找不到所选音乐：{ctid}")
-                                        plan_tracks.append(ctid)
+                                        resolved_ctid=_trusted_track_id(ctid)
+                                        require(resolved_ctid is not None,f"找不到所选音乐：{ctid}")
+                                        ch["track"]=resolved_ctid
+                                        plan_tracks.append(resolved_ctid)
                                     s_from,s_to=ch.get("from"),ch.get("to")
                                     if s_from is not None or s_to is not None:
                                         require(isinstance(s_from,(int,float)) and isinstance(s_to,(int,float))
@@ -603,8 +654,12 @@ def serve(port):
                             volume_spec=text_field(parts,"volume_envelope")
                             raw_audio,beatmap,source_duration=audio_source(parts,track,temp)
                             clip=clip_range(parts,source_duration)
-                            timbre=text_field(parts,"click_timbre") or "none"
-                            require(timbre=="none" or timbre in CLICK_TIMBRES,"请选择有效的节拍器音色。")
+                            raw_timbre=text_field(parts,"click_timbre") or "none"
+                            if raw_timbre=="none":
+                                timbre="none"
+                            else:
+                                timbre=next((k for k in CLICK_TIMBRES if k==raw_timbre),None)
+                                require(timbre is not None,"请选择有效的节拍器音色。")
                             try:
                                 if beatmap is None:
                                     clicked,beatmap=cached_song(raw_audio,DEFAULT_CLICK_TIMBRE if timbre=="none" else timbre)
@@ -623,7 +678,8 @@ def serve(port):
                         evidence=None
                         ticker=text_field(parts,"ticker")[:20]
                         title=text_field(parts,"title")[:80]
-                        market=text_field(parts,"market") or ("upload" if "quotes" in parts else "ndx")
+                        market_raw=text_field(parts,"market") or ("upload" if "quotes" in parts else "ndx")
+                        market=_trusted_market_id(market_raw) or ""
                         cached_extras = None
                         if market in MARKETS:
                             data, cached_extras = cached_market_data(market, title)
@@ -710,16 +766,22 @@ def serve(port):
                 refresh_catalogue()
                 try:
                     qs = parse_qs(urlsplit(self.path).query)
-                    market = (qs.get("market") or ["ndx"])[0]
+                    market = _trusted_market_id((qs.get("market") or ["ndx"])[0]) or ""
                     count_raw = (qs.get("count") or ["auto"])[0]
                     count = None if count_raw in ("", "auto") else int(count_raw)
                     bounds_raw = self._parse_preview_list((qs.get("boundaries") or [""])[0])
                     boundaries = [int(x) for x in bounds_raw] if bounds_raw else None
-                    tracks = self._parse_preview_list((qs.get("tracks") or [""])[0])
+                    raw_tracks = self._parse_preview_list((qs.get("tracks") or [""])[0])
+                    tracks = ([t for item in raw_tracks if (t := _trusted_track_id(item)) is not None] or None) if raw_tracks else None
                     cameras = self._parse_preview_list((qs.get("cameras") or [""])[0])
                     track_assign = (qs.get("track_assign") or [DEFAULT_TRACK_ASSIGN])[0]
                     if track_assign not in TRACK_ASSIGN_MODES:
                         track_assign = DEFAULT_TRACK_ASSIGN
+                    market = _trusted_market_id(market) or ""
+                    if isinstance(tracks, list):
+                        tracks = [t for item in tracks if (t := _trusted_track_id(item)) is not None] or None
+                    else:
+                        tracks = None
                     c_series, c_feats, sparkline = cached_preview_series(market)
                     from hype.ranking import MIN_RANKING_ENTRIES
                     plan_preview = preview_chapter_plan(
@@ -783,6 +845,11 @@ def serve(port):
                                 evidence_bytes = ev.get_payload(decode=True)
                     if track_assign not in TRACK_ASSIGN_MODES:
                         track_assign = DEFAULT_TRACK_ASSIGN
+                    market = _trusted_market_id(market) or ""
+                    if isinstance(tracks, list):
+                        tracks = [t for item in tracks if (t := _trusted_track_id(item)) is not None] or None
+                    else:
+                        tracks = None
                     c_series, c_feats, sparkline = cached_preview_series(
                         market, quotes_bytes=quotes_bytes, quotes_name=quotes_name,
                         evidence_bytes=evidence_bytes, ticker=ticker, title=title,

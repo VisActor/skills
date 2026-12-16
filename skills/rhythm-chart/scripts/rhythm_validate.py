@@ -6,6 +6,7 @@ import re
 from bisect import bisect_left
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from hype.dynamic_bar import MISSING_DYNAMIC_BAR_ERROR, normalize_dynamic_bar
 from hype.icons import is_valid_icon_uri, lookup_icon, normalize_icons_map
@@ -19,6 +20,11 @@ from market import load_evidenced_prices, load_prices
 from story import read_json
 
 _YEAR_ENTITY_RE = re.compile(r"^(?:18|19|20)\d{2}(?:\s*年|[-/]\d{1,2}|Q[1-4])?$")
+
+
+def _is_placeholder_url(url):
+    host = (urlsplit(url).hostname or "").lower()
+    return host in ("example.org", "example.com") or host.endswith((".example.org", ".example.com"))
 _YEAR_RANKING_TITLE_RE = re.compile(r"(?:年度回报|年度涨幅|年度跌幅|年度表现|历年涨幅|历年回报|年化回报|年度收益|月度涨幅|月度回报)")
 
 _WATERY_PATTERNS = (
@@ -108,10 +114,10 @@ def validate_dataset(csv_path, ev_path=None):
             url = str(src.get("url") or "").strip()
             if sid:
                 source_ids.add(sid)
-            if "example.org" in url or "example.com" in url:
+            if _is_placeholder_url(url):
                 errors.append(f"来源 {sid or url} 使用了占位示例域名（{url}），请替换为真实一手出处。")
         main_url = str((ev.get("source") or {}).get("url") or "")
-        if "example.org" in main_url or "example.com" in main_url:
+        if _is_placeholder_url(main_url):
             errors.append(f"主序列 source.url 使用了占位示例域名（{main_url}），请替换为真实出处。")
 
         raw_rk_for_icons = ev.get("ranking") if isinstance(ev.get("ranking"), dict) else {}

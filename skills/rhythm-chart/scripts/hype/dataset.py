@@ -60,7 +60,7 @@ class Series:
 
 def _clean_title(title):
     # "纳斯达克 100 · 1985—2026" → "纳斯达克 100"
-    return re.split(r"\s*[·|]\s*\d{4}", title or "")[0].strip() or title
+    return re.split(r"[·|]\s*\d{4}", title or "", maxsplit=1)[0].strip() or title
 
 
 def _normalize_peers(raw_peers, series):

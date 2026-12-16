@@ -10,10 +10,13 @@ CATALOGUE = {}
 MUSIC = {}
 MARKETS = {}
 TRACKS = {}
+TRACK_PATHS = {}
 DEFAULT_TRACK = None
 
 
 def track_path(track):
+    if track in TRACK_PATHS:
+        return TRACK_PATHS[track]
     folder = "local-music" if MUSIC.get(track, {}).get("local") else "music"
     return LIBRARY / folder / f"{track}.m4a"
 
@@ -43,11 +46,14 @@ def refresh_catalogue(*, force=False):
     MARKETS.clear()
     MARKETS.update(raw_markets)
 
+    TRACK_PATHS.clear()
+    for track, entry in MUSIC.items():
+        folder = "local-music" if entry.get("local") else "music"
+        candidate = LIBRARY / folder / f"{track}.m4a"
+        if candidate.is_file():
+            TRACK_PATHS[track] = candidate
     TRACKS.clear()
-    TRACKS.update({
-        track: entry for track, entry in MUSIC.items()
-        if track_path(track).is_file()
-    })
+    TRACKS.update({track: MUSIC[track] for track in TRACK_PATHS})
 
     visible_music = {
         track: entry for track, entry in TRACKS.items() if not entry.get("archived")
