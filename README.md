@@ -18,6 +18,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | Outfit, travel, food and emotion image posts, including captions, per-page storyboards, editable HTML and PNG export |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | Biography posters with photo walls, center grids, photo rings and editable timelines |
 | [person-poster](skills/person-poster/SKILL.md) | Person-led data posters with native VChart, editable HTML and high-resolution PNG |
+| [rhythm-chart](skills/rhythm-chart/SKILL.md) | Beat-synced 3D data-story videos and interactive offline HTML from time-series data, key events, dynamic rankings and royalty-free music, with a local visual workbench and MP4 export |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | Compact business dashboards with metrics, filters and further analysis |
 | [visactor-map2d-dashboard](skills/visactor-map2d-dashboard/SKILL.md) | Interactive 2D map dashboards linking regions, metrics and records |
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | Self-service chart editing with field drag-and-drop and live data exploration |
@@ -69,6 +70,7 @@ npx skills add VisActor/skills --skill editorial-magazine
 npx skills add VisActor/skills --skill self-media-note-maker
 npx skills add VisActor/skills --skill life-chronicle
 npx skills add VisActor/skills --skill person-poster
+npx skills add VisActor/skills --skill rhythm-chart
 npx skills add VisActor/skills --skill visactor-light-dashboard
 npx skills add VisActor/skills --skill visactor-map2d-dashboard
 npx skills add VisActor/skills --skill visactor-chart-editor
@@ -126,6 +128,7 @@ To update a manually imported Skill, download its package from a newer Release a
 | self-media-note-maker | Python 3.10+, [Playwright and Pillow](skills/self-media-note-maker/requirements.txt), and Chromium/Chrome for PNG export; image search, generation and cutouts use host capabilities |
 | life-chronicle | Python 3.10+, dependencies in its [requirements.txt](skills/life-chronicle/requirements.txt), and Chromium/Chrome for PNG export; pinned VInfo and font CDN, see [environment setup](skills/life-chronicle/references/environment.md) |
 | person-poster | Python 3.10+, Pillow, Python Playwright/Chromium; public VChart 2.1.7 CDN or a sourced local copy; see [requirements.txt](skills/person-poster/scripts/requirements.txt) and [environment setup](skills/person-poster/references/environment.md) for POSIX/PowerShell installation and capability limits |
+| rhythm-chart | Python 3.10+, dependencies in its [requirements.txt](skills/rhythm-chart/requirements.txt), and `ffmpeg`/`ffprobe` for offline interactive HTML, beat analysis and the local visual workbench; optional Node.js 20+, [package.json](skills/rhythm-chart/package.json) Playwright and Chromium/Chrome for headless MP4 export |
 
 Image search, generation and cutout capabilities come from the host; follow the selected Skill's asset requirements. Magazine templates contain placeholders to replace before delivery. See the owning repositories for VChart/VTable Skill requirements.
 
@@ -188,6 +191,7 @@ npx skills add ./skills/editorial-magazine
 npx skills add ./skills/self-media-note-maker
 npx skills add ./skills/life-chronicle
 npx skills add ./skills/person-poster
+npx skills add ./skills/rhythm-chart
 ```
 
 Alternatively, copy the complete Skill directory into your agent's skill directory, including its references, templates and scripts. Do not copy only `SKILL.md`. See the [local debugging guide](docs/debugging.md) for Codex and Claude Code workspace setup. Refresh the installed copy after changing a Skill before retesting.

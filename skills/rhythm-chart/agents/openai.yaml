@@ -1,0 +1,4 @@
+interface:
+  display_name: "rhythm-chart"
+  short_description: "把股市、加密、黄金或任意历史趋势，一键变成踩点卡拍的 3D 数据大片，支持实时预览微调与高清视频导出"
+  default_prompt: "用 $rhythm-chart 把我想讲的行情或历史趋势做成一条踩点 3D 数据大片，帮我配齐真实数据、大事件、动态榜单与配乐，并打开可视化剪辑台让我预览微调并导出视频。"

@@ -18,6 +18,7 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | 自媒体爆款图文笔记，覆盖穿搭、旅行、美食、情感，包含文案、逐页脚本、可编辑 HTML 与 PNG 导出 |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | 人物生平海报：照片墙、中心网格、照片环与可编辑时间线 |
 | [person-poster](skills/person-poster/SKILL.md) | 人物主导的数据信息图，原生 VChart 图表、可编辑 HTML 与高清 PNG |
+| [rhythm-chart](skills/rhythm-chart/SKILL.md) | 踩点卡拍 3D 节奏图表影片：结合真实行情走势、大事件字卡、动态榜单与合规配乐，提供本地可视化剪辑台，导出离线交互 HTML 或高清 MP4 |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | 经营概览、指标监测与专题分析，支持筛选联动和进一步探索 |
 | [visactor-map2d-dashboard](skills/visactor-map2d-dashboard/SKILL.md) | 二维地图看板，联动地域、指标、事件与明细 |
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | 自助图表编辑器，支持字段拖拽、图型切换与实时数据探索 |
@@ -68,6 +69,7 @@ npx skills add VisActor/skills --skill editorial-magazine
 npx skills add VisActor/skills --skill self-media-note-maker
 npx skills add VisActor/skills --skill life-chronicle
 npx skills add VisActor/skills --skill person-poster
+npx skills add VisActor/skills --skill rhythm-chart
 npx skills add VisActor/skills --skill visactor-light-dashboard
 npx skills add VisActor/skills --skill visactor-map2d-dashboard
 npx skills add VisActor/skills --skill visactor-chart-editor
@@ -125,6 +127,7 @@ npx skills add VisActor/VTable --skill vtable-development-assistant
 | self-media-note-maker | Python 3.10+、[Playwright 与 Pillow](skills/self-media-note-maker/requirements.txt)，以及用于 PNG 导出的 Chromium/Chrome；搜图、生图与抠图由宿主提供 |
 | life-chronicle | Python 3.10+、其 [requirements.txt](skills/life-chronicle/requirements.txt) 中的依赖，以及用于导出 PNG 的 Chromium/Chrome；固定版本的 VInfo 与字体 CDN，详见[环境说明](skills/life-chronicle/references/environment.md) |
 | person-poster | Python 3.10+、Pillow、Python Playwright/Chromium；公开 VChart 2.1.7 CDN 或有来源记录的同版本本地副本，见 [requirements.txt](skills/person-poster/scripts/requirements.txt) 和含 POSIX/PowerShell 安装及能力边界的[环境说明](skills/person-poster/references/environment.md) |
+| rhythm-chart | Python 3.10+、其 [requirements.txt](skills/rhythm-chart/requirements.txt) 中的依赖与 `ffmpeg`/`ffprobe`，用于生成离线交互 HTML、拍点分析与本地可视化工作台；可选 Node.js 20+、[package.json](skills/rhythm-chart/package.json) 中的 Playwright 与 Chromium/Chrome 用于导出 MP4 |
 
 图片检索、生图与抠图使用宿主能力，素材要求以所选 Skill 为准。杂志模板中的占位素材需要在交付前替换。VChart/VTable Skill 的运行要求见各自仓库。
 
@@ -187,6 +190,7 @@ npx skills add ./skills/editorial-magazine
 npx skills add ./skills/self-media-note-maker
 npx skills add ./skills/life-chronicle
 npx skills add ./skills/person-poster
+npx skills add ./skills/rhythm-chart
 ```
 
 也可以将 Skill 的完整目录复制到 Agent 的技能目录中，包括参考资料、模板和脚本，不要只复制 `SKILL.md`。Codex 和 Claude Code 的调试工作区准备方式见 [本地调试指南](docs/debugging.md)。修改 Skill 后，请先更新安装副本，再重新测试。

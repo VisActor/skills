@@ -1,0 +1,99 @@
+{
+  "title": "恒生指数 · 1969—2026",
+  "subtitle": "Hang Seng Index",
+  "unit": "点",
+  "granularity": "day",
+  "closeLabel": "日收盘",
+  "maxGapDays": 7,
+  "decimals": 2,
+  "source": {
+    "label": "恒生指数公司",
+    "url": "https://www.hsi.com.hk/"
+  },
+  "eras": [
+    {"from": "1969-11-24", "to": "1986-12-31", "label": "英资时代"},
+    {"from": "1987-01-01", "to": "1997-06-30", "label": "黄金时代"},
+    {"from": "1997-07-01", "to": "2006-12-31", "label": "风暴与复苏"},
+    {"from": "2007-01-01", "to": "2017-12-31", "label": "中资时代"},
+    {"from": "2018-01-01", "to": "2026-12-31", "label": "科网时代"}
+  ],
+  "levels": [200, 500, 1000, 3000, 5000, 10000, 15000, 20000, 30000],
+  "peers": [
+    {
+      "label": "标普 500",
+      "color": "#60a5fa",
+      "points": [
+        ["1969-11-24", 93.2],
+        ["1973-03-09", 114.2],
+        ["1974-12-10", 67.1]
+      ]
+    }
+  ],
+  "leaders": [
+    {
+      "from": "1987-01-01",
+      "title": "权重前五",
+      "items": [
+        {"name": "香港电讯", "tag": "HKT", "note": "通信龙头"},
+        {"name": "汇丰控股", "tag": "0005", "note": "金融权重"},
+        {"name": "和记黄埔", "tag": "0013", "note": "综合企业"}
+      ]
+    }
+  ],
+  "sources": [
+    {"id": "ref-1", "label": "香港交易所历史资料", "kind": "public", "url": "https://www.hkex.com.hk/"}
+  ],
+  "icons": {
+    "tencent": "data:image/png;base64,...",
+    "icbc": "data:image/png;base64,...",
+    "hsbc": "data:image/png;base64,..."
+  },
+  "events": [
+    {
+      "id": "crash-73",
+      "time": "1973-03-09",
+      "title": "七三股灾前高",
+      "summary": "恒生指数升至 1,774.96 点，当日成交额创历史新高。",
+      "brand": "",
+      "icon": "",
+      "sourceId": "ref-1"
+    }
+  ],
+  "hotspots": {
+    "crash-73": 3
+  },
+  "ranking": {
+    "title": "恒生指数核心权重榜",
+    "subtitle": "HANG SENG INDEX LEADERS",
+    "symbol": "HSI",
+    "metric": "参考市值",
+    "scope": "港股蓝筹龙头 TOP 60（至少 40 条，推荐 60–100 条）",
+    "unit": "万亿港元",
+    "theme": "amber",
+    "tiers": [10, 20, 30],
+    "decimals": 2,
+    "source": "成分股参考恒生指数公司公开列表。",
+    "entries": [
+      {"name": "腾讯控股", "code": "0700", "value": 4.52, "icon": "tencent"},
+      {"name": "工商银行", "code": "1398", "value": 2.48, "icon": "icbc"}
+    ]
+  },
+  "dynamicBar": {
+    "title": "港股市值",
+    "changeLabel": "区间涨跌",
+    "metric": "参考市值",
+    "unit": "万亿港元",
+    "decimals": 2,
+    "order": "desc",
+    "source": "港股龙头市值阶段快照参考公开资料。",
+    "computeChange": true,
+    "entities": {
+      "0700": {"name": "腾讯控股", "icon": "tencent"},
+      "0005": {"name": "汇丰控股", "icon": "hsbc"}
+    },
+    "snapshots": [
+      {"date": "2010-12-31", "values": {"0005": 1.42, "0700": 0.31}},
+      {"date": "2020-12-31", "values": {"0700": 5.41, "0005": 0.83}}
+    ]
+  }
+}

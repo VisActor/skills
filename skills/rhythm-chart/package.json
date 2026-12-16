@@ -1,0 +1,9 @@
+{
+  "name": "rhythm-chart-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional Node.js dependencies for headless MP4 video export (not required for offline HTML generation).",
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}
