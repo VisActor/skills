@@ -61,7 +61,7 @@ def _resolve_static_asset(name):
     return None, None
 
 
-def _trusted_track_id(raw_id, *, allow_sounds=True):
+def _catalogue_track_id(raw_id, *, allow_sounds=True):
     if not isinstance(raw_id, str):
         return None
     for key in TRACKS:
@@ -75,7 +75,7 @@ def _trusted_track_id(raw_id, *, allow_sounds=True):
     return None
 
 
-def _trusted_market_id(raw_id):
+def _catalogue_market_id(raw_id):
     if not isinstance(raw_id, str):
         return None
     if raw_id == "upload":
@@ -103,11 +103,11 @@ def clip_range(parts, source):
 
 
 def audio_source(parts, track, temp):
-    trusted = _trusted_track_id(track, allow_sounds=False)
-    if trusted is not None:
-        source=track_path(trusted)
+    track_id = _catalogue_track_id(track, allow_sounds=False)
+    if track_id is not None:
+        source=track_path(track_id)
         require(source.is_file(),"找不到所选内置音乐。")
-        beatmap=track_beats(trusted)
+        beatmap=track_beats(track_id)
     else:
         require(track=="upload","请选择内置音乐、上传歌曲或选择无音乐。")
         part=parts.get("audio")
@@ -445,7 +445,7 @@ def serve(port):
                     return
                 track=re.fullmatch(r"/music/([a-z-]+)\.m4a",path)
                 if track:
-                    tid = _trusted_track_id(track[1], allow_sounds=False)
+                    tid = _catalogue_track_id(track[1], allow_sounds=False)
                     if tid is not None:
                         try:
                             self.send_file(track_path(tid),"audio/mp4",seekable=True)
@@ -590,7 +590,7 @@ def serve(port):
                         if raw_track in ("none","upload"):
                             track=raw_track
                         else:
-                            track=_trusted_track_id(raw_track) or ""
+                            track=_catalogue_track_id(raw_track) or ""
                         music_tracks_raw=text_field(parts,"music_tracks")
                         music_tracks=None
                         if music_tracks_raw:
@@ -598,12 +598,12 @@ def serve(port):
                                 item.strip() for item in music_tracks_raw.split(",") if item.strip()
                             ]
                             require(isinstance(parsed_tracks,list) and parsed_tracks,"请选择至少一首音乐。")
-                            trusted_tracks=[]
+                            valid_tracks=[]
                             for tid in parsed_tracks:
-                                resolved_tid=_trusted_track_id(tid)
+                                resolved_tid=_catalogue_track_id(tid)
                                 require(resolved_tid is not None,f"找不到所选音乐：{tid}")
-                                trusted_tracks.append(resolved_tid)
-                            music_tracks=trusted_tracks
+                                valid_tracks.append(resolved_tid)
+                            music_tracks=valid_tracks
                             if not track and track not in ("none","upload"):
                                 track=music_tracks[0]
                             elif track=="upload" and "audio" not in parts:
@@ -628,7 +628,7 @@ def serve(port):
                                         require(isinstance(cam,str) and cam in CHAPTER_CAMERAS,f"不支持的章节手法：{cam}")
                                     ctid=ch.get("track")
                                     if ctid and track not in ("none","upload"):
-                                        resolved_ctid=_trusted_track_id(ctid)
+                                        resolved_ctid=_catalogue_track_id(ctid)
                                         require(resolved_ctid is not None,f"找不到所选音乐：{ctid}")
                                         ch["track"]=resolved_ctid
                                         plan_tracks.append(resolved_ctid)
@@ -679,7 +679,7 @@ def serve(port):
                         ticker=text_field(parts,"ticker")[:20]
                         title=text_field(parts,"title")[:80]
                         market_raw=text_field(parts,"market") or ("upload" if "quotes" in parts else "ndx")
-                        market=_trusted_market_id(market_raw) or ""
+                        market=_catalogue_market_id(market_raw) or ""
                         cached_extras = None
                         if market in MARKETS:
                             data, cached_extras = cached_market_data(market, title)
@@ -766,20 +766,20 @@ def serve(port):
                 refresh_catalogue()
                 try:
                     qs = parse_qs(urlsplit(self.path).query)
-                    market = _trusted_market_id((qs.get("market") or ["ndx"])[0]) or ""
+                    market = _catalogue_market_id((qs.get("market") or ["ndx"])[0]) or ""
                     count_raw = (qs.get("count") or ["auto"])[0]
                     count = None if count_raw in ("", "auto") else int(count_raw)
                     bounds_raw = self._parse_preview_list((qs.get("boundaries") or [""])[0])
                     boundaries = [int(x) for x in bounds_raw] if bounds_raw else None
                     raw_tracks = self._parse_preview_list((qs.get("tracks") or [""])[0])
-                    tracks = ([t for item in raw_tracks if (t := _trusted_track_id(item)) is not None] or None) if raw_tracks else None
+                    tracks = ([t for item in raw_tracks if (t := _catalogue_track_id(item)) is not None] or None) if raw_tracks else None
                     cameras = self._parse_preview_list((qs.get("cameras") or [""])[0])
                     track_assign = (qs.get("track_assign") or [DEFAULT_TRACK_ASSIGN])[0]
                     if track_assign not in TRACK_ASSIGN_MODES:
                         track_assign = DEFAULT_TRACK_ASSIGN
-                    market = _trusted_market_id(market) or ""
+                    market = _catalogue_market_id(market) or ""
                     if isinstance(tracks, list):
-                        tracks = [t for item in tracks if (t := _trusted_track_id(item)) is not None] or None
+                        tracks = [t for item in tracks if (t := _catalogue_track_id(item)) is not None] or None
                     else:
                         tracks = None
                     c_series, c_feats, sparkline = cached_preview_series(market)
@@ -845,9 +845,9 @@ def serve(port):
                                 evidence_bytes = ev.get_payload(decode=True)
                     if track_assign not in TRACK_ASSIGN_MODES:
                         track_assign = DEFAULT_TRACK_ASSIGN
-                    market = _trusted_market_id(market) or ""
+                    market = _catalogue_market_id(market) or ""
                     if isinstance(tracks, list):
-                        tracks = [t for item in tracks if (t := _trusted_track_id(item)) is not None] or None
+                        tracks = [t for item in tracks if (t := _catalogue_track_id(item)) is not None] or None
                     else:
                         tracks = None
                     c_series, c_feats, sparkline = cached_preview_series(
