@@ -1,0 +1,73 @@
+{
+  "mechanism": "calorie-ranking",
+  "aspect": "16:9",
+  "titleTop": "热量最低的",
+  "titleBottom": "五种常见食物",
+  "hookSpoken": "热量最低五种食物，直接看榜！",
+  "hookSub": "热量低到离谱的五种常见食物，第一名只有7大卡！",
+  "disclaimer": "注：热量为常见估算值，非减肥医疗建议",
+  "unitLabel": "kcal / 100g",
+  "maxKcal": 130,
+  "ttsRate": "+8%",
+  "bgmVolume": 0.22,
+  "items": [
+    {
+      "rank": 5,
+      "name": "鸡胸肉",
+      "kcal": 118,
+      "riceEq": "≈ 0.5 碗米饭",
+      "badge": "高蛋白 · 饱腹王者",
+      "color": "#f59e0b",
+      "image": "assets/chicken_breast.jpg",
+      "spoken": "第五名，鸡胸肉。每百克只有一百一十八大卡，高蛋白低脂肪，健身党日常必备硬通货。",
+      "sub": "每百克仅 118 大卡 · 高蛋白低脂，减脂必备硬通货"
+    },
+    {
+      "rank": 4,
+      "name": "苹果",
+      "kcal": 53,
+      "riceEq": "≈ 0.23 碗米饭",
+      "badge": "富含果胶 · 扛饿解馋",
+      "color": "#84cc16",
+      "image": "assets/apple.jpg",
+      "spoken": "第四名，苹果。每百克五十三大卡，富含膳食纤维和果胶，下午饿的时候啃一个刚刚好。",
+      "sub": "每百克 53 大卡 · 富含果胶，下午扛饿解馋首选"
+    },
+    {
+      "rank": 3,
+      "name": "圣女果",
+      "kcal": 25,
+      "riceEq": "≈ 0.11 碗米饭",
+      "badge": "低糖高维C · 追剧零食",
+      "color": "#22c55e",
+      "image": "assets/cherry_tomato.jpg",
+      "spoken": "第三名，圣女果。每百克才二十五大卡，酸甜爆汁还补维C，拿来当追剧零食毫无负担。",
+      "sub": "每百克仅 25 大卡 · 酸甜爆汁，追剧零负担零食"
+    },
+    {
+      "rank": 2,
+      "name": "黄瓜",
+      "kcal": 16,
+      "riceEq": "≈ 0.07 碗米饭",
+      "badge": "96%水分 · 越嚼越轻",
+      "color": "#10b981",
+      "image": "assets/cucumber.jpg",
+      "spoken": "第二名，黄瓜。每百克只有十六大卡，百分之九十六都是水，清脆爽口随便炫都不胖。",
+      "sub": "每百克仅 16 大卡 · 96%含水量，清脆爽口随便吃"
+    },
+    {
+      "rank": 1,
+      "name": "魔芋丝",
+      "kcal": 7,
+      "riceEq": "≈ 0.03 碗米饭",
+      "badge": "近乎零卡 · 榜首冠军",
+      "color": "#ffe033",
+      "image": "assets/konjac.jpg",
+      "spoken": "第一名，魔芋丝！每百克竟然只有七大卡，几乎等于零热量，涮火锅拌凉菜都是减脂神器。",
+      "sub": "每百克仅 7 大卡！近乎零卡，火锅凉拌减脂神器"
+    }
+  ],
+  "outroHeader": "常见低热量食物 TOP 5 榜单（每100g）",
+  "outroSpoken": "这份低卡榜单记得点个收藏，下次逛超市照着买，减脂不踩坑。",
+  "outroSub": "建议收藏这份低卡榜单 · 下次逛超市照着买！"
+}

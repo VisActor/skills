@@ -1,0 +1,83 @@
+{
+  "title": "OpenKit Studio — 开源产品发布宣传片示例",
+  "mechanism": "code-manifesto-showcase",
+  "aspect": "3:4",
+  "width": 1080,
+  "height": 1440,
+  "fps": 30,
+  "bpm": 120,
+  "intro": {
+    "greeting": "Hello, 我是 OpenKit。",
+    "line1": "不只是一套组件库，而是",
+    "line1Accent": "面向 Agent 时代的确定性创作引擎",
+    "line2Top": "告别黑盒抽卡，告别不可控输出。",
+    "line2Main": "每一帧交付——都由",
+    "line2Highlight": "结构化代码精准驱动",
+    "bridgePrefix": "当一句自然语言，连接",
+    "bridgeHighlight": "全栈可视化与内容引擎",
+    "bridgeSuffix": ""
+  },
+  "modules": [
+    {
+      "intertitle": {
+        "theme": "dark",
+        "kicker": "想让枯燥数据",
+        "headline": "秒变动态叙事？",
+        "highlight": "动态叙事",
+        "watermark": "数据图表",
+        "accentColor": "#3b82f6"
+      },
+      "stage": {
+        "stageType": "chart-race",
+        "badge": "CHARTS · STORYTELLING",
+        "note": "示例指标演示",
+        "title": "多维业务指标实时编译与拐点自动标注",
+        "watermarkYear": "2026",
+        "kpiLabel": "THROUGHPUT",
+        "kpiValue": "60fps 原生渲染",
+        "bars": [
+          { "label": "动态商业图表", "value": 95, "unit": "%" },
+          { "label": "结构化信息图", "value": 90, "unit": "%" },
+          { "label": "演示幻灯片", "value": 88, "unit": "%" }
+        ]
+      }
+    },
+    {
+      "intertitle": {
+        "theme": "obsidian",
+        "kicker": "想让工程架构",
+        "headline": "清晰可维护？",
+        "highlight": "可维护",
+        "watermark": "纯净架构",
+        "accentColor": "#22c55e"
+      },
+      "stage": {
+        "stageType": "code-architecture",
+        "ideTitle": "openkit / README.md",
+        "badge": "MODULAR ARCHITECTURE",
+        "title": "核心协议层 × 插件运行时层",
+        "codeLines": [
+          { "text": "# OpenKit Workspace", "color": "#60a5fa" },
+          { "text": "- packages/core    -> schema & timeline compiler", "color": "#a7f3d0" },
+          { "text": "- packages/plugins -> zero-bloat runtime modules", "color": "#a7f3d0" },
+          { "text": "✓ All checks passed", "color": "#4ade80" }
+        ],
+        "nodes": [
+          { "title": "Schema Validator", "sub": "严格校验输入配置与边界契约", "tag": "SCHEMA", "color": "#3b82f6" },
+          { "title": "Deterministic Renderer", "sub": "逐帧可寻址渲染导出高清 MP4", "tag": "RENDER", "color": "#22c55e" }
+        ],
+        "hosts": ["CLI", "Web", "Agent"]
+      }
+    }
+  ],
+  "outro": {
+    "summaryTop": "以上每一帧画面与节拍，",
+    "summaryPrefix": "都由",
+    "summaryHighlight": "确定性开源代码",
+    "summarySuffix": "实时生成。",
+    "brandTitle": "OpenKit Studio",
+    "specLine": "MODULAR · DETERMINISTIC · OPEN SOURCE",
+    "ctaQuestion": "准备好开始构建了吗？",
+    "repoBadge": "github.com / example / openkit"
+  }
+}

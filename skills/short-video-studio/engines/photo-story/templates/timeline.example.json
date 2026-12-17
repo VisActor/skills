@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "planning",
+  "title": "穿得暖，也能穿出层次",
+  "canvas": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30
+  },
+  "duration": 24,
+  "audio_required": true,
+  "assets": [
+    {"id": "look-a", "kind": "image", "role": "evidence", "path": "assets/look-a.jpg", "source": "用户图片，尚待取得真实文件"},
+    {"id": "look-b", "kind": "image", "role": "evidence", "path": "assets/look-b.jpg", "source": "用户图片，尚待取得真实文件"},
+    {"id": "voice-main", "kind": "audio", "role": "narration", "path": "assets/narration.wav", "source": "计划中的正式音轨；仅用于允许独立音轨的执行路径"},
+    {"id": "bgm", "kind": "audio", "role": "music", "path": "assets/music.wav", "source": "待选择实际音乐"},
+    {"id": "paper", "kind": "audio", "role": "sfx", "path": "assets/paper.wav", "source": "待取得实际音效"}
+  ],
+  "scenes": [
+    {"id": "opening", "role": "opening", "start": 0, "end": 3, "purpose": "通过造型拼贴揭示主题"},
+    {"id": "proportion", "role": "body", "start": 3, "end": 20, "purpose": "用一个有效例子解释上下身比例"},
+    {"id": "ending", "role": "ending", "start": 20, "end": 24, "purpose": "给出下次穿搭时可执行的观察动作"}
+  ],
+  "events": [
+    {"id": "bgm-bed", "type": "music", "start": 0, "end": 24, "asset_id": "bgm", "timing_basis": "estimated", "design": "片头起拍，人声下让位，结尾淡出；实际音频到位后确定使用段和拍点"},
+    {"id": "open-image-a", "type": "image", "start": 0, "end": 3, "scene_ids": ["opening"], "asset_id": "look-a", "design": "照片纸片先进入，保留造型"},
+    {"id": "open-image-b", "type": "image", "start": 0.4, "end": 3, "scene_ids": ["opening"], "asset_id": "look-b", "design": "第二张纸片错时进入，和主图形成层次"},
+    {"id": "open-title", "type": "text", "start": 0.8, "end": 3, "scene_ids": ["opening"], "text": "穿得暖，也能穿出层次", "design": "大标题，揭示后停稳阅读"},
+    {"id": "paper-reveal", "type": "transition", "start": 2.5, "end": 3.2, "scene_ids": ["opening", "proportion"], "design": "由片头纸边揭开到同一张主图"},
+    {"id": "paper-sound", "type": "sfx", "start": 2.5, "end": 2.9, "asset_id": "paper", "design": "仅强调揭纸事件"},
+    {"id": "body-main", "type": "image", "start": 3, "end": 20, "scene_ids": ["proportion"], "asset_id": "look-a", "design": "完整造型占主要面积，关键单品保持可见"},
+    {"id": "body-voice", "type": "voice", "start": 3.4, "end": 13, "scene_ids": ["proportion"], "asset_id": "voice-main", "speaker": "narrator", "text": "先看这一套。外套短一点，下面配条宽裤，上下身的比例就清楚了。", "timing_basis": "estimated", "design": "像朋友解释观察结果，自然连贯；实际配音到位后重新对齐"},
+    {"id": "body-point", "type": "text", "start": 4, "end": 7, "scene_ids": ["proportion"], "text": "先看上下身的比例", "design": "黄色观点纸条，读完退出"},
+    {"id": "body-note", "type": "text", "start": 8, "end": 13, "scene_ids": ["proportion"], "text": "短外套＋宽裤", "design": "气泡靠近对应单品，出现时配合讲解"},
+    {"id": "body-detail", "type": "image", "start": 13, "end": 20, "scene_ids": ["proportion"], "asset_id": "look-b", "design": "补充图解释相同原则；若图片不能支持结论则删去此事件"},
+    {"id": "ending-image", "type": "image", "start": 20, "end": 24, "scene_ids": ["ending"], "asset_id": "look-a", "design": "回看已经出现的例子，画面停稳"},
+    {"id": "ending-voice", "type": "voice", "start": 20.2, "end": 23.4, "scene_ids": ["ending"], "asset_id": "voice-main", "source_start": 9.6, "speaker": "narrator", "text": "下次出门前，先看看上下身的比例。", "timing_basis": "estimated"},
+    {"id": "ending-text", "type": "text", "start": 20.2, "end": 24, "scene_ids": ["ending"], "text": "出门前，先看比例", "design": "短总结，留完整尾音后结束"}
+  ],
+  "markers": []
+}

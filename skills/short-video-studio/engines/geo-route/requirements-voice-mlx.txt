@@ -1,0 +1,6 @@
+# Optional local voice worker. Apple Silicon + Python 3.11; model not bundled.
+mlx-audio==0.6.8
+mlx==0.32.5
+praat-parselmouth==0.4.7
+numpy==2.4.6
+soundfile==0.14.0

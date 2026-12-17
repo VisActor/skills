@@ -1,0 +1,21 @@
+<template>
+<style>
+#root{position:absolute;inset:0}
+.end-bg{position:absolute;inset:0;background:#91A36B}
+.end-wrap{position:absolute;inset:220px 72px}
+.end-paper{padding:42px;background:#FFF4CC;border:3px solid #222222}
+.end-title{font:900 68px/1.1 Inter;color:#222222;margin:0 0 30px}
+.end-copy{font:700 27px/1.45 Inter;color:#34382C;margin:0}
+</style>
+<div id="root" data-composition-id="ending" data-width="720" data-height="960">
+  <div class="end-bg"></div>
+  <div id="end-paper-clip" class="clip end-wrap" data-start="0" data-duration="3.5" data-layout-allow-overlap>
+    <div id="end-paper" class="end-paper"><h2 class="end-title">Keep it<br>editable.</h2><p class="end-copy">HTML + CSS + a seekable timeline.<br>Rendered frame by frame.</p></div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#end-paper',{y:40,opacity:0},{y:0,opacity:1,duration:0.3,ease:'power2.out'},0);
+window.__timelines.ending=tl;
+</script>
+</template>

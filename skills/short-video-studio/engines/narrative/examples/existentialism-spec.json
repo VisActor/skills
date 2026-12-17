@@ -1,0 +1,102 @@
+{
+  "mechanism": "philosophy-term",
+  "episodeTag": "一天一个哲学名词 · NO.01",
+  "eraCode": "EXISTENTIALISM · 1945",
+  "term": "存在先于本质",
+  "termForeign": "L'existence précède l'essence",
+  "thinker": "让-保罗·萨特",
+  "thinkerYears": "Jean-Paul Sartre · 1905–1980",
+  "theme": "gold",
+  "bgmBpm": 88,
+  "ttsRate": "+14%",
+  "portraits": {
+    "left": "assets/nietzsche.jpg",
+    "focus": "assets/sartre.jpg",
+    "right": "assets/camus.jpg"
+  },
+  "diagrams": {
+    "proposition": {
+      "leftCn": "存在",
+      "leftEn": "Existence",
+      "relation": "先于 · 决定",
+      "rightCn": "本质",
+      "rightEn": "Essence",
+      "motto": "L'existence précède l'essence"
+    },
+    "contrast": {
+      "leftTitle": "器物 · 剪刀",
+      "leftFormula": "先有图纸 ──▶ 后被制造",
+      "leftTag": "本质先于存在（宿命锁定）",
+      "rightTitle": "人类 · 主体",
+      "rightFormula": "先降生世界 ──▶ 后自我定义",
+      "rightTag": "存在先于本质（绝对自由）"
+    },
+    "constellation": {
+      "nodes": [
+        "抛入世界",
+        "每一次选择",
+        "承担行动",
+        "自我本质（行动总和）"
+      ]
+    }
+  },
+  "nextEpisode": {
+    "no": "NO.02",
+    "term": "荒诞",
+    "en": "THE ABSURD · ALBERT CAMUS"
+  },
+  "lines": [
+    {
+      "spoken": "一天一个哲学名词：存在先于本质。",
+      "html": "一天一个哲学名词<br>今天我们要学的是：<span class='hl'>存在先于本质</span>",
+      "isIntro": true,
+      "sfx": "ding",
+      "pulse": true
+    },
+    {
+      "spoken": "十九世纪末以后，传统哲学对固定本质的信仰开始动摇。",
+      "html": "十九世纪末以后<br>传统对<span class='hl'>固定本质</span>的信仰开始动摇",
+      "diagram": "none"
+    },
+    {
+      "spoken": "萨特提出了他的核心命题：存在先于本质。",
+      "html": "<span class='hl'>萨特</span>提出了他的核心命题：<br><span class='hl'>存在先于本质</span>",
+      "diagram": "proposition",
+      "sfx": "ding",
+      "pulse": true
+    },
+    {
+      "spoken": "一把剪刀在被造出来之前，用途就已经被定义好了。",
+      "html": "一把剪刀在被造出来之前<br><span class='hl'>用途就已经被定义好了</span>",
+      "diagram": "contrast-left",
+      "sfx": "pop"
+    },
+    {
+      "spoken": "但人不一样，人先是被抛入这个世界，",
+      "html": "但人不一样<br>人先是<span class='hl'>被抛入这个世界</span>",
+      "diagram": "contrast-right",
+      "sfx": "pop"
+    },
+    {
+      "spoken": "随后才用每一次选择，亲手雕刻出自己是谁。",
+      "html": "随后才用<span class='hl'>每一次选择</span><br>亲手雕刻出自己是谁",
+      "diagram": "constellation-1",
+      "sfx": "whoosh"
+    },
+    {
+      "spoken": "简单地说，人生没有预设剧本，你就是你行动的总和。",
+      "html": "简单地说，人生<span class='hl'>没有预设剧本</span><br>你就是<span class='hl'>你行动的总和</span>",
+      "diagram": "constellation-2",
+      "sfx": "ding",
+      "pulse": true
+    },
+    {
+      "spoken": "下一期我们讲：荒诞。",
+      "html": "下一期我们讲：<span class='hl'>荒诞</span>",
+      "isOutro": true,
+      "sfx": "ding",
+      "pulse": true
+    }
+  ],
+  "introLead": "今天我们要学的是"
+}

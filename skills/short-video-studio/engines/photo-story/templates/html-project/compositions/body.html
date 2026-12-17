@@ -1,0 +1,25 @@
+<template>
+<style>
+#root{position:absolute;inset:0}
+.body-bg{position:absolute;inset:0;background:#F1CBD6}
+.body-wrap{position:absolute;inset:90px 72px}
+.body-card{height:100%;padding:36px;background:#FFF4CC;border:3px solid #222222}
+.body-heading{font:900 56px/1.1 Inter;color:#222222;margin:0 0 36px}
+.body-photo{height:350px;background:#91A36B;display:flex;align-items:center;justify-content:center;border:10px solid #FFFFFF}
+.body-photo p{font:700 28px/1.4 Inter;color:#172013;text-align:center}
+.body-note{padding:20px;margin-top:28px;background:#F1F58B;font:700 28px/1.35 Inter;color:#222222}
+</style>
+<div id="root" data-composition-id="body" data-width="720" data-height="960">
+  <div class="body-bg"></div>
+  <div id="body-card-clip" class="clip body-wrap" data-start="0" data-duration="3" data-layout-allow-overlap>
+    <div id="body-card" class="body-card"><h2 class="body-heading">A scene has<br>a clear point.</h2><div class="body-photo"><p>Replace this panel<br>with real media.</p></div><div id="body-note" class="body-note">Show the evidence.<br>Then explain the detail.</div></div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#body-card',{x:50,opacity:0},{x:0,opacity:1,duration:0.32,ease:'power2.out'},0);
+tl.fromTo('#body-note',{y:30,opacity:0},{y:0,opacity:1,duration:0.24,ease:'power2.out'},0.75);
+tl.to('#body-card',{opacity:0,duration:0.18},2.8);
+window.__timelines.body=tl;
+</script>
+</template>
