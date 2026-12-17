@@ -9,7 +9,6 @@ Supports two modes:
 2. Procedural Metronome Grid (`bgm_path=None`):
    Generates a pure mathematical frame-locked beat grid.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -46,10 +45,7 @@ def detect_bgm_tempo_and_onsets(bgm_path: Path, fps: int = 30) -> dict:
             stderr=subprocess.DEVNULL,
         )
         with wave.open(tmp.name, "rb") as wf:
-            pcm = (
-                np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float64)
-                / 32768.0
-            )
+            pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float64) / 32768.0
 
     raw_dur = len(pcm) / float(SR)
     hop = SR // fps
@@ -78,13 +74,11 @@ def detect_bgm_tempo_and_onsets(bgm_path: Path, fps: int = 30) -> dict:
     for idx in range(2, n_frames - 2):
         if flux[idx] > flux[idx - 1] and flux[idx] > flux[idx + 1] and flux[idx] >= thresh:
             if not strong_onsets or (idx - strong_onsets[-1]["frame"]) >= max(6, best_lag // 2):
-                strong_onsets.append(
-                    {
-                        "frame": int(idx),
-                        "time": round(idx / float(fps), 4),
-                        "strength": round(float(flux[idx]), 1),
-                    }
-                )
+                strong_onsets.append({
+                    "frame": int(idx),
+                    "time": round(idx / float(fps), 4),
+                    "strength": round(float(flux[idx]), 1),
+                })
 
     return {
         "duration": round(math.floor(raw_dur * fps) / float(fps), 4),
@@ -147,22 +141,13 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
     sfx_cues: list[dict] = []
 
     # Subtle transition SFX cues (Riser + Hit + Whoosh) to reinforce cuts smoothly
-    sfx_cues.append(
-        {"type": "whoosh", "pan": "lr", "beat": s2_start_b, "time": beat_to_time(s2_start_b)}
-    )
-    sfx_cues.append(
-        {"type": "whoosh", "pan": "rl", "beat": s3_start_b, "time": beat_to_time(s3_start_b)}
-    )
-    sfx_cues.append(
-        {
-            "type": "riser",
-            "intensity": "grand",
-            "startBeat": s3_start_b,
-            "endBeat": intro_end_b,
-            "startTime": beat_to_time(s3_start_b),
-            "endTime": beat_to_time(intro_end_b),
-        }
-    )
+    sfx_cues.append({"type": "whoosh", "pan": "lr", "beat": s2_start_b, "time": beat_to_time(s2_start_b)})
+    sfx_cues.append({"type": "whoosh", "pan": "rl", "beat": s3_start_b, "time": beat_to_time(s3_start_b)})
+    sfx_cues.append({
+        "type": "riser", "intensity": "grand",
+        "startBeat": s3_start_b, "endBeat": intro_end_b,
+        "startTime": beat_to_time(s3_start_b), "endTime": beat_to_time(intro_end_b),
+    })
 
     root_cycle = [38, 46, 41, 48, 38, 45]
 
@@ -175,75 +160,34 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
         st_b1 = st_b0 + st_beats
         root_note = root_cycle[idx % len(root_cycle)]
 
-        sfx_cues.append(
-            {
-                "type": "whoosh",
-                "pan": "lr" if idx % 2 == 0 else "rl",
-                "beat": it_b0,
-                "time": beat_to_time(it_b0),
-            }
-        )
-        sfx_cues.append(
-            {
-                "type": "sub_accent",
-                "kind": "whip",
-                "beat": it_b0 + it_beats * 0.5,
-                "time": beat_to_time(it_b0 + it_beats * 0.5),
-            }
-        )
-        sfx_cues.append(
-            {
-                "type": "riser",
-                "intensity": "short",
-                "startBeat": it_b0 + it_beats * 0.5,
-                "endBeat": st_b0,
-                "startTime": beat_to_time(it_b0 + it_beats * 0.5),
-                "endTime": beat_to_time(st_b0),
-            }
-        )
-        sfx_cues.append(
-            {
-                "type": "hit",
-                "intensity": "stage",
-                "beat": st_b0,
-                "time": beat_to_time(st_b0),
-                "note": root_note + 12,
-            }
-        )
-        sfx_cues.append(
-            {
-                "type": "whoosh",
-                "pan": "rl" if idx % 2 == 0 else "lr",
-                "beat": st_b0,
-                "time": beat_to_time(st_b0),
-            }
-        )
+        sfx_cues.append({"type": "whoosh", "pan": "lr" if idx % 2 == 0 else "rl", "beat": it_b0, "time": beat_to_time(it_b0)})
+        sfx_cues.append({"type": "sub_accent", "kind": "whip", "beat": it_b0 + it_beats * 0.5, "time": beat_to_time(it_b0 + it_beats * 0.5)})
+        sfx_cues.append({
+            "type": "riser", "intensity": "short",
+            "startBeat": it_b0 + it_beats * 0.5, "endBeat": st_b0,
+            "startTime": beat_to_time(it_b0 + it_beats * 0.5), "endTime": beat_to_time(st_b0),
+        })
+        sfx_cues.append({"type": "hit", "intensity": "stage", "beat": st_b0, "time": beat_to_time(st_b0), "note": root_note + 12})
+        sfx_cues.append({"type": "whoosh", "pan": "rl" if idx % 2 == 0 else "lr", "beat": st_b0, "time": beat_to_time(st_b0)})
 
         # Transition riser at end of stage
-        sfx_cues.append(
-            {
-                "type": "riser",
-                "intensity": "short",
-                "startBeat": st_b1 - 1.5,
-                "endBeat": st_b1,
-                "startTime": beat_to_time(st_b1 - 1.5),
-                "endTime": beat_to_time(st_b1),
-            }
-        )
+        sfx_cues.append({
+            "type": "riser", "intensity": "short",
+            "startBeat": st_b1 - 1.5, "endBeat": st_b1,
+            "startTime": beat_to_time(st_b1 - 1.5), "endTime": beat_to_time(st_b1),
+        })
 
-        module_grids.append(
-            {
-                "index": idx,
-                "itStartBeat": it_b0,
-                "itEndBeat": st_b0,
-                "stStartBeat": st_b0,
-                "stEndBeat": st_b1,
-                "itStart": beat_to_time(it_b0),
-                "itEnd": beat_to_time(st_b0),
-                "stStart": beat_to_time(st_b0),
-                "stEnd": beat_to_time(st_b1),
-            }
-        )
+        module_grids.append({
+            "index": idx,
+            "itStartBeat": it_b0,
+            "itEndBeat": st_b0,
+            "stStartBeat": st_b0,
+            "stEndBeat": st_b1,
+            "itStart": beat_to_time(it_b0),
+            "itEnd": beat_to_time(st_b0),
+            "stStart": beat_to_time(st_b0),
+            "stEnd": beat_to_time(st_b1),
+        })
         cur_beat = st_b1
 
     # Optional Climax Rapid-Fire Montage (e.g. 52.0s-53.0s "还有更多？" + 53.0s-55.0s 8x0.25s drum-roll flash cards!)
@@ -257,32 +201,16 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
         m_cards_b0 = m_it_b0 + m_it_beats
         m_end_b = m_cards_b0 + len(m_cards) * step_beats
 
-        sfx_cues.append(
-            {"type": "whoosh", "pan": "lr", "beat": m_it_b0, "time": beat_to_time(m_it_b0)}
-        )
-        sfx_cues.append(
-            {
-                "type": "sub_accent",
-                "kind": "whip",
-                "beat": m_it_b0 + m_it_beats * 0.5,
-                "time": beat_to_time(m_it_b0 + m_it_beats * 0.5),
-            }
-        )
-        sfx_cues.append(
-            {
-                "type": "riser",
-                "intensity": "grand",
-                "startBeat": m_it_b0,
-                "endBeat": m_cards_b0,
-                "startTime": beat_to_time(m_it_b0),
-                "endTime": beat_to_time(m_cards_b0),
-            }
-        )
+        sfx_cues.append({"type": "whoosh", "pan": "lr", "beat": m_it_b0, "time": beat_to_time(m_it_b0)})
+        sfx_cues.append({"type": "sub_accent", "kind": "whip", "beat": m_it_b0 + m_it_beats * 0.5, "time": beat_to_time(m_it_b0 + m_it_beats * 0.5)})
+        sfx_cues.append({
+            "type": "riser", "intensity": "grand",
+            "startBeat": m_it_b0, "endBeat": m_cards_b0,
+            "startTime": beat_to_time(m_it_b0), "endTime": beat_to_time(m_cards_b0),
+        })
         for ci in range(len(m_cards)):
             cb = m_cards_b0 + ci * step_beats
-            sfx_cues.append(
-                {"type": "sub_accent", "kind": "pop", "beat": cb, "time": beat_to_time(cb)}
-            )
+            sfx_cues.append({"type": "sub_accent", "kind": "pop", "beat": cb, "time": beat_to_time(cb)})
 
         montage_grid = {
             "itStartBeat": m_it_b0,
@@ -297,7 +225,7 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
         }
         cur_beat = m_end_b
 
-    # Act III — Outro (55.0s -> 57.5s [5 beats] Summary + 57.5s -> 61.0s [7 beats] Hero Lockup @ 120 BPM!)
+    # Act III — Outro: Summary + Hero Brand Lockup
     outro_cfg = spec.get("outro", {})
     out1_beats = float(outro_cfg.get("summaryBeats", 5))
     out2_beats = float(outro_cfg.get("heroBeats", 7))
@@ -310,31 +238,14 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
         if total_beats > max_beats:
             total_beats = max_beats
 
-    sfx_cues.append(
-        {
-            "type": "hit",
-            "intensity": "warm_grand",
-            "beat": outro_start_b,
-            "time": beat_to_time(outro_start_b),
-            "note": 38,
-        }
-    )
-    sfx_cues.append(
-        {"type": "whoosh", "pan": "lr", "beat": outro_start_b, "time": beat_to_time(outro_start_b)}
-    )
-    sfx_cues.append(
-        {
-            "type": "riser",
-            "intensity": "shimmer",
-            "startBeat": max(outro_start_b, outro_mid_b - 2),
-            "endBeat": outro_mid_b,
-            "startTime": beat_to_time(max(outro_start_b, outro_mid_b - 2)),
-            "endTime": beat_to_time(outro_mid_b),
-        }
-    )
-    sfx_cues.append(
-        {"type": "whoosh", "pan": "rl", "beat": outro_mid_b, "time": beat_to_time(outro_mid_b)}
-    )
+    sfx_cues.append({"type": "hit", "intensity": "warm_grand", "beat": outro_start_b, "time": beat_to_time(outro_start_b), "note": 38})
+    sfx_cues.append({"type": "whoosh", "pan": "lr", "beat": outro_start_b, "time": beat_to_time(outro_start_b)})
+    sfx_cues.append({
+        "type": "riser", "intensity": "shimmer",
+        "startBeat": max(outro_start_b, outro_mid_b - 2), "endBeat": outro_mid_b,
+        "startTime": beat_to_time(max(outro_start_b, outro_mid_b - 2)), "endTime": beat_to_time(outro_mid_b),
+    })
+    sfx_cues.append({"type": "whoosh", "pan": "rl", "beat": outro_mid_b, "time": beat_to_time(outro_mid_b)})
 
     int_total_beats = int(round(total_beats))
     beats_table = [
@@ -363,10 +274,7 @@ def generate_beat_grid(spec: dict, bgm_path: Path | None = None) -> dict:
     ]
 
     typewriter_ticks: list[float] = []
-    for span_b0, span_b1 in [
-        (s1_start_b + 0.5, s2_start_b - 0.5),
-        (s2_start_b + 0.5, s3_start_b - 0.5),
-    ]:
+    for span_b0, span_b1 in [(s1_start_b + 0.5, s2_start_b - 0.5), (s2_start_b + 0.5, s3_start_b - 0.5)]:
         tb = span_b0
         step_k = 0
         while tb < span_b1:
@@ -442,17 +350,11 @@ def synthesize_click_track(grid: dict, out_wav: Path) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Analyze reference BGM or generate frame-locked beat_grid.json."
-    )
+    parser = argparse.ArgumentParser(description="Analyze reference BGM or generate frame-locked beat_grid.json.")
     parser.add_argument("--spec", required=True, help="Input promo JSON spec.")
-    parser.add_argument(
-        "--bgm", default="", help="Optional reference BGM audio path to lock beats & drops against."
-    )
+    parser.add_argument("--bgm", default="", help="Optional reference BGM audio path to lock beats & drops against.")
     parser.add_argument("--out", required=True, help="Output beat_grid.json path.")
-    parser.add_argument(
-        "--click-track", default="", help="Optional output metronome click-track WAV path."
-    )
+    parser.add_argument("--click-track", default="", help="Optional output metronome click-track WAV path.")
     args = parser.parse_args()
 
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
@@ -461,9 +363,7 @@ def main() -> None:
     out_path = Path(args.out).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(grid, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(
-        f"Generated beat_grid -> {out_path} (source={grid['bgmSource']}, bpm={grid['bpm']}, duration={grid['duration']}s)"
-    )
+    print(f"Generated beat_grid -> {out_path} (source={grid['bgmSource']}, bpm={grid['bpm']}, duration={grid['duration']}s)")
 
     if args.click_track:
         synthesize_click_track(grid, Path(args.click_track).resolve())

@@ -1,0 +1,15 @@
+Bundled Display Fonts — Open-Source Licenses (SIL OFL 1.1)
+
+1. SmileySans-Oblique.woff2 (得意黑 / Smiley Sans)
+   - Author: atelierAnchor (https://github.com/atelier-anchor/smiley-sans)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+
+2. Syne-ExtraBold.woff2 (Syne)
+   - Author: Bonjour Monde / Google Fonts (https://github.com/google/fonts/tree/main/ofl/syne)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+
+3. SpaceGrotesk-Bold.woff2 (Space Grotesk)
+   - Author: Florian Karsten / Google Fonts (https://github.com/floriankarsten/space-grotesk)
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+
+All three font files are freely redistributable open-source fonts under SIL OFL 1.1.

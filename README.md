@@ -24,7 +24,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | Self-service chart editing with field drag-and-drop and live data exploration |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 3D globe dashboards for regional analysis and linked evidence |
 
-`self-media-note-maker` and `short-video-studio` retain their existing separate license notices ([self-media-note-maker](skills/self-media-note-maker/LICENSE.txt), [short-video-studio](skills/short-video-studio/LICENSE.txt)); font license notices remain for optional user-supplied faces; no font binaries are bundled.
+`self-media-note-maker` and `short-video-studio` retain their existing separate license notices ([self-media-note-maker](skills/self-media-note-maker/LICENSE.txt), [short-video-studio](skills/short-video-studio/LICENSE.txt)); `self-media-note-maker` bundles no font binaries (font license notices remain for optional user-supplied faces); `short-video-studio` bundles 3 SIL OFL 1.1 display `.woff2` fonts (`SmileySans-Oblique`, `Syne-ExtraBold`, `SpaceGrotesk-Bold`) with `FONTS-LICENSES.txt`.
 
 ### Related VisActor Skills
 

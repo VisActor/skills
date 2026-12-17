@@ -1,4 +1,4 @@
-# `product-promo-video` 模板输入契约（`v1.2.0`）
+# `product-promo-video` 模板输入契约（`v1.4.0`）
 
 ## 音频优先双阶段管线
 
@@ -13,8 +13,9 @@
 ```json
 {
   "mechanism": "code-manifesto-showcase",
-  "width": 1280,
-  "height": 720,
+  "aspect": "3:4",
+  "width": 1080,
+  "height": 1440,
   "fps": 30,
   "bpm": 120,
   "lockToFrames": true,
@@ -25,16 +26,16 @@
     "greeting": "Hello, 我是 OpenKit Studio。",
     "line1": "不只是一份提示词列表，而是",
     "line1Accent": "可自进化的视觉技能仓库",
-    "line2Top": "告别黑盒抽卡，告别不可控幻觉。",
-    "line2Main": "每一次专业交付——都由",
-    "line2Highlight": "确定性代码驱动",
+    "line2Top": "告别黑盒抽卡，告别不可控输出",
+    "line2Main": "从动态图表到互动网页，",
+    "line2Highlight": "一句 Prompt 直出真实作品",
     "codeMatrix": [
       "packages/core -> packages/cli -> packages/studio",
       "src/compiler.ts  src/timeline.ts  src/renderer.ts"
     ],
-    "bridgePrefix": "当一句自然语言，唤醒 ",
-    "bridgeHighlight": "30+ 个专业视觉模块",
-    "bridgeSuffix": " ——"
+    "bridgePrefix": "当一句自然语言，唤醒",
+    "bridgeHighlight": "全套视觉与数据引擎",
+    "bridgeSuffix": ""
   },
   "modules": [
     {
@@ -49,7 +50,7 @@
         "accentColor": "#3b82f6"
       },
       "stage": {
-        "stageType": "chart-race | editorial-spread | deck-stage | card-fan | phone-reel | code-architecture"
+        "stageType": "live-media | waterfall | chart-race | editorial-spread | deck-stage | card-fan | phone-reel | code-architecture"
       }
     }
   ],
@@ -83,14 +84,27 @@
 }
 ```
 
-## 六种内置动态舞台（`stage.stageType`）
+## 八种内置动态舞台（`stage.stageType`）与视觉排版规范
 
-1. **`chart-race`**：动态水平渐变排行条 + 平滑趋势折线 + 右下角巨型镂空年份/指标水印 + 浮动 KPI 胶囊。
-2. **`editorial-spread`**：暖白艺术纸 + 黄金分割网格辅助线 + 衬线报头 + 三栏非对称信息图卡片与 SVG 圆环指标。
-3. **`deck-stage`**：3D 透视演示舞台，居中主幻灯片 + 两侧扇形分镜幻灯片展开 + 底部章节进度条。
-4. **`card-fan`**：4 张 `3:4` 卡片扇形弹簧入场（支持传入本地图片 `image` 或使用内置多色视觉排版卡）。
-5. **`phone-reel`**：左侧巨幅 `9:16` 镂空字与技术规格，中央钛金属手机真机框循环快切多张竖屏海报（`posters`），右侧弹簧弹出用户评论气泡（`bubbles`）。
-6. **`code-architecture`**：左侧暗色 IDE 终端高亮展示核心工程文件（如 `AGENTS.md`），右侧发光节点流展示架构闭环与兼容宿主徽章。
+1. **`live-media`（实机录屏 / 网页预览 / 双模式多图画廊，推荐用于真实产品能力秀）**：
+   - 支持单段或 `items[]` 多能力分段轮播，每次能力切换自动轮换 **4 种动效转场**（横切斜推 + 扫光、3D 透视翻转、快门裁切缩放、顶部落拍弹入），并配底部极简 120 BPM 跳动频谱条与章节进度条。
+   - **极简无框标题结构**：使用 `skillName` + `skillEffect` 组成单行主标题（`能力名 · 效果`），内置开源展示字体（`SmileySans-Oblique` 得意黑 / `Syne` / `Space Grotesk`），**去掉冗余副标题、底部标签胶囊与媒体外边框**，画面更干净紧凑。
+   - **单能力实机素材**：支持 `framesDir`（网页/动效逐帧录屏目录 `f_000.jpg..`）、`image`（单张高清图）、`browserBar: true`（交互网页顶栏预览框，可配 `urlLabel`）与 `portrait: true`（竖屏 3:4/9:16 作品居中特写）。
+   - **多图画廊模式（`galleryDir` 或 `gallery[]` + `galleryStyle`，避免密集静态拼图）**：
+     - **`galleryStyle: "concave-ribbon"`**（浅色美术馆风 3 轨曲面流，默认浅米灰点阵背景 `#f4f4f0`）：**3 条舒朗轨道 × 5 张大尺寸高清卡片**，中轨反向漂移、边缘自然放大、相邻行零重复零重叠，适合多类商业图表/UI 作品总览。
+     - **`galleryStyle: "depth-flythrough"`**（深空暗黑 3D 纵深穿透画廊，默认暗黑 `#07090f` + 主题色微光）：精选 **8 张超大高清图板**沿 3D Z 轴（`perspective: 1350px`）由远及近掠过焦点，任意时刻仅聚焦 1 张正中高亮主角图 + 2 张斜对角物理亮度衰减配图（零半透明重影）。
+     - **反重复建议**：若相邻两章均需展示多张静态作品图，建议交替采用 **浅色 `concave-ribbon` → 暗黑 `depth-flythrough`**，既控制单屏图片密度又形成强烈明暗节奏反差。
+2. **`waterfall`（三栏反向滚动瀑布流墙）**：通过 `imagesDir`（图片目录）或 `images[]` 传入多张竖版画报、杂志排版、海报或设计稿，渲染 3 栏错速对向滚动瀑布流与顶部/底部渐隐遮罩，并支持 `skillName` + `skillEffect` 极简主标题。
+3. **`chart-race`**：动态水平渐变排行条 + 平滑趋势折线 + 右下角巨型镂空年份/指标水印 + 浮动 KPI 胶囊。
+4. **`editorial-spread`**：暖白艺术纸 + 黄金分割网格辅助线 + 衬线报头 + 三栏非对称信息图卡片与 SVG 圆环指标。
+5. **`deck-stage`**：3D 透视演示舞台，居中主幻灯片 + 两侧扇形分镜幻灯片展开 + 底部章节进度条。
+6. **`card-fan`**：4 张 `3:4` 卡片扇形弹簧入场（支持传入本地图片 `image` 或使用内置多色视觉排版卡）。
+7. **`phone-reel`**：左侧巨幅 `3:4` / `9:16` 镂空字与技术规格，中央钛金属手机真机框循环快切多张竖屏海报（`posters`），右侧弹簧弹出用户评论气泡（`bubbles`）。
+8. **`code-architecture`**：左侧暗色 IDE 终端高亮展示核心工程文件（如 `AGENTS.md`），右侧发光节点流展示架构闭环与兼容宿主徽章。
+
+### 排版与换行防错守则（`code-manifesto-showcase`）
+- **杜绝孤字换行与拖尾破折号**：引擎已内置 `text-wrap: balance`、开场过场双行语义分行（`bridgePrefix` 与 `bridgeHighlight` 分行居中）与品牌终章单行不换行（`white-space: nowrap`）；写配方时请将 `bridgeSuffix` 留空（`""`），避免在过场句尾出现多余的 `——` 破折号，主标题与品牌名保持精炼。
+- **全量媒体预加载**：所有 `galleryDir`、`imagesDir`、`images[]` 与 `image` 均由引擎自动预加载并同步解码（`decoding="sync"`），杜绝首帧白卡闪烁。
 
 ---
 

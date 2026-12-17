@@ -24,7 +24,7 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [visactor-chart-editor](skills/visactor-chart-editor/SKILL.md) | 自助图表编辑器，支持字段拖拽、图型切换与实时数据探索 |
 | [visactor-map3d-dashboard](skills/visactor-map3d-dashboard/SKILL.md) | 三维地球看板，分析地域差异并联动证据与记录 |
 
-`self-media-note-maker` 与 `short-video-studio` 均保留原有的独立许可声明（[self-media-note-maker](skills/self-media-note-maker/LICENSE.txt)、[short-video-studio](skills/short-video-studio/LICENSE.txt)），保留可选字体的 OFL 声明，运行包不含字体二进制。
+`self-media-note-maker` 与 `short-video-studio` 均保留原有的独立许可声明（[self-media-note-maker](skills/self-media-note-maker/LICENSE.txt)、[short-video-studio](skills/short-video-studio/LICENSE.txt)），`self-media-note-maker` 运行包不含字体二进制；`short-video-studio` 随附 3 个 SIL OFL 1.1 开源展示字体（`SmileySans-Oblique`、`Syne-ExtraBold`、`SpaceGrotesk-Bold`）及 `FONTS-LICENSES.txt` 许可声明。
 
 ### VisActor 相关 Skills
 

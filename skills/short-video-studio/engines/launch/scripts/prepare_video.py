@@ -8,7 +8,6 @@ Execution order:
 3. Mix reference BGM (with subtle cross-cut Whoosh/Riser air polish) or procedural soundtrack into `assets/audio.wav`.
 4. Compile deterministic HTML5 + GSAP project (`index.html`) locked to exact beat coordinates.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -43,9 +42,7 @@ def _resolve_asset(raw_path: str, spec_dir: Path, out_media_dir: Path, idx: int)
     if raw_path.startswith(("http://", "https://", "data:")):
         return raw_path
     p = Path(raw_path)
-    candidates = (
-        [p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]
-    )
+    candidates = [p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]
     for cand in candidates:
         if cand.is_file():
             out_media_dir.mkdir(parents=True, exist_ok=True)
@@ -80,17 +77,11 @@ def _copy_all_media(spec: dict, spec_dir: Path, out_dir: Path) -> dict:
         if raw in seq_cache:
             return seq_cache[raw]
         p = Path(raw)
-        candidates = (
-            [p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]
-        )
+        candidates = [p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]
         src_dir = next((c for c in candidates if c.is_dir()), None)
         if not src_dir:
             return []
-        files = sorted(
-            f
-            for f in src_dir.iterdir()
-            if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
-        )
+        files = sorted(f for f in src_dir.iterdir() if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
         if not files:
             return []
         counter += 1
@@ -110,13 +101,23 @@ def _copy_all_media(spec: dict, spec_dir: Path, out_dir: Path) -> dict:
             st["image"] = _get(st["image"])
         if st.get("framesDir"):
             st["_frames"] = _get_seq(st["framesDir"])
-        if isinstance(st.get("images"), list):
+        if st.get("galleryDir"):
+            st["_gallery"] = _get_seq(st["galleryDir"])
+        elif isinstance(st.get("gallery"), list):
+            st["_gallery"] = [_get(x) for x in st["gallery"] if isinstance(x, str)]
+        if st.get("imagesDir"):
+            st["images"] = _get_seq(st["imagesDir"])
+        elif isinstance(st.get("images"), list):
             st["images"] = [_get(x) for x in st["images"] if isinstance(x, str)]
         for item in st.get("items", []):
             if item.get("image"):
                 item["image"] = _get(item["image"])
             if item.get("framesDir"):
                 item["_frames"] = _get_seq(item["framesDir"])
+            if item.get("galleryDir"):
+                item["_gallery"] = _get_seq(item["galleryDir"])
+            elif isinstance(item.get("gallery"), list):
+                item["_gallery"] = [_get(x) for x in item["gallery"] if isinstance(x, str)]
         for poster in st.get("posters", []):
             if poster.get("image"):
                 poster["image"] = _get(poster["image"])
@@ -132,9 +133,7 @@ def _resolve_bgm_path(bgm_arg: str, spec: dict, spec_dir: Path) -> Path | None:
     if choice in ("opus_showcase", "reference", "default"):
         return DEFAULT_REF_BGM if DEFAULT_REF_BGM.is_file() else None
     p = Path(choice)
-    for cand in (
-        [p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]
-    ):
+    for cand in ([p] if p.is_absolute() else [spec_dir / p, SKILL_ROOT / p, SKILL_ROOT.parents[1] / p]):
         if cand.is_file():
             return cand.resolve()
     return DEFAULT_REF_BGM if DEFAULT_REF_BGM.is_file() else None
@@ -171,12 +170,7 @@ def _timeline_from_beat_grid(grid: dict) -> dict:
 
 def build_html(spec: dict, tl: dict) -> str:
     aspect = str(spec.get("aspect", "3:4")).strip()
-    default_w, default_h = {
-        "3:4": (1080, 1440),
-        "9:16": (1080, 1920),
-        "16:9": (1280, 720),
-        "1:1": (1080, 1080),
-    }.get(aspect, (1080, 1440))
+    default_w, default_h = {"3:4": (1080, 1440), "9:16": (1080, 1920), "16:9": (1280, 720), "1:1": (1080, 1080)}.get(aspect, (1080, 1440))
     width = int(spec.get("width", default_w))
     height = int(spec.get("height", default_h))
     fps = int(tl["fps"])
@@ -192,13 +186,48 @@ def build_html(spec: dict, tl: dict) -> str:
 <meta name="viewport" content="width={width},height={height},initial-scale=1"/>
 <title>{title}</title>
 <style>
+  @font-face {{
+    font-family: "DisplayCN";
+    src: url("assets/fonts/SmileySans-Oblique.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }}
+  @font-face {{
+    font-family: "DisplayEN";
+    src: url("assets/fonts/Syne-ExtraBold.woff2") format("woff2");
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: block;
+  }}
+  @font-face {{
+    font-family: "TechUI";
+    src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+    font-weight: 500 800;
+    font-style: normal;
+    font-display: block;
+  }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: {width}px; height: {height}px; overflow: hidden;
     background: #0b0b0e;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    font-family: "TechUI", "DisplayCN", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
     -webkit-font-smoothing: antialiased;
     user-select: none;
+  }}
+  .display-font {{
+    font-family: "DisplayCN", "DisplayEN", "PingFang SC", sans-serif;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }}
+  .display-en {{
+    font-family: "DisplayEN", "TechUI", sans-serif;
+  }}
+  .tech-grid {{
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }}
   #stage-root {{
     position: relative;
@@ -215,10 +244,10 @@ def build_html(spec: dict, tl: dict) -> str:
     transform-origin: center center;
   }}
   .mono {{
-    font-family: "JetBrains Mono", "SF Mono", "Menlo", "Monaco", monospace;
+    font-family: "TechUI", "JetBrains Mono", "SF Mono", "Menlo", monospace;
   }}
   .serif {{
-    font-family: "Instrument Serif", "New York", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-family: "DisplayCN", "DisplayEN", "PingFang SC", sans-serif;
   }}
   #flash-overlay {{
     position: absolute; inset: 0; pointer-events: none; z-index: 85;
@@ -244,7 +273,8 @@ def build_html(spec: dict, tl: dict) -> str:
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    text-align: center; padding: 0 90px;
+    text-align: center; padding: 0 72px;
+    text-wrap: balance;
   }}
   .cursor-block {{
     display: inline-block;
@@ -281,11 +311,13 @@ def build_html(spec: dict, tl: dict) -> str:
     right: {76 if height > width else 100}px;
   }}
   .it-kicker {{
-    font-size: {46 if height > width else 40}px; font-weight: 800; letter-spacing: -0.01em;
+    font-family: "DisplayCN", "TechUI", sans-serif;
+    font-size: {56 if height > width else 46}px; font-weight: 700; letter-spacing: 0.03em;
     margin-bottom: 18px;
   }}
   .it-headline {{
-    font-size: {108 if height > width else 96}px; font-weight: 900; letter-spacing: -0.025em;
+    font-family: "DisplayCN", "DisplayEN", sans-serif;
+    font-size: {122 if height > width else 104}px; font-weight: 900; letter-spacing: 0.02em;
     line-height: 1.08; display: inline-block; position: relative;
   }}
   .it-underline {{
@@ -309,9 +341,10 @@ def build_html(spec: dict, tl: dict) -> str:
   <div id="act1" class="layer">
     <div id="code-bg" class="mono"></div>
     <div class="center-stack">
-      <div id="a1-top" class="mono" style="font-size:25px;color:#8e8e98;margin-bottom:18px;font-weight:500;"></div>
-      <div id="a1-main" style="font-size:38px;font-weight:700;letter-spacing:-0.01em;color:#f7f7f8;">
-        <span id="a1-typed"></span><span id="a1-accent" style="color:#e07a5f;"></span><span id="a1-cursor" class="cursor-block"></span>
+      <div id="a1-top" class="mono" style="font-size:28px;color:#94a3b8;margin-bottom:24px;font-weight:700;letter-spacing:0.04em;"></div>
+      <div id="a1-main" class="display-font" style="font-size:56px;font-weight:900;letter-spacing:0.02em;color:#f7f7f8;line-height:1.35;">
+        <div id="a1-typed"></div>
+        <div style="margin-top:8px;"><span id="a1-accent" style="color:#e07a5f;"></span><span id="a1-cursor" class="cursor-block"></span></div>
       </div>
     </div>
   </div>
@@ -320,7 +353,7 @@ def build_html(spec: dict, tl: dict) -> str:
   <div id="act1-bridge" class="layer">
     <div id="glyph-field" style="position:absolute;inset:0;"></div>
     <div class="center-stack">
-      <div id="bridge-text" style="font-size:38px;font-weight:700;letter-spacing:-0.015em;color:#1f1f23;"></div>
+      <div id="bridge-text" class="display-font" style="font-size:58px;font-weight:900;letter-spacing:0.02em;color:#18181b;line-height:1.35;"></div>
     </div>
   </div>
 
@@ -348,11 +381,11 @@ def build_html(spec: dict, tl: dict) -> str:
   <div id="act3-outro" class="layer" style="background:#100c09;color:#f7f3ee;">
     <canvas id="bokeh-canvas" width="{width}" height="{height}" style="position:absolute;inset:0;"></canvas>
     <div id="outro-s1" class="center-stack">
-      <div id="out-sum-top" style="font-size:29px;color:#d6cec4;margin-bottom:14px;font-weight:500;"></div>
-      <div id="out-sum-bot" style="font-size:36px;font-weight:700;letter-spacing:-0.01em;"></div>
+      <div id="out-sum-top" class="display-font" style="font-size:38px;color:#d6cec4;margin-bottom:16px;font-weight:700;"></div>
+      <div id="out-sum-bot" class="display-font" style="font-size:54px;font-weight:900;letter-spacing:0.02em;"></div>
     </div>
     <div id="outro-s2" class="center-stack">
-      <div id="out-brand" class="serif" style="font-size:88px;font-style:italic;font-weight:700;letter-spacing:-0.02em;color:#fbf8f3;margin-bottom:14px;text-shadow:0 8px 36px rgba(224,122,95,0.28);"></div>
+      <div id="out-brand" class="display-en" style="font-size:74px;font-weight:900;letter-spacing:-0.025em;color:#fbf8f3;margin-bottom:18px;white-space:nowrap;text-shadow:0 10px 42px rgba(224,122,95,0.42);"></div>
       <div id="out-spec" class="mono" style="font-size:15px;color:#b8ada1;letter-spacing:0.12em;margin-bottom:28px;"></div>
       <div id="out-cta" style="font-size:26px;font-weight:700;color:#e07a5f;margin-bottom:22px;"></div>
       <div id="out-badge" class="mono" style="padding:10px 24px;border-radius:999px;background:rgba(255,248,240,0.07);border:1px solid rgba(224,122,95,0.42);font-size:15px;color:#f5ede4;letter-spacing:0.06em;"></div>
@@ -452,14 +485,16 @@ function easeOutBack(x) {{
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }}
 
+function easeOutExpo(x) {{ x = clamp01(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }}
+
 function applyTransitionCamera(layerEl, beatInShot, totalShotBeats, riserBeats) {{
-  const hitSettle = (1 - easeOutCubic(beatInShot / 0.55)) * 0.032;
+  const hitSettle = (1 - easeOutExpo(beatInShot / 0.55)) * 0.075;
   const riserStart = Math.max(0.5, totalShotBeats - riserBeats);
-  const riserPush = beatInShot > riserStart ? easeInQuad((beatInShot - riserStart) / riserBeats) * 0.038 : 0;
-  const whooshSlideX = (1 - easeOutCubic(beatInShot / 0.4)) * 16;
+  const riserPush = beatInShot > riserStart ? easeInQuad((beatInShot - riserStart) / riserBeats) * 0.055 : 0;
+  const whooshSlideY = (1 - easeOutExpo(beatInShot / 0.45)) * 34;
   const scale = 1.0 + hitSettle + riserPush;
-  layerEl.style.transform = `scale(${{scale.toFixed(4)}}) translateX(${{whooshSlideX.toFixed(1)}}px)`;
-  elFlash.style.opacity = String(((1 - clamp01(beatInShot / 0.35)) * 0.50).toFixed(3));
+  layerEl.style.transform = `scale(${{scale.toFixed(4)}}) translateY(${{whooshSlideY.toFixed(1)}}px)`;
+  elFlash.style.opacity = String(((1 - clamp01(beatInShot / 0.32)) * 0.58).toFixed(3));
 }}
 
 const IT_THEMES = {{
@@ -526,7 +561,7 @@ function renderRapidFlashCard(card, idx, total, beatFrac) {{
       <div class="mono" style="position:absolute;top:36px;right:52px;font-size:14px;color:rgba(255,255,255,0.55);letter-spacing:0.16em;">RAPID FLASH 0${{idx + 1}} / 0${{total}}</div>
       <div style="transform:scale(${{pop.toFixed(4)}});">
         <span class="mono" style="display:inline-block;padding:6px 16px;border-radius:999px;background:${{card.accent || '#e07a5f'}};color:#09090b;font-size:13px;font-weight:900;letter-spacing:0.08em;margin-bottom:18px;">${{card.pkg || 'SKILL'}}</span>
-        <div style="font-size:74px;font-weight:900;letter-spacing:-0.025em;line-height:1.08;margin-bottom:14px;">${{card.title}}</div>
+        <div class="display-font" style="font-size:96px;font-weight:900;letter-spacing:0.02em;line-height:1.08;margin-bottom:14px;">${{card.title}}</div>
         <div style="font-size:24px;color:rgba(255,255,255,0.78);font-weight:600;">${{card.sub || ''}}</div>
       </div>
     </div>`;
@@ -547,46 +582,51 @@ function renderStage(mod, modIdx, beatInStage, totalStageBeats) {{
     const dark = st.dark === true;
     const bg = st.bg || (dark ? "#0d0e12" : "#f4f0e8");
     const ink = dark ? "#f8fafc" : "#18181b";
-    const subInk = dark ? "#94a3b8" : "#57534e";
     const accent = st.accent || "#b45309";
     const cKey = `wf-${{modIdx}}`;
+    const minimal = st.minimal !== false && !st.sub && !(st.pills && st.pills.length);
+    const skillName = st.skillName || "";
+    const skillEffect = st.skillEffect || st.title || "多场景杂志风画报瀑布流";
     if (_stageCacheKey !== cKey) {{
       _stageCacheKey = cKey;
       const cols = [[], [], []];
       imgs.forEach((src, i) => cols[i % 3].push(src));
-      // Duplicate column items slightly so long smooth scroll never runs out of tiles
       const buildCol = (arr, ci) => {{
         const list = arr.length ? arr.concat(arr.slice(0, Math.min(3, arr.length))) : [];
         return `<div id="wf-col-${{ci}}" style="display:flex;flex-direction:column;gap:16px;will-change:transform;">` +
-          list.map(s => `<div style="border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(24,20,14,0.14);border:1.5px solid rgba(24,24,27,0.08);"><img src="${{s}}" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;"/></div>`).join("") +
+          list.map(s => `<div style="border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 32px rgba(24,20,14,0.16);border:1.5px solid rgba(24,24,27,0.08);"><img src="${{s}}" decoding="sync" loading="eager" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block;"/></div>`).join("") +
           `</div>`;
       }};
-      const pills = st.pills || [];
-      const pillsHtml = pills.length ? `<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:12;">${{pills.map(p => `<span class="mono" style="padding:10px 20px;border-radius:999px;background:${{dark ? 'rgba(13,14,18,0.86)' : 'rgba(255,255,255,0.92)'}};border:1.5px solid ${{accent}};font-size:18px;font-weight:800;color:${{ink}};box-shadow:0 8px 20px rgba(0,0,0,0.08);">${{p}}</span>`).join("")}}</div>` : "";
+      const titleHtml = skillName
+        ? `<h2 class="display-font" style="font-size:${{IS_PORTRAIT ? 60 : 40}}px;font-weight:900;margin-top:8px;line-height:1.1;"><span style="color:${{accent}};">${{skillName}}</span><span style="opacity:0.35;margin:0 12px;">·</span><span>${{skillEffect}}</span></h2>`
+        : `<h2 class="display-font" style="font-size:${{IS_PORTRAIT ? 60 : 40}}px;font-weight:900;margin-top:8px;line-height:1.1;">${{skillEffect}}</h2>`;
       elStage.innerHTML = `
-        <div style="position:absolute;inset:0;background:${{bg}};color:${{ink}};padding:${{IS_PORTRAIT ? '86px 40px 56px' : '34px 52px'}};display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
-          <div style="position:relative;z-index:12;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 10px 18px;">
-            <div>
-              <span class="stg-badge" style="background:${{accent}};color:#fff;">${{st.badge || 'EDITORIAL WATERFALL'}}</span>
-              <h2 class="serif" style="font-size:${{IS_PORTRAIT ? 48 : 34}}px;font-weight:900;margin-top:10px;letter-spacing:-0.02em;line-height:1.12;">${{st.title || '多场景杂志风画报瀑布流'}}</h2>
-              ${{st.sub ? `<div style="font-size:${{IS_PORTRAIT ? 21 : 15}}px;color:${{subInk}};margin-top:6px;font-weight:600;">${{st.sub}}</div>` : ''}}
+        <div style="position:absolute;inset:0;background:${{bg}};color:${{ink}};padding:${{IS_PORTRAIT ? '66px 32px 40px' : '28px 48px'}};display:flex;flex-direction:column;gap:22px;overflow:hidden;">
+          <div style="position:relative;z-index:12;padding:0 8px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="stg-badge display-en" style="background:${{accent}};color:#fff;font-size:14px;padding:6px 14px;border-radius:6px;">${{st.badge || 'EDITORIAL WATERFALL'}}</span>
+              <div style="flex:1;height:2px;background:linear-gradient(90deg,${{accent}},transparent);opacity:0.45;"></div>
             </div>
-            <div class="mono" style="padding:9px 20px;border-radius:999px;border:1.5px solid ${{accent}};color:${{accent}};font-size:19px;font-weight:900;flex-shrink:0;">${{imgs.length}} PAGES</div>
+            ${{titleHtml}}
           </div>
-          <div style="position:relative;flex:1;overflow:hidden;border-radius:20px;margin-bottom:18px;">
+          <div id="wf-wrap" style="position:relative;flex:1;overflow:hidden;border-radius:24px;box-shadow:0 24px 60px rgba(24,20,14,0.14);">
             <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;padding:8px 4px;">
               ${{buildCol(cols[0], 0)}}
               ${{buildCol(cols[1], 1)}}
               ${{buildCol(cols[2], 2)}}
             </div>
-            <div style="position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,${{bg}},transparent);pointer-events:none;z-index:6;"></div>
-            <div style="position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(0deg,${{bg}},transparent);pointer-events:none;z-index:6;"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:56px;background:linear-gradient(180deg,${{bg}},transparent);pointer-events:none;z-index:6;"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(0deg,${{bg}},transparent);pointer-events:none;z-index:6;"></div>
           </div>
-          ${{pillsHtml}}
         </div>`;
       _needsImgDecode = true;
     }}
-    const travel = IS_PORTRAIT ? 980 : 480;
+    const wfIn = easeOutExpo(beatInStage / 0.65);
+    const wrap = document.getElementById("wf-wrap");
+    if (wrap) {{
+      wrap.style.transform = `scale(${{(0.93 + 0.07 * wfIn).toFixed(4)}}) translateY(${{((1 - wfIn) * 44).toFixed(1)}}px)`;
+    }}
+    const travel = IS_PORTRAIT ? 1040 : 480;
     const c0 = document.getElementById("wf-col-0");
     const c1 = document.getElementById("wf-col-1");
     const c2 = document.getElementById("wf-col-2");
@@ -600,59 +640,149 @@ function renderStage(mod, modIdx, beatInStage, totalStageBeats) {{
     const items = st.items || [st];
     const perItem = totalStageBeats / Math.max(1, items.length);
     const itIdx = Math.min(items.length - 1, Math.floor(Math.max(0, beatInStage) / perItem));
-    const segNorm = clamp01((Math.max(0, beatInStage) - itIdx * perItem) / perItem);
+    const segLocalBeats = Math.max(0, beatInStage - itIdx * perItem);
+    const segNorm = clamp01(segLocalBeats / perItem);
     const cur = items[itIdx] || {{}};
     const frames = cur._frames || [];
     const src = frames.length ? frames[Math.min(frames.length - 1, Math.floor(segNorm * frames.length))] : (cur.image || "");
     const cKey = `lm-${{modIdx}}-${{itIdx}}`;
-    const pop = 1.0 + beatPulse * 0.014;
+    const accent = cur.accent || st.accent || "#38bdf8";
+
+    // Distinct per-skill entry transition (0..0.62 beats = ~0.31s crisp kinetic reveal!)
+    const trP = easeOutExpo(segLocalBeats / 0.62);
+    const trBack = easeOutBack(segLocalBeats / 0.68);
+    const trKind = (modIdx * 3 + itIdx) % 4;
+
+    // Trigger kinetic flash on EVERY internal skill switch too!
+    if (itIdx > 0 && segLocalBeats < 0.30) {{
+      elFlash.style.opacity = String(((1 - clamp01(segLocalBeats / 0.30)) * 0.52).toFixed(3));
+    }}
 
     if (_stageCacheKey !== cKey) {{
       _stageCacheKey = cKey;
-      const dark = st.dark !== false;
-      const bg = st.bg || (dark ? "radial-gradient(circle at 50% 18%, #162038 0%, #090b10 72%)" : "linear-gradient(180deg,#f5f2eb 0%,#e9e4d9 100%)");
-      const ink = dark ? "#f8fafc" : "#18181b";
-      const subInk = dark ? "#94a3b8" : "#52525b";
-      const accent = cur.accent || st.accent || "#38bdf8";
+      const gallery = cur._gallery || [];
+      const isGallery = gallery.length > 0;
+      const galStyle = cur.galleryStyle || st.galleryStyle || "concave-ribbon";
+      const dark = isGallery
+        ? (cur.dark !== undefined ? cur.dark : (galStyle === "depth-flythrough"))
+        : (cur.dark !== undefined ? cur.dark : st.dark !== false);
+      const bg = cur.bg || st.bg || (dark
+        ? `radial-gradient(circle at 50% 48%, ${{accent}}2b 0%, #101524 46%, #07090f 100%)`
+        : "#f4f4f0");
+      const ink = dark ? "#f8fafc" : "#141418";
       const isBrowser = !!cur.browserBar || !!st.browserBar;
       const isPortraitCard = !!cur.portrait || !!st.portrait;
+      const wmText = cur.watermark || st.watermark || mod.intertitle?.watermark || "SHOWCASE";
+      const skillName = cur.skillName || st.skillName || "";
+      const skillEffect = cur.skillEffect || cur.title || st.title || "";
+
       let mediaBlock = "";
-      if (isBrowser) {{
+      if (isGallery && galStyle === "depth-flythrough") {{
+        // 3D Z-Axis Depth Fly-Through Gallery: 8 hero plates emerging from deep Z into foreground spotlight!
+        const picks = gallery.slice(0, Math.min(8, gallery.length));
+        const cw = IS_PORTRAIT ? 620 : 470;
+        const ch = IS_PORTRAIT ? 392 : 298;
+        const cardsHtml = picks.map((imgSrc, pi) =>
+          `<div class="fly-card" data-i="${{pi}}" data-n="${{picks.length}}" style="position:absolute;left:50%;top:50%;width:${{cw}}px;height:${{ch}}px;margin-left:${{-cw/2}}px;margin-top:${{-ch/2}}px;border-radius:18px;overflow:hidden;background:#ffffff;border:1.5px solid ${{accent}}66;box-shadow:0 38px 96px rgba(0,0,0,0.75), 0 0 46px ${{accent}}36;will-change:transform,opacity;"><img src="${{imgSrc}}" decoding="sync" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>`
+        ).join("");
         mediaBlock = `
-          <div id="lm-box" style="border-radius:22px;overflow:hidden;border:2.5px solid ${{accent}};background:#ffffff;box-shadow:0 36px 90px rgba(0,0,0,0.52);">
-            <div style="background:#1b1d24;padding:13px 20px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,0.1);">
+          <div id="lm-box" style="position:relative;margin:0 -32px;height:${{IS_PORTRAIT ? 1020 : 520}}px;overflow:hidden;perspective:1350px;transform-style:preserve-3d;">
+            <div id="fly-field" style="position:absolute;inset:0;transform-style:preserve-3d;">
+              ${{cardsHtml}}
+            </div>
+          </div>`;
+      }} else if (isGallery) {{
+        // Refined Lieflat-inspired 3-Track Airy Concave Cylindrical Ribbon (fewer, much larger, zero-overlap cards!)
+        const nRows = 3;
+        const perRow = 5;
+        let cardsHtml = "";
+        for (let r = 0; r < nRows; r++) {{
+          for (let j = 0; j < perRow; j++) {{
+            const imgSrc = gallery[(r * perRow + j) % gallery.length];
+            const cw = IS_PORTRAIT ? 342 : 276;
+            const ch = IS_PORTRAIT ? 216 : 174;
+            cardsHtml += `<div class="rib-card" data-r="${{r - 1}}" data-j="${{j}}" data-n="${{perRow}}" style="position:absolute;left:0;top:0;width:${{cw}}px;height:${{ch}}px;margin-left:${{-cw/2}}px;margin-top:${{-ch/2}}px;border-radius:14px;overflow:hidden;background:#ffffff;border:1px solid ${{dark ? 'rgba(255,255,255,0.12)' : 'rgba(20,24,32,0.09)'}};box-shadow:${{dark ? '0 22px 54px rgba(0,0,0,0.58)' : '0 20px 46px -14px rgba(24,30,42,0.22)'}};will-change:transform;"><img src="${{imgSrc}}" decoding="sync" loading="eager" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>`;
+          }}
+        }}
+        const maskBg = dark ? "#07090f" : bg;
+        mediaBlock = `
+          <div id="lm-box" style="position:relative;margin:0 -32px;height:${{IS_PORTRAIT ? 1020 : 520}}px;overflow:hidden;">
+            <div id="rib-field" style="position:absolute;inset:0;">
+              ${{cardsHtml}}
+            </div>
+            <div style="position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(180deg,${{maskBg}},transparent);pointer-events:none;z-index:200;"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(0deg,${{maskBg}},transparent);pointer-events:none;z-index:200;"></div>
+          </div>`;
+      }} else if (isBrowser) {{
+        mediaBlock = `
+          <div id="lm-box" style="position:relative;border-radius:22px;overflow:hidden;background:#ffffff;box-shadow:0 40px 100px rgba(0,0,0,0.68);">
+            <div style="background:#151821;padding:13px 22px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
               <span style="width:13px;height:13px;border-radius:50%;background:#ff5f56;"></span>
               <span style="width:13px;height:13px;border-radius:50%;background:#ffbd2e;"></span>
               <span style="width:13px;height:13px;border-radius:50%;background:#27c93f;"></span>
               <span class="mono" style="margin-left:12px;font-size:17px;color:#94a3b8;">${{cur.urlLabel || st.urlLabel || 'preview.html · Interactive Web Preview'}}</span>
             </div>
-            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:auto;max-height:${{IS_PORTRAIT ? 740 : 440}}px;object-fit:contain;background:#ffffff;display:block;"/>
+            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:auto;max-height:${{IS_PORTRAIT ? 860 : 470}}px;object-fit:contain;background:#ffffff;display:block;"/>
+            <div id="lm-sweep" style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.38) 50%,transparent 70%);pointer-events:none;opacity:0;"></div>
           </div>`;
       }} else if (isPortraitCard) {{
         mediaBlock = `
-          <div id="lm-box" style="width:${{IS_PORTRAIT ? 690 : 380}}px;margin:0 auto;border-radius:24px;overflow:hidden;border:2.5px solid ${{accent}};background:#0e0e11;box-shadow:0 36px 90px rgba(0,0,0,0.45);">
-            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:${{IS_PORTRAIT ? 880 : 490}}px;object-fit:contain;background:#0e0e11;display:block;"/>
+          <div id="lm-box" style="position:relative;width:${{IS_PORTRAIT ? 770 : 410}}px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 44px 110px rgba(0,0,0,0.72), 0 0 70px ${{accent}}2e;">
+            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:auto;max-height:${{IS_PORTRAIT ? 1020 : 510}}px;object-fit:contain;display:block;"/>
+            <div id="lm-sweep" style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.34) 50%,transparent 70%);pointer-events:none;opacity:0;"></div>
           </div>`;
       }} else {{
         mediaBlock = `
-          <div id="lm-box" style="border-radius:24px;overflow:hidden;border:2.5px solid ${{accent}};background:${{cur.canvasBg || '#0d1118'}};box-shadow:0 36px 90px rgba(0,0,0,0.52);">
-            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:${{IS_PORTRAIT ? 720 : 460}}px;object-fit:contain;background:${{cur.canvasBg || '#0d1118'}};display:block;"/>
+          <div id="lm-box" style="position:relative;border-radius:24px;overflow:hidden;box-shadow:0 44px 110px rgba(0,0,0,0.72), 0 0 70px ${{accent}}28;">
+            <img id="lm-img" class="lm-img" src="${{src}}" style="width:100%;height:auto;max-height:${{IS_PORTRAIT ? 920 : 500}}px;object-fit:contain;display:block;"/>
+            <div id="lm-sweep" style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.34) 50%,transparent 70%);pointer-events:none;opacity:0;"></div>
           </div>`;
       }}
-      const pills = cur.pills || st.pills || [];
-      const pillsHtml = pills.length ? `<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">${{pills.map(p => `<span class="mono" style="padding:11px 22px;border-radius:12px;background:${{dark ? 'rgba(255,255,255,0.08)' : 'rgba(24,24,27,0.08)'}};border:1.5px solid ${{accent}};font-size:19px;font-weight:800;color:${{ink}};">${{p}}</span>`).join("")}}</div>` : "";
+
+      const titleHtml = skillName
+        ? `<h2 id="lm-title" class="display-font" style="font-size:${{IS_PORTRAIT ? 60 : 38}}px;font-weight:900;margin-top:14px;line-height:1.12;text-shadow:${{dark ? '0 8px 32px rgba(0,0,0,0.55)' : 'none'}};"><span style="color:${{accent}};">${{skillName}}</span><span style="color:${{dark ? 'rgba(255,255,255,0.35)' : 'rgba(20,20,24,0.28)'}};margin:0 12px;">·</span><span style="color:${{ink}};">${{skillEffect}}</span></h2>`
+        : `<h2 id="lm-title" class="display-font" style="font-size:${{IS_PORTRAIT ? 58 : 38}}px;font-weight:900;margin-top:14px;line-height:1.12;text-shadow:${{dark ? '0 8px 32px rgba(0,0,0,0.55)' : 'none'}};">${{skillEffect}}</h2>`;
+
+      // Minimalist kinetic beat EQ bars + glowing chapter progress line at bottom (fills visual balance cleanly with zero text clutter!)
+      const eqBars = Array.from({{length: 28}}, (_, bi) =>
+        `<div class="eq-b" data-i="${{bi}}" style="width:5px;height:14px;border-radius:99px;background:${{accent}};opacity:0.75;transform-origin:bottom center;"></div>`
+      ).join("");
+
+      const totalMods = (SPEC.modules || []).length || 8;
+      const segDots = Array.from({{length: totalMods}}, (_, di) =>
+        `<div style="flex:1;height:4px;border-radius:99px;background:${{di <= modIdx ? accent : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,20,24,0.12)')}};opacity:${{di === modIdx ? 1 : (di < modIdx ? 0.55 : 0.45)}};box-shadow:${{di === modIdx ? `0 0 12px ${{accent}}` : 'none'}};"></div>`
+      ).join("");
+
+      const gridColor = dark ? "rgba(255,255,255,0.03)" : "rgba(20,24,32,0.035)";
+      const bgStyle = dark
+        ? `background-color:#07090f;background-image:${{bg}}, linear-gradient(${{gridColor}} 1px, transparent 1px), linear-gradient(90deg, ${{gridColor}} 1px, transparent 1px);background-size:100% 100%, 48px 48px, 48px 48px;`
+        : `background-color:${{bg}};background-image:radial-gradient(rgba(140,145,135,0.24) 1px, transparent 1px);background-size:12px 12px;`;
+
       elStage.innerHTML = `
-        <div style="position:absolute;inset:0;background:${{bg}};color:${{ink}};padding:${{IS_PORTRAIT ? '104px 44px 72px' : '40px 64px'}};display:flex;flex-direction:column;justify-content:space-between;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;">
-            <div>
-              <span class="stg-badge" style="background:${{accent}};color:#090b10;">${{st.badge || 'LIVE DEMO'}}</span>
-              <h2 style="font-size:${{IS_PORTRAIT ? 46 : 32}}px;font-weight:900;margin-top:12px;letter-spacing:-0.02em;line-height:1.15;">${{cur.title || st.title || ''}}</h2>
-              ${{(cur.sub || st.sub) ? `<div style="font-size:${{IS_PORTRAIT ? 22 : 15}}px;color:${{subInk}};margin-top:6px;font-weight:600;">${{cur.sub || st.sub}}</div>` : ''}}
+        <div style="position:absolute;inset:0;${{bgStyle}}color:${{ink}};padding:${{IS_PORTRAIT ? '66px 32px 40px' : '32px 56px'}};display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
+          ${{isGallery ? '' : `<div id="lm-wm" class="display-en" style="position:absolute;left:-20px;bottom:78px;font-size:${{IS_PORTRAIT ? 210 : 150}}px;font-weight:900;color:transparent;-webkit-text-stroke:2px ${{accent}}26;line-height:0.9;white-space:nowrap;pointer-events:none;letter-spacing:-0.02em;z-index:1;">${{wmText}}</div>`}}
+          ${{dark ? `<div style="position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,${{accent}}2e 0%,transparent 70%);left:50%;top:52%;transform:translate(-50%,-50%);filter:blur(28px);pointer-events:none;z-index:1;"></div>` : ''}}
+
+          <div id="lm-head" style="position:relative;z-index:8;padding:0 10px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="stg-badge display-en" style="background:${{accent}};color:${{dark ? '#07090f' : '#ffffff'}};font-size:14px;font-weight:900;padding:6px 14px;border-radius:6px;letter-spacing:0.1em;">${{st.badge || 'CAPABILITY'}}</span>
+              <div id="lm-rule" style="flex:1;height:2px;background:linear-gradient(90deg,${{accent}},transparent);transform-origin:left center;"></div>
             </div>
-            <div class="mono" style="padding:9px 20px;border-radius:999px;border:1.5px solid ${{accent}};color:${{accent}};font-size:20px;font-weight:900;flex-shrink:0;">${{cur.pill || (`0${{itIdx + 1}} / 0${{items.length}}`)}}</div>
+            ${{titleHtml}}
           </div>
-          ${{mediaBlock}}
-          ${{pillsHtml}}
+
+          <div style="position:relative;z-index:6;flex:1;display:flex;flex-direction:column;justify-content:center;padding:${{isGallery ? '0' : '12px 0'}};">
+            ${{mediaBlock}}
+          </div>
+
+          <div style="position:relative;z-index:8;display:flex;flex-direction:column;gap:14px;padding:0 10px;">
+            <div style="display:flex;align-items:flex-end;justify-content:center;gap:10px;height:28px;">
+              ${{eqBars}}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              ${{segDots}}
+            </div>
+          </div>
         </div>`;
       _lastImgSrc = src;
       _needsImgDecode = true;
@@ -664,8 +794,159 @@ function renderStage(mod, modIdx, beatInStage, totalStageBeats) {{
         _needsImgDecode = true;
       }}
     }}
+
+    // Animate kinetic entry transition + 120 BPM breathing on media box!
     const box = document.getElementById("lm-box");
-    if (box) box.style.transform = `scale(${{pop.toFixed(4)}})`;
+    const pop = 1.0 + beatPulse * 0.015;
+    if (box) {{
+      if (segLocalBeats < 0.72) {{
+        if (trKind === 0) {{
+          const tx = (1 - trP) * 180;
+          const sk = (1 - trP) * -7;
+          const sc = (0.91 + 0.09 * trP) * pop;
+          box.style.transform = `translateX(${{tx.toFixed(1)}}px) skewX(${{sk.toFixed(2)}}deg) scale(${{sc.toFixed(4)}})`;
+          box.style.clipPath = "none";
+          box.style.opacity = String(clamp01(trP * 1.6).toFixed(3));
+        }} else if (trKind === 1) {{
+          const ry = (1 - trP) * 26;
+          const rx = (1 - trP) * -8;
+          const ty = (1 - trP) * 65;
+          const sc = (0.87 + 0.13 * trBack) * pop;
+          box.style.transform = `perspective(1400px) rotateY(${{ry.toFixed(2)}}deg) rotateX(${{rx.toFixed(2)}}deg) translateY(${{ty.toFixed(1)}}px) scale(${{sc.toFixed(4)}})`;
+          box.style.clipPath = "none";
+          box.style.opacity = String(clamp01(trP * 1.7).toFixed(3));
+        }} else if (trKind === 2) {{
+          const iy = ((1 - trP) * 18).toFixed(1);
+          const ix = ((1 - trP) * 8).toFixed(1);
+          const sc = (1.13 - 0.13 * trP) * pop;
+          box.style.transform = `scale(${{sc.toFixed(4)}})`;
+          box.style.clipPath = `inset(${{iy}}% ${{ix}}% ${{iy}}% ${{ix}}% round 28px)`;
+          box.style.opacity = String(clamp01(trP * 2.0).toFixed(3));
+        }} else {{
+          const ty = (1 - trBack) * -105;
+          const sc = (0.90 + 0.10 * trBack) * pop;
+          const ib = ((1 - trP) * 40).toFixed(1);
+          box.style.transform = `translateY(${{ty.toFixed(1)}}px) scale(${{sc.toFixed(4)}})`;
+          box.style.clipPath = `inset(0% 0% ${{ib}}% 0% round 28px)`;
+          box.style.opacity = String(clamp01(trP * 1.8).toFixed(3));
+        }}
+      }} else {{
+        const floatY = Math.sin(beatInStage * Math.PI * 0.5) * 4;
+        box.style.transform = `translateY(${{floatY.toFixed(1)}}px) scale(${{pop.toFixed(4)}})`;
+        box.style.clipPath = "none";
+        box.style.opacity = "1";
+      }}
+    }}
+    // Diagonal specular light-sweep across the media card on every skill switch!
+    const sweep = document.getElementById("lm-sweep");
+    if (sweep) {{
+      if (segLocalBeats < 0.75) {{
+        const sp = clamp01(segLocalBeats / 0.75);
+        sweep.style.opacity = String((Math.sin(sp * Math.PI) * 0.72).toFixed(3));
+        sweep.style.transform = `translateX(${{(-110 + sp * 220).toFixed(1)}}%)`;
+      }} else {{
+        sweep.style.opacity = "0";
+      }}
+    }}
+    // Kinetic header slide-in + accent rule wipe!
+    const head = document.getElementById("lm-head");
+    const rule = document.getElementById("lm-rule");
+    if (head) {{
+      const hp = easeOutExpo(segLocalBeats / 0.52);
+      head.style.transform = `translateY(${{((1 - hp) * 28).toFixed(1)}}px)`;
+      head.style.opacity = String(clamp01(hp * 1.6).toFixed(3));
+    }}
+    if (rule) {{
+      rule.style.transform = `scaleX(${{easeOutExpo(segLocalBeats / 0.65).toFixed(3)}})`;
+    }}
+    // Parallax drift on ghost watermark!
+    const wm = document.getElementById("lm-wm");
+    if (wm) {{
+      wm.style.transform = `translateX(${{(-segNorm * 90).toFixed(1)}}px)`;
+    }}
+    // Animate Gallery Modes: either 3D Z-Depth Fly-Through OR Airy 3-Track Concave Ribbon!
+    if ((cur._gallery || []).length) {{
+      const flyField = document.getElementById("fly-field");
+      if (flyField) {{
+        const cards = flyField.querySelectorAll(".fly-card");
+        const n = cards.length;
+        // Wide staggered diagonal orbits: flanking cards peek cleanly from opposite corners while hero sits dead-center!
+        const laneX = [-295, 295, -275, 285, -305, 280, -270, 290];
+        const laneY = [-315, 295, -285, 310, -300, 285, -310, 300];
+        const laneRot = [-7.5, 7.0, 6.0, -6.5, -6.0, 6.5, 5.5, -6.0];
+        const headPos = segNorm * (n - 1.8) + 0.85;
+        for (let ci = 0; ci < n; ci++) {{
+          const el = cards[ci];
+          // d = 0 dead-center foreground hero spotlight; d < 0 upcoming in 3D depth; d > 0 exiting briskly past corner
+          const d = headPos - ci;
+          if (d < -2.35 || d > 0.92) {{
+            el.style.opacity = "0";
+            el.style.transform = "translate3d(0,0,-1400px) scale(0.2)";
+            continue;
+          }}
+          const z = d <= 0 ? (95 + d * 410) : (95 + d * 590);
+          // Smooth curve: approaches dead center cleanly when |d| < 0.25, fans outward to distinct diagonal corners when further
+          const spread = Math.pow(Math.min(1.6, Math.abs(d)), 0.88) * 1.05;
+          const dir = d >= 0 ? 1.72 : 0.94;
+          const x = laneX[ci % laneX.length] * spread * dir;
+          const y = laneY[ci % laneY.length] * spread * dir;
+          const rz = laneRot[ci % laneRot.length] * spread * (d >= 0 ? 1.2 : -0.65);
+          const ry = -x * 0.036;
+          // Studio-lit depth: recessed cards stay OPAQUE (no double-exposure bleed!) & dim naturally via brightness; exiting card clears swiftly!
+          const alpha = d <= -1.75
+            ? clamp01((d + 2.35) / 0.60)
+            : (d <= 0.14 ? 1.0 : clamp01(1.0 - Math.pow((d - 0.14) / 0.44, 1.45)));
+          const bright = d <= 0
+            ? Math.max(0.38, 1.0 + d * 0.34)
+            : 1.0;
+          const spotBoost = Math.exp(-d * d * 2.6) * 0.09;
+          const sc = 1.0 + spotBoost;
+          el.style.transform = `translate3d(${{x.toFixed(1)}}px, ${{y.toFixed(1)}}px, ${{z.toFixed(1)}}px) rotateY(${{ry.toFixed(2)}}deg) rotateZ(${{rz.toFixed(2)}}deg) scale(${{sc.toFixed(3)}})`;
+          el.style.opacity = alpha.toFixed(3);
+          el.style.filter = `brightness(${{bright.toFixed(3)}})`;
+          el.style.zIndex = String(Math.round(500 + z));
+        }}
+      }}
+      const field = document.getElementById("rib-field");
+      if (field) {{
+        const fw = field.clientWidth || W;
+        const fh = field.clientHeight || (IS_PORTRAIT ? 1020 : 520);
+        const cx = fw * 0.5;
+        const cy = fh * 0.5;
+        const cards = field.querySelectorAll(".rib-card");
+        for (let ci = 0; ci < cards.length; ci++) {{
+          const el = cards[ci];
+          const r = parseFloat(el.dataset.r);      // -1, 0, +1 (airy collision-free 3 tracks!)
+          const j = parseFloat(el.dataset.j);      // 0..4
+          const n = parseFloat(el.dataset.n);
+          const speed = (r === 0) ? 0.50 : 0.38;
+          const dir = (r === 0) ? -1 : 1;
+          const phaseOffset = r * 0.28;
+          let frac = ((j / n) + dir * segNorm * speed + phaseOffset) % 1.0;
+          if (frac < 0) frac += 1.0;
+          const u = (frac - 0.5) * 2.65; // -1.325 .. +1.325
+          const au = Math.abs(u);
+          // Collision-free 3-track concave cylindrical curve: crisp center cards with clean breathing gap, big dramatic edges!
+          const scale = 0.71 + 0.50 * (u * u);
+          const x = cx + Math.sign(u) * (au * 0.76 + Math.pow(au, 2.0) * 0.54) * (fw * 0.65);
+          const yStep = IS_PORTRAIT ? 268 : 138;
+          const yFlare = IS_PORTRAIT ? 128 : 68;
+          const y = cy + r * (yStep + yFlare * u * u);
+          const rotZ = r * u * 2.8;
+          const zIdx = Math.round(scale * 100);
+          const alpha = clamp01(1.38 - au * 0.28);
+          el.style.transform = `translate3d(${{x.toFixed(1)}}px, ${{y.toFixed(1)}}px, 0) scale(${{scale.toFixed(3)}}) rotate(${{rotZ.toFixed(2)}}deg)`;
+          el.style.zIndex = String(zIdx);
+          el.style.opacity = alpha.toFixed(3);
+        }}
+      }}
+    }}
+    // Animate bottom minimalist 120 BPM beat equalizer bars!
+    const bars = elStage.querySelectorAll(".eq-b");
+    for (let bi = 0; bi < bars.length; bi++) {{
+      const wave = 0.28 + 0.72 * Math.abs(Math.sin(beatInStage * 3.14159 + bi * 0.42)) * (0.55 + beatPulse * 0.75);
+      bars[bi].style.transform = `scaleY(${{Math.min(1.9, wave * 1.65).toFixed(2)}})`;
+    }}
     return;
   }}
   _stageCacheKey = "";
@@ -1060,7 +1341,7 @@ window.__seek = function(t) {{
       const rot = (idx % 2 === 0 ? 1 : -1) * (8 + p * 22);
       node.style.transform = `translate(${{x.toFixed(1)}}px, ${{y.toFixed(1)}}px) rotate(${{rot.toFixed(1)}}deg)`;
     }});
-    elBridgeText.innerHTML = `${{intro.bridgePrefix || ''}}<span style="color:#d95338;">${{intro.bridgeHighlight || ''}}</span>${{intro.bridgeSuffix || ''}}`;
+    elBridgeText.innerHTML = `<div>${{(intro.bridgePrefix || '').trim()}}</div><div style="margin-top:10px;"><span style="color:#d95338;white-space:nowrap;">${{intro.bridgeHighlight || ''}}</span>${{intro.bridgeSuffix || ''}}</div>`;
     elBridgeText.style.opacity = String(clamp01(beatInShot / 0.6));
     return;
   }}
@@ -1124,12 +1405,12 @@ window.__seek = function(t) {{
     elOutroS2.style.display = "flex";
     const beatInS2 = curBeat - TL.outroMidBeat;
     applyTransitionCamera(elOutro, beatInS2, TL.totalBeats - TL.outroMidBeat, 999);
-    document.getElementById("out-brand").textContent = outro.brandTitle || "VisActor Skills";
+    document.getElementById("out-brand").textContent = outro.brandTitle || "Product Studio";
     document.getElementById("out-spec").textContent = outro.specLine || "";
     document.getElementById("out-cta").textContent = outro.ctaQuestion || "";
     document.getElementById("out-badge").textContent = outro.repoBadge || "";
-    elOutroS2.style.opacity = String(clamp01(beatInS2 / 1.1));
-    {render_cta_seek_js("sec", "TL.outroMid + 0.25")}
+    elOutroS2.style.opacity = String(clamp01(beatInS2 / 0.9));
+    {render_cta_seek_js("t", "TL.outroMid + 0.25")}
   }}
 }};
 
@@ -1139,7 +1420,14 @@ const allMediaUrls = Array.from(new Set((() => {{
   const arr = [];
   for (const m of (SPEC.modules || [])) {{
     const st = m.stage || {{}};
-    for (const it of (st.items || [])) if (it.image) arr.push(it.image);
+    if (st.image) arr.push(st.image);
+    for (const u of (st._gallery || [])) arr.push(u);
+    for (const u of (st.images || [])) arr.push(u);
+    for (const it of (st.items || [])) {{
+      if (it.image) arr.push(it.image);
+      for (const u of (it._gallery || [])) arr.push(u);
+      for (const u of (it.images || [])) arr.push(u);
+    }}
     for (const po of (st.posters || [])) if (po.image) arr.push(po.image);
   }}
   return arr;
@@ -1196,34 +1484,14 @@ document.body.addEventListener("click", () => {{
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Compile a reference-BGM beat-locked product / repo promo project."
-    )
+    parser = argparse.ArgumentParser(description="Compile a reference-BGM beat-locked product / repo promo project.")
     parser.add_argument("--spec", required=True, help="Path to input promo JSON spec.")
     parser.add_argument("--out", required=True, help="Output HTML project directory.")
-    parser.add_argument(
-        "--bgm",
-        default="auto",
-        help="BGM mode: 'auto' (bundled reference BGM), custom audio file path, or 'procedural'.",
-    )
-    parser.add_argument(
-        "--sfx-gain",
-        type=float,
-        default=0.16,
-        help="Subtle transition Whoosh/Riser overlay gain when using reference BGM (0.0 for raw BGM).",
-    )
-    parser.add_argument(
-        "--tts",
-        default="none",
-        choices=["none", "auto", "edge", "remote"],
-        help="Optional voice mode.",
-    )
-    parser.add_argument(
-        "--click-track", action="store_true", help="Emit assets/metronome.wav click track."
-    )
-    parser.add_argument(
-        "--render", default="", help="Optional output MP4 path to render immediately."
-    )
+    parser.add_argument("--bgm", default="auto", help="BGM mode: 'auto' (bundled reference BGM), custom audio file path, or 'procedural'.")
+    parser.add_argument("--sfx-gain", type=float, default=0.16, help="Subtle transition Whoosh/Riser overlay gain when using reference BGM (0.0 for raw BGM).")
+    parser.add_argument("--tts", default="none", choices=["none", "auto", "edge", "remote"], help="Optional voice mode.")
+    parser.add_argument("--click-track", action="store_true", help="Emit assets/metronome.wav click track.")
+    parser.add_argument("--render", default="", help="Optional output MP4 path to render immediately.")
     args = parser.parse_args()
 
     spec_path = Path(args.spec).resolve()
@@ -1231,6 +1499,12 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "assets/lib").mkdir(parents=True, exist_ok=True)
     shutil.copy2(GSAP_SRC, out_dir / "assets/lib/gsap.min.js")
+    fonts_src = Path(__file__).resolve().parents[1] / "assets" / "fonts"
+    if fonts_src.exists():
+        fonts_dst = out_dir / "assets/fonts"
+        fonts_dst.mkdir(parents=True, exist_ok=True)
+        for fp in fonts_src.glob("*.woff2"):
+            shutil.copy2(fp, fonts_dst / fp.name)
 
     raw_spec = json.loads(spec_path.read_text(encoding="utf-8"))
 
@@ -1262,17 +1536,13 @@ def main() -> None:
 
     # STEP 1: Analyze Reference BGM & Generate Frame-Locked Beat Grid FIRST
     grid = generate_beat_grid(spec, bgm_path=bgm_file)
-    (out_dir / "beat_grid.json").write_text(
-        json.dumps(grid, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (out_dir / "beat_grid.json").write_text(json.dumps(grid, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.click_track:
         synthesize_click_track(grid, out_dir / "assets/metronome.wav")
 
     # STEP 2: Derive Visual Timeline Strictly from Beat Grid
     tl = _timeline_from_beat_grid(grid)
-    (out_dir / "timeline.json").write_text(
-        json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (out_dir / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # STEP 3: Mix Reference BGM (or Procedural Track) Aligned to Beat Grid
     audio_wav = out_dir / "assets/audio.wav"

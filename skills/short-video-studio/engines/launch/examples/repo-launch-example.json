@@ -13,9 +13,9 @@
     "line2Top": "告别黑盒抽卡，告别不可控输出。",
     "line2Main": "每一帧交付——都由",
     "line2Highlight": "结构化代码精准驱动",
-    "bridgePrefix": "当一句自然语言，连接 ",
+    "bridgePrefix": "当一句自然语言，连接",
     "bridgeHighlight": "全栈可视化与内容引擎",
-    "bridgeSuffix": " ——"
+    "bridgeSuffix": ""
   },
   "modules": [
     {
