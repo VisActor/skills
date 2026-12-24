@@ -1,7 +1,7 @@
 音乐素材独立适用 CC BY 4.0，Skill 代码许可不对这些音乐附加限制。
 许可：https://creativecommons.org/licenses/by/4.0/
 完整许可正文见 licenses/CC-BY-4.0.txt。
-当前只随包提供以下两首官方完整 MP3；原文件未修改，成片取段、淡入淡出与混音需记录，发布时保留署名。
+当前随包提供以下三首官方完整 MP3；原文件未修改，成片取段、淡入淡出与混音需记录，发布时保留署名。
 
 "Cold Funk" — Kevin MacLeod (incompetech.com), CC BY 4.0
 https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100499
@@ -9,4 +9,8 @@ https://creativecommons.org/licenses/by/4.0/
 
 "Life of Riley" — Kevin MacLeod (incompetech.com), CC BY 4.0
 https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054
+https://creativecommons.org/licenses/by/4.0/
+
+"Cutting Edge" — Shane Ivers (https://www.silvermansound.com), CC BY 4.0
+https://www.silvermansound.com/free-music/cutting-edge
 https://creativecommons.org/licenses/by/4.0/

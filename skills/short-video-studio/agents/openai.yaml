@@ -1,4 +1,4 @@
 interface:
   display_name: "VisActor-爆款短视频"
-  short_description: "面向抖音等自媒体，按内容结构自动选 21 套模版（聊天/榜单/测评/对比/照片/宣传/地图），纯代码生成有声 MP4"
+  short_description: "面向抖音等自媒体，按内容结构自动选 28 套模版（聊天/榜单/测评/对比/照片/教程科普/翻页画报/空间运镜/放大镜实录/多端工坊/宣传/地图），纯代码生成有声 MP4"
   default_prompt: "使用 $short-video-studio 分析我的内容，选择最合适的展现形式模版并说明理由，然后交付 MP4、预览 HTML 和可编辑工程。"

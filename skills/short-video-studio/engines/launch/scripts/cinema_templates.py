@@ -15,7 +15,6 @@ All templates accept 100% generic JSON specs (any product, GitHub repo, SaaS too
 support both static images (`image`) and animated frame sequences (`framesDir`), and compile
 self-contained HTML + WAV projects ready for deterministic 30fps Playwright rendering.
 """
-
 from __future__ import annotations
 
 import html as html_lib
@@ -41,9 +40,48 @@ from beat_flash_templates import (  # noqa: E402
     build_kinetic_drop_html,
     mix_beat_flash_audio,
 )
+from creator_atelier_template import (  # noqa: E402
+    CREATOR_ATELIER_MECHANISMS,
+    compile_creator_atelier,
+)
+from data_physics_template import (  # noqa: E402
+    DATA_PHYSICS_MECHANISMS,
+    compile_data_physics_cinema,
+)
+from editorial_explainer_template import (  # noqa: E402
+    EDITORIAL_EXPLAINER_MECHANISMS,
+    compile_editorial_explainer,
+)
+from editorial_flipbook_template import (  # noqa: E402
+    EDITORIAL_FLIPBOOK_MECHANISMS,
+    compile_editorial_flipbook,
+)
+from fx_magnifier_template import (  # noqa: E402
+    FX_MAGNIFIER_MECHANISMS,
+    compile_fx_magnifier_cinema,
+)
 from shortvideo_fx import SHORTVIDEO_FX_CSS, render_cta_bar_html, render_cta_seek_js  # noqa: E402
+from spatial_odyssey_template import (  # noqa: E402
+    SPATIAL_ODYSSEY_MECHANISMS,
+    compile_spatial_odyssey,
+)
+from story_demo_template import (  # noqa: E402
+    STORY_DEMO_MECHANISMS,
+    compile_product_story_demo,
+)
+from studio_fonts import build_studio_font_assets  # noqa: E402
 
-CINEMA_MECHANISMS = ("eclipse-cinema", "hardware-3d-reel") + BEAT_FLASH_MECHANISMS
+CINEMA_MECHANISMS = (
+    ("eclipse-cinema", "hardware-3d-reel")
+    + BEAT_FLASH_MECHANISMS
+    + STORY_DEMO_MECHANISMS
+    + EDITORIAL_EXPLAINER_MECHANISMS
+    + DATA_PHYSICS_MECHANISMS
+    + EDITORIAL_FLIPBOOK_MECHANISMS
+    + SPATIAL_ODYSSEY_MECHANISMS
+    + FX_MAGNIFIER_MECHANISMS
+    + CREATOR_ATELIER_MECHANISMS
+)
 
 
 def _bin(name: str) -> str:
@@ -58,16 +96,7 @@ def _bin(name: str) -> str:
 
 def _probe_dur(path: Path) -> float:
     out = subprocess.check_output(
-        [
-            _bin("ffprobe"),
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=nw=1:nk=1",
-            str(path),
-        ],
+        [_bin("ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
         text=True,
     ).strip()
     return float(out)
@@ -120,11 +149,7 @@ def _gen_procedural_sfx(sfx_dir: Path, bed_dur: float = 48.0) -> dict[str, Path]
     for i in range(int(sr * 0.045)):
         t = i / sr
         env = math.exp(-t * 140)
-        tick.append(
-            (math.sin(2 * math.pi * 2400 * t) * 0.5 + math.sin(2 * math.pi * 4100 * t) * 0.3)
-            * env
-            * 0.55
-        )
+        tick.append((math.sin(2 * math.pi * 2400 * t) * 0.5 + math.sin(2 * math.pi * 4100 * t) * 0.3) * env * 0.55)
     p_tick = sfx_dir / "key_tick.wav"
     _write_mono_wav(p_tick, tick, sr)
 
@@ -133,11 +158,7 @@ def _gen_procedural_sfx(sfx_dir: Path, bed_dur: float = 48.0) -> dict[str, Path]
     for i in range(int(sr * 0.5)):
         t = i / sr
         env = math.exp(-t * 8.5) * min(1.0, t / 0.003)
-        ding.append(
-            (math.sin(2 * math.pi * 1046.5 * t) * 0.55 + math.sin(2 * math.pi * 1568.0 * t) * 0.28)
-            * env
-            * 0.6
-        )
+        ding.append((math.sin(2 * math.pi * 1046.5 * t) * 0.55 + math.sin(2 * math.pi * 1568.0 * t) * 0.28) * env * 0.6)
     p_ding = sfx_dir / "chime_ding.wav"
     _write_mono_wav(p_ding, ding, sr)
 
@@ -155,11 +176,7 @@ def _gen_procedural_sfx(sfx_dir: Path, bed_dur: float = 48.0) -> dict[str, Path]
             + math.sin(2 * math.pi * 220.0 * chord * t + math.sin(t * 0.6)) * 0.05
         )
         bt = t % beat_sec
-        kick = (
-            math.sin(2 * math.pi * (95.0 * math.exp(-bt * 18.0) + 46.0) * bt)
-            * math.exp(-bt * 11.0)
-            * 0.24
-        )
+        kick = math.sin(2 * math.pi * (95.0 * math.exp(-bt * 18.0) + 46.0) * bt) * math.exp(-bt * 11.0) * 0.24
         ht = (t + beat_sec * 0.5) % beat_sec
         hi = math.sin(2 * math.pi * 6200 * ht) * math.exp(-ht * 95.0) * 0.025
         fade = min(1.0, t / 1.2) * min(1.0, max(0.0, (bed_dur - t) / 1.8))
@@ -174,9 +191,7 @@ def _gen_procedural_sfx(sfx_dir: Path, bed_dur: float = 48.0) -> dict[str, Path]
         "tick": p_tick,
         "ding": p_ding,
         "dark_bed": p_bed,
-        "whoosh": narr_sfx / "sfx-whoosh.wav"
-        if (narr_sfx / "sfx-whoosh.wav").is_file()
-        else p_slash,
+        "whoosh": narr_sfx / "sfx-whoosh.wav" if (narr_sfx / "sfx-whoosh.wav").is_file() else p_slash,
         "pop": narr_sfx / "sfx-pop.wav" if (narr_sfx / "sfx-pop.wav").is_file() else p_tick,
     }
 
@@ -185,7 +200,7 @@ def _resolve_file(raw: str, spec_dir: Path) -> Path | None:
     if not raw or raw.startswith(("http://", "https://", "data:")):
         return None
     p = Path(raw)
-    for cand in [p] if p.is_absolute() else [spec_dir / p, ENGINE_ROOT / p, STUDIO_ROOT / p]:
+    for cand in ([p] if p.is_absolute() else [spec_dir / p, ENGINE_ROOT / p, STUDIO_ROOT / p]):
         if cand.exists():
             return cand.resolve()
     return None
@@ -228,11 +243,7 @@ def _bundle_media(spec: dict[str, Any], spec_dir: Path, out_dir: Path) -> dict[s
         if not src or not src.is_dir():
             return None
         frames = sorted(
-            [
-                f
-                for f in src.iterdir()
-                if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
-            ]
+            [f for f in src.iterdir() if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
         )
         if not frames:
             return None
@@ -256,6 +267,10 @@ def _bundle_media(spec: dict[str, Any], spec_dir: Path, out_dir: Path) -> dict[s
         elif isinstance(obj, dict):
             if isinstance(obj.get("image"), str):
                 obj["image"] = copy_img(obj["image"])
+            if isinstance(obj.get("logoImage"), str):
+                obj["logoImage"] = copy_img(obj["logoImage"])
+            if isinstance(obj.get("iconImage"), str):
+                obj["iconImage"] = copy_img(obj["iconImage"])
             if isinstance(obj.get("framesDir"), str):
                 seq = copy_seq(obj["framesDir"])
                 if seq:
@@ -264,6 +279,13 @@ def _bundle_media(spec: dict[str, Any], spec_dir: Path, out_dir: Path) -> dict[s
                 obj["images"] = [copy_img(x) for x in obj["images"] if isinstance(x, str)]
             if isinstance(obj.get("thumbs"), list):
                 obj["thumbs"] = [copy_img(x) for x in obj["thumbs"] if isinstance(x, str)]
+            if isinstance(obj.get("columns"), list):
+                obj["columns"] = [
+                    [copy_img(x) if isinstance(x, str) else x for x in col] if isinstance(col, list) else col
+                    for col in obj["columns"]
+                ]
+            if isinstance(obj.get("cards"), list):
+                obj["cards"] = [copy_img(x) if isinstance(x, str) else x for x in obj["cards"]]
             for v in obj.values():
                 if isinstance(v, (dict, list)):
                     walk(v)
@@ -279,16 +301,12 @@ def _synth_narration(spec: dict[str, Any], out_dir: Path, tts_mode: str) -> list
     out: list[dict[str, Any]] = []
     if tts_mode == "none":
         for item in raw_lines:
-            out.append(
-                {
-                    "spoken": item.get("spoken", ""),
-                    "start": float(item.get("start", 0.0)),
-                    "voiceDur": float(
-                        item.get("duration", max(2.2, len(item.get("spoken", "")) * 0.16))
-                    ),
-                    "wav": "",
-                }
-            )
+            out.append({
+                "spoken": item.get("spoken", ""),
+                "start": float(item.get("start", 0.0)),
+                "voiceDur": float(item.get("duration", max(2.2, len(item.get("spoken", "")) * 0.16))),
+                "wav": "",
+            })
         return out
 
     import studio_voice  # noqa: E402
@@ -303,14 +321,12 @@ def _synth_narration(spec: dict[str, Any], out_dir: Path, tts_mode: str) -> list
     paths = studio_voice.synthesize_studio_edge(texts, vdir, voice_gender=gender, rate=rate)
     for item, wav_p in zip(raw_lines, paths):
         d = _probe_dur(Path(wav_p))
-        out.append(
-            {
-                "spoken": str(item.get("spoken", "")),
-                "start": float(item.get("start", 0.0)),
-                "voiceDur": round(d, 3),
-                "wav": str(wav_p),
-            }
-        )
+        out.append({
+            "spoken": str(item.get("spoken", "")),
+            "start": float(item.get("start", 0.0)),
+            "voiceDur": round(d, 3),
+            "wav": str(wav_p),
+        })
     return out
 
 
@@ -358,18 +374,10 @@ def _mix_cinema_audio(
         + "alimiter=limit=0.92:attack=5:release=60[out]"
     )
     cmd += [
-        "-filter_complex",
-        ";".join(parts),
-        "-map",
-        "[out]",
-        "-t",
-        f"{duration:.3f}",
-        "-ar",
-        "48000",
-        "-ac",
-        "2",
-        "-c:a",
-        "pcm_s16le",
+        "-filter_complex", ";".join(parts),
+        "-map", "[out]",
+        "-t", f"{duration:.3f}",
+        "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
         str(out_wav),
     ]
     subprocess.run(cmd, check=True)
@@ -377,26 +385,24 @@ def _mix_cinema_audio(
 
 def _canvas_dims(spec: dict[str, Any]) -> tuple[int, int]:
     aspect = str(spec.get("aspect", "3:4")).strip()
-    dw, dh = {
-        "3:4": (1080, 1440),
-        "9:16": (1080, 1920),
-        "16:9": (1280, 720),
-        "1:1": (1080, 1080),
-    }.get(aspect, (1080, 1440))
+    dw, dh = {"3:4": (1080, 1440), "9:16": (1080, 1920), "16:9": (1280, 720), "1:1": (1080, 1080)}.get(aspect, (1080, 1440))
     return int(spec.get("width", dw)), int(spec.get("height", dh))
 
 
-def _stage_wrapper_css(width: int, height: int, bg: str) -> str:
+def _stage_wrapper_css(width: int, height: int, bg: str, font_css: str = "") -> str:
     # Internal logical canvas is 1080x1440 (3:4); smoothly letterbox/scale if user requests another aspect.
     scale = min(width / 1080.0, height / 1440.0)
     ox = (width - 1080.0 * scale) / 2.0
     oy = (height - 1440.0 * scale) / 2.0
     return f"""
+  {font_css}
   html, body {{
     width: {width}px; height: {height}px; overflow: hidden; background: {bg};
-    font-family: "PingFang SC", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans, "Noto Sans SC", "Space Grotesk", "PingFang SC", sans-serif);
     -webkit-font-smoothing: antialiased; user-select: none;
   }}
+  .display {{ font-family: var(--font-display, "Smiley Sans", "Syne", "Noto Sans SC", sans-serif); }}
+  .serif {{ font-family: var(--font-serif, "Noto Serif SC", "Songti SC", Georgia, serif); }}
   #stage-root {{
     position: relative; width: {width}px; height: {height}px; overflow: hidden; background: {bg};
   }}
@@ -410,19 +416,14 @@ def _stage_wrapper_css(width: int, height: int, bg: str) -> str:
 # ============================================================================
 # TEMPLATE 1: eclipse-cinema (Obsidian Star-Warp + Planetary Eclipse + Laser Slash)
 # ============================================================================
-def _build_eclipse_cinema(
-    spec: dict[str, Any],
-    voice_lines: list[dict[str, Any]],
-    duration: float,
-    width: int,
-    height: int,
-    fps: int,
-) -> str:
+def _build_eclipse_cinema(spec: dict[str, Any], voice_lines: list[dict[str, Any]], duration: float, width: int, height: int, fps: int, out_dir: Path) -> str:
     brand = spec.get("brand") or {}
     brand_name = brand.get("name", "Product Studio")
     brand_tag = brand.get("tagline", "All-in-One Visual & Data Workflow")
     brand_cmd = brand.get("command", "$ npx init product-studio")
     brand_plat = brand.get("platforms", "macOS · Web · CLI · Open Source")
+    logo_img = str(brand.get("logoImage") or spec.get("logoImage") or "").strip()
+    font_css, font_loader_html = build_studio_font_assets(spec, out_dir, default_preset="tech-cinema")
 
     hook = spec.get("hook") or {}
     ws = spec.get("workspace") or {}
@@ -436,12 +437,7 @@ def _build_eclipse_cinema(
 
     payload = {
         "duration": duration,
-        "brand": {
-            "name": brand_name,
-            "tagline": brand_tag,
-            "command": brand_cmd,
-            "platforms": brand_plat,
-        },
+        "brand": {"name": brand_name, "tagline": brand_tag, "command": brand_cmd, "platforms": brand_plat},
         "hook": {
             "line1": hook.get("line1", "还在手工拼接页面？"),
             "line2": hook.get("line2", "反复返工耗尽时间"),
@@ -450,43 +446,46 @@ def _build_eclipse_cinema(
         },
         "workspace": {
             "title": ws.get("title", f"{brand_name} Workspace"),
-            "sidebarItems": ws.get(
-                "sidebarItems",
-                ["+ 新建任务", "⌘ 模块库", "core-engine", "live-preview", "export-kit"],
-            ),
+            "sidebarItems": ws.get("sidebarItems", ["+ 新建任务", "⌘ 模块库", "core-engine", "live-preview", "export-kit"]),
             "greeting": ws.get("greeting", "你好，今天要生成什么作品？"),
             "prompt": ws.get("prompt", f"用 {brand_name} 一键生成交互演示与高清成品"),
             "status": ws.get("status", f"{brand_name} · Ready"),
         },
         "chapters": chapters,
-        "codeLines": spec.get("codeLines")
-        or [
+        "codeLines": spec.get("codeLines") or [
             f"export const runtime = await resolve('{brand_name}');",
             "pipeline.compile({ deterministic: true, fps: 30, aspect: '3:4' });",
             "stage.mount({ interactive: true, zeroHallucination: true });",
             "for (const mod of workspace.modules()) { yield mod.render(); }",
             f"{brand_cmd}",
         ],
-        "subs": [
-            {"spoken": x["spoken"], "start": x["start"], "voiceDur": x["voiceDur"]}
-            for x in voice_lines
-        ],
+        "subs": [{"spoken": x["spoken"], "start": x["start"], "voiceDur": x["voiceDur"]} for x in voice_lines],
     }
 
     cta_html = render_cta_bar_html(spec, floating=True, compact=True, bottom_px=34)
     cta_js = render_cta_seek_js("t", f"{max(0.0, duration - 5.2):.2f}")
     title_esc = html_lib.escape(spec.get("title", brand_name))
 
+    ws_logo_html = (
+        f'<img src="{html_lib.escape(logo_img)}" style="width:42px;height:42px;border-radius:11px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 16px rgba(0,0,0,0.4);" />'
+        if logo_img else ""
+    )
+    end_logo_html = (
+        f'<div style="width:128px;height:128px;border-radius:30px;background:#ffffff;padding:14px;margin-bottom:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 60px rgba(145,180,255,0.28);"><img src="{html_lib.escape(logo_img)}" style="width:100%;height:100%;object-fit:contain;" /></div>'
+        if logo_img else ""
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <title>{title_esc}</title>
+{font_loader_html}
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  {_stage_wrapper_css(width, height, "#000000")}
+  {_stage_wrapper_css(width, height, "#000000", font_css)}
   {SHORTVIDEO_FX_CSS}
-  .mono {{ font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; }}
+  .mono {{ font-family: var(--font-mono, "Space Grotesk", "SF Mono", "JetBrains Mono", Menlo, monospace); }}
   canvas#fx {{ position: absolute; inset: 0; z-index: 2; }}
   .shot {{ position: absolute; inset: 0; z-index: 10; opacity: 0; pointer-events: none; }}
   .eclipse-wrap {{
@@ -567,11 +566,8 @@ def _build_eclipse_cinema(
           <div id="ws-side" class="app-side"></div>
           <div class="app-main">
             <div style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;margin-bottom:30px;">
-              <span class="dot-mark" style="padding:6px;border-radius:9px;gap:3px;">
-                <span style="width:5px;height:5px;"></span><span style="width:5px;height:5px;"></span><span style="width:5px;height:5px;"></span><span style="width:5px;height:5px;opacity:.2"></span>
-                <span style="width:5px;height:5px;"></span><span style="width:5px;height:5px;"></span><span style="width:5px;height:5px;opacity:.45"></span><span style="width:5px;height:5px;opacity:.1"></span>
-              </span>
-              <span id="ws-greet"></span>
+              {ws_logo_html}
+              <span id="ws-greet" class="display"></span>
             </div>
             <div class="prompt-bar">
               <div id="ws-typed" style="font-size:21px;color:#f8fafc;min-height:34px;font-weight:500;"></div>
@@ -615,13 +611,8 @@ def _build_eclipse_cinema(
   <div id="s-end" class="shot" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;">
     <div class="eclipse-wrap" style="bottom:-810px;"></div>
     <div id="end-card" style="position:relative;z-index:5;margin-top:-120px;display:flex;flex-direction:column;align-items:center;">
-      <div class="dot-mark" style="padding:20px;border-radius:28px;gap:8px;margin-bottom:38px;">
-        <span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;opacity:.22"></span>
-        <span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;opacity:.55"></span><span style="width:14px;height:14px;opacity:.12"></span>
-        <span style="width:14px;height:14px;"></span><span style="width:14px;height:14px;opacity:.6"></span><span style="width:14px;height:14px;opacity:.25"></span><span style="width:14px;height:14px;opacity:.08"></span>
-        <span style="width:14px;height:14px;opacity:.45"></span><span style="width:14px;height:14px;opacity:.18"></span><span style="width:14px;height:14px;opacity:.06"></span><span style="width:14px;height:14px;opacity:.04"></span>
-      </div>
-      <div id="end-brand" class="mono" style="font-size:84px;font-weight:900;letter-spacing:-0.04em;line-height:1;"></div>
+      {end_logo_html}
+      <div id="end-brand" class="display" style="font-size:84px;font-weight:900;letter-spacing:-0.02em;line-height:1;"></div>
       <div id="end-tag" style="font-size:30px;font-weight:600;color:rgba(255,255,255,0.82);margin-top:22px;"></div>
       <div id="end-cmd" class="mono" style="margin-top:34px;padding:14px 28px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);font-size:21px;color:#cbd5e1;"></div>
       <div id="end-plat" class="mono" style="margin-top:22px;font-size:17px;color:rgba(255,255,255,0.42);letter-spacing:0.08em;"></div>
@@ -788,19 +779,13 @@ window.__seekAsync(0);
 
 # TEMPLATE 3: hardware-3d-reel (Tactile 3D Coral Key + Silk Ribbons + NLE + Exploded UI)
 # ============================================================================
-def _build_hardware_3d_reel(
-    spec: dict[str, Any],
-    voice_lines: list[dict[str, Any]],
-    duration: float,
-    width: int,
-    height: int,
-    fps: int,
-) -> str:
+def _build_hardware_3d_reel(spec: dict[str, Any], voice_lines: list[dict[str, Any]], duration: float, width: int, height: int, fps: int, out_dir: Path) -> str:
     brand = spec.get("brand") or {}
     brand_name = brand.get("name", "Product Studio")
     brand_tag = brand.get("tagline", "开源免费 · 全套视觉与交互能力")
     brand_cmd = brand.get("command", "$ npx init product-studio")
     brand_plat = brand.get("platforms", "macOS · Web · CLI · Open Source")
+    font_css, font_loader_html = build_studio_font_assets(spec, out_dir, default_preset="tech-cinema")
 
     opener = spec.get("opener") or {}
     pivot = spec.get("pivot") or {}
@@ -842,10 +827,7 @@ def _build_hardware_3d_reel(
             "command": finale.get("command", brand_cmd),
             "footer": finale.get("footer", brand_plat),
         },
-        "subs": [
-            {"spoken": x["spoken"], "start": x["start"], "voiceDur": x["voiceDur"]}
-            for x in voice_lines
-        ],
+        "subs": [{"spoken": x["spoken"], "start": x["start"], "voiceDur": x["voiceDur"]} for x in voice_lines],
     }
 
     cta_html = render_cta_bar_html(spec, floating=True, compact=True, bottom_px=34)
@@ -857,11 +839,12 @@ def _build_hardware_3d_reel(
 <head>
 <meta charset="UTF-8" />
 <title>{title_esc}</title>
+{font_loader_html}
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  {_stage_wrapper_css(width, height, "#121214")}
+  {_stage_wrapper_css(width, height, "#121214", font_css)}
   {SHORTVIDEO_FX_CSS}
-  .mono {{ font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; }}
+  .mono {{ font-family: var(--font-mono, "Space Grotesk", "SF Mono", "JetBrains Mono", Menlo, monospace); }}
   canvas#silk {{ position: absolute; inset: 0; z-index: 1; }}
   .scene {{ position: absolute; inset: 0; z-index: 10; opacity: 0; pointer-events: none; perspective: 1650px; transform-style: preserve-3d; }}
   .chat-win {{
@@ -1213,9 +1196,72 @@ def compile_cinema_project(
         raise ValueError(f"Unsupported cinema mechanism: {mech!r}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    if mech in FX_MAGNIFIER_MECHANISMS:
+        return compile_fx_magnifier_cinema(
+            raw_spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
+    if mech in CREATOR_ATELIER_MECHANISMS:
+        return compile_creator_atelier(
+            raw_spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
     spec = _bundle_media(raw_spec, spec_dir, out_dir)
     width, height = _canvas_dims(spec)
     fps = int(spec.get("fps", 30))
+
+    if mech in STORY_DEMO_MECHANISMS:
+        return compile_product_story_demo(
+            spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
+    if mech in EDITORIAL_EXPLAINER_MECHANISMS:
+        return compile_editorial_explainer(
+            spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
+    if mech in DATA_PHYSICS_MECHANISMS:
+        return compile_data_physics_cinema(
+            spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
+    if mech in EDITORIAL_FLIPBOOK_MECHANISMS:
+        return compile_editorial_flipbook(
+            spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
+
+    if mech in SPATIAL_ODYSSEY_MECHANISMS:
+        return compile_spatial_odyssey(
+            raw_spec,
+            spec_dir,
+            out_dir,
+            bgm_arg=bgm_arg,
+            tts_mode=tts_mode,
+        )
 
     # Zero-voiceover beat-locked flash templates (art-style-flash / kinetic-drop-launch)
     if mech in BEAT_FLASH_MECHANISMS:
@@ -1227,10 +1273,17 @@ def compile_cinema_project(
         elif bgm_arg in ("procedural", "none"):
             custom_bgm = Path("/__nonexistent_procedural__")
 
+        font_css, font_loader_html = build_studio_font_assets(
+            spec, out_dir, default_preset="kinetic-pop" if mech == "art-style-flash" else "bold-poster"
+        )
         if mech == "art-style-flash":
-            html_str, audio_meta = build_art_style_flash_html(spec, width, height, fps)
+            html_str, audio_meta = build_art_style_flash_html(
+                spec, width, height, fps, font_css=font_css, font_loader_html=font_loader_html
+            )
         else:
-            html_str, audio_meta = build_kinetic_drop_html(spec, width, height, fps)
+            html_str, audio_meta = build_kinetic_drop_html(
+                spec, width, height, fps, font_css=font_css, font_loader_html=font_loader_html
+            )
 
         audio_wav = out_dir / "assets/audio.wav"
         bgm_source = mix_beat_flash_audio(
@@ -1256,9 +1309,7 @@ def compile_cinema_project(
             "bgmSource": bgm_source,
             "voiceCount": 0,
         }
-        (out_dir / "timeline.json").write_text(
-            json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        (out_dir / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
         return tl
 
     default_durs = {"eclipse-cinema": 42.0, "hardware-3d-reel": 32.0}
@@ -1294,7 +1345,7 @@ def compile_cinema_project(
             (duration - 5.4, sfx["thump"], 0.85),
             (duration - 4.9, sfx["ding"], 0.45),
         ]
-        html_str = _build_eclipse_cinema(spec, voice_lines, duration, width, height, fps)
+        html_str = _build_eclipse_cinema(spec, voice_lines, duration, width, height, fps, out_dir)
     else:
         sfx_cues = [
             (0.2, sfx["pop"], 0.50),
@@ -1307,7 +1358,7 @@ def compile_cinema_project(
             (duration - 3.5, sfx["thump"], 0.88),
             (duration - 3.0, sfx["ding"], 0.55),
         ]
-        html_str = _build_hardware_3d_reel(spec, voice_lines, duration, width, height, fps)
+        html_str = _build_hardware_3d_reel(spec, voice_lines, duration, width, height, fps, out_dir)
 
     audio_wav = out_dir / "assets/audio.wav"
     _mix_cinema_audio(audio_wav, duration, bgm_path, bgm_vol, voice_lines, sfx_cues)
@@ -1321,7 +1372,5 @@ def compile_cinema_project(
         "bgmSource": bgm_path.name,
         "voiceCount": len(voice_lines),
     }
-    (out_dir / "timeline.json").write_text(
-        json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (out_dir / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
     return tl

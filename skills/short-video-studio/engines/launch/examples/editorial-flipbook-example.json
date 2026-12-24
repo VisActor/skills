@@ -1,0 +1,139 @@
+{
+  "title": "内容怎样讲，页面就怎样排 — 纸本翻页画报示例",
+  "mechanism": "editorial-flipbook",
+  "aspect": "3:4",
+  "fps": 30,
+  "fontPreset": "editorial-serif",
+  "voiceGender": "male",
+  "voiceRate": "+2%",
+  "theme": {
+    "palette": "archival-linen"
+  },
+  "brand": {
+    "name": "示例编辑部 · 画报工坊",
+    "pressTag": "EDITORIAL PRESS · VOL. 01",
+    "logoImage": "",
+    "tagline": "把每一篇认真写下的文字，排成值得收藏的画报",
+    "cta": "搜索对应工具 · 免费印出第一期",
+    "footnote": "short-video-studio · editorial-flipbook"
+  },
+  "scenes": [
+    {
+      "type": "photo-masthead",
+      "stepLabel": "ISSUE № 01 · OPENING",
+      "kicker": "ARCHIVAL PRINT · MEMORY OF PAPER",
+      "title": "好内容，值得拥有\n纸本的阅读节奏。",
+      "highlight": "纸本",
+      "image": "",
+      "quote": "好的版面，不是往框架里硬塞文字，\n而是让眼睛沿着留白缓缓呼吸。",
+      "quoteMeta": "COVER MOOD · TYPOGRAPHIC RHYTHM · PRINT PROOF",
+      "spoken": "刷了太多千篇一律的排版，忽然很怀念纸本画报的呼吸感。真正好的版面，是会带着眼睛慢慢往下读的。"
+    },
+    {
+      "type": "blueprint-morph",
+      "stepLabel": "SECTION I · EDITORIAL LOGIC",
+      "kicker": "CONTENT DRIVES LAYOUT",
+      "title": "内容怎样讲，页面就怎样排",
+      "highlight": "页面就怎样排",
+      "subtitle": "三种叙事顺序 · 对应三种出版级版面骨架",
+      "rows": [
+        {
+          "roman": "I",
+          "kind": "视觉拆解",
+          "rule": "先看整体，再看细节",
+          "desc": "主体站定视觉重心，两侧拆解局部细节与配色层次",
+          "layoutType": "portrait-side",
+          "image": "",
+          "cuePhrase": "视觉拆解"
+        },
+        {
+          "roman": "II",
+          "kind": "漫游手记",
+          "rule": "先入情绪，再落路线",
+          "desc": "全幅风景封面引入，继而展开风物故事与行程动线",
+          "layoutType": "hero-route",
+          "image": "",
+          "cuePhrase": "漫游手记"
+        },
+        {
+          "roman": "III",
+          "kind": "深度资讯",
+          "rule": "先抓重点，再补背景",
+          "desc": "大标题与主图定焦点，正文与底部多栏建立主次",
+          "layoutType": "press-columns",
+          "image": "",
+          "cuePhrase": "深度资讯"
+        }
+      ],
+      "spoken": "核心不是套死模板，而是内容怎么讲，页面就怎么排。视觉拆解先看整体再看细节，漫游手记先入情绪再落路线，深度资讯先抓重点再补背景。"
+    },
+    {
+      "type": "flipbook",
+      "stepLabel": "SECTION II · 3D FLIPBOOK",
+      "title": "翻开一期实体画报",
+      "highlight": "实体画报",
+      "pages": [
+        {
+          "image": "",
+          "tag": "NO. 01 — 封面引入",
+          "cap": "全幅大字封面 · 建立第一眼情绪"
+        },
+        {
+          "image": "",
+          "tag": "NO. 02 — 核心专题",
+          "cap": "图文分栏内页 · 留白与焦点平衡",
+          "cuePhrase": "翻过去是核心专题"
+        },
+        {
+          "image": "",
+          "tag": "NO. 03 — 结构导览",
+          "cap": "路线与清单收束 · 信息一眼读清",
+          "cuePhrase": "再翻一页"
+        }
+      ],
+      "spoken": "封面先用留白和大字把人拉进氛围，翻过去是核心专题的图文节奏，再翻一页，完整路线与结构清晰落在纸上。"
+    },
+    {
+      "type": "fullbleed-wall",
+      "stepLabel": "SECTION III · ALL GENRES",
+      "title": "一整座画报墙，随题材自由切换",
+      "highlight": "画报墙",
+      "genres": ["旅行手记", "时尚穿搭", "财经快讯", "电影片单", "人物专访", "深度长文"],
+      "columns": [
+        ["", "", "", ""],
+        ["", "", "", ""],
+        ["", "", "", ""]
+      ],
+      "spoken": "无论旅行、穿搭、财经还是人物长文，不同题材自然长出不同的刊物气质，就像把一整座报刊亭搬进屏幕。"
+    },
+    {
+      "type": "desk-fan",
+      "stepLabel": "SECTION IV · STUDIO DESK",
+      "kicker": "ONE PROMPT TO PRINT",
+      "title": "一句话，印出整期画报",
+      "highlight": "印出整期画报",
+      "skillLabel": "SKILL · EDITORIAL FLIPBOOK",
+      "metaLabel": "HTML + 3:4 PRINT EXPORT",
+      "prompt": "把这份长文与照片，排成一组 3:4 出版级画报",
+      "specs": ["01 封面与留白自动定调", "02 锁定出版级衬线字库", "03 网页修改 + 高清导出"],
+      "cards": [
+        { "image": "", "label": "内页 · 01" },
+        { "image": "", "label": "封面 · COVER" },
+        { "image": "", "label": "内页 · 02" }
+      ],
+      "typePhrase": "把文字和素材",
+      "fanPhrase": "很快就能拿到",
+      "spoken": "不用学复杂排版软件。把文字和素材交给它，很快就能拿到可修改网页和高清套图。"
+    },
+    {
+      "type": "colophon-outro",
+      "stepLabel": "COLOPHON · END",
+      "pressTag": "EDITORIAL PRESS · VOL. 01",
+      "brandTitle": "示例编辑部 · 画报工坊",
+      "slogan": "把每一篇认真写下的文字，排成值得收藏的画报",
+      "cta": "替换素材 · 一键生成同款翻页画报电影",
+      "footnote": "short-video-studio · editorial-flipbook",
+      "spoken": "让认真写下的文字重新拥有纸本的分量。现在就试着印出你的第一期画报。"
+    }
+  ]
+}

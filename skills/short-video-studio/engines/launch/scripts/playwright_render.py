@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Deterministic frame-by-frame HTML-to-MP4 renderer using Playwright + ffmpeg image2pipe."""
-
 from __future__ import annotations
 
 import re
@@ -24,16 +23,8 @@ def render_with_playwright(project_dir: Path, out_mp4: Path, fps: int | None = N
         from playwright.sync_api import sync_playwright
     except ImportError:
         import glob
-
         for py in sorted(glob.glob(str(Path.cwd() / ".cache/*/bin/python"))):
-            if (
-                subprocess.run(
-                    [py, "-c", "import playwright"],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                ).returncode
-                == 0
-            ):
+            if subprocess.run([py, "-c", "import playwright"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                 code = (
                     f"import sys; sys.path.insert(0, {str(Path(__file__).parent)!r}); "
                     f"from pathlib import Path; from playwright_render import render_with_playwright; "
@@ -58,37 +49,19 @@ def render_with_playwright(project_dir: Path, out_mp4: Path, fps: int | None = N
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     audio_wav = project_dir / "assets/audio.wav"
-    cmd = [
-        _ffmpeg_bin(),
-        "-y",
-        "-f",
-        "image2pipe",
-        "-vcodec",
-        "mjpeg",
-        "-framerate",
-        str(actual_fps),
-        "-i",
-        "-",
-    ]
+    cmd = [_ffmpeg_bin(), "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(actual_fps), "-i", "-"]
     if audio_wav.is_file():
         cmd += ["-i", str(audio_wav), "-c:a", "aac", "-b:a", "192k", "-shortest"]
     cmd += [
-        "-c:v",
-        "libx264",
-        "-preset",
-        "fast",
-        "-crf",
-        "19",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
+        "-c:v", "libx264",
+        "-preset", "fast",
+        "-crf", "19",
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
         str(out_mp4),
     ]
 
-    ff_proc = subprocess.Popen(
-        cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-    )
+    ff_proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     chrome_candidates = [
         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         "/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -107,18 +80,17 @@ def render_with_playwright(project_dir: Path, out_mp4: Path, fps: int | None = N
                 browser = p.chromium.launch(
                     headless=True,
                     executable_path=exe_path,
-                    args=[
-                        "--disable-gpu-sandbox",
-                        "--use-gl=angle",
-                        "--use-angle=metal",
-                        "--enable-webgl",
-                    ],
+                    args=["--disable-gpu-sandbox", "--use-gl=angle", "--use-angle=metal", "--enable-webgl"],
                 )
-            page = browser.new_page(
-                viewport={"width": width, "height": height}, device_scale_factor=1
-            )
+            page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             page.goto(html_path.as_uri(), wait_until="load")
-            page.evaluate("() => window.__mediaReady ? window.__mediaReady : Promise.resolve()")
+            page.evaluate(
+                "() => Promise.all(["
+                "window.__STUDIO_FONTS_READY__ || Promise.resolve(), "
+                "document.fonts ? document.fonts.ready : Promise.resolve(), "
+                "window.__mediaReady || Promise.resolve()"
+                "])"
+            )
             page.wait_for_timeout(150)
             for frame_idx in range(total_frames):
                 t = frame_idx / actual_fps

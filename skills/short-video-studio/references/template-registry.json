@@ -32,6 +32,10 @@
       "label": "照片叙事"
     },
     {
+      "id": "tutorial",
+      "label": "教程与科普讲解"
+    },
+    {
       "id": "launch",
       "label": "发布与宣传"
     },
@@ -579,6 +583,193 @@
       "engine": "launch",
       "mechanism": "kinetic-drop-launch",
       "example": "engines/launch/examples/kinetic-drop-launch-example.json"
+    },
+    {
+      "id": "product-story-demo",
+      "name": "文章/功能演示商业片（天蓝纯白工作台）",
+      "group": "launch",
+      "binding": "asset",
+      "form": "天蓝柔和摄影棚底色 + 浮空纯白 macOS 应用窗 + 真实官方 Icon + 矢量光标点击触发 + 3D 透视实机成品展台 + 浅/深色双场景画廊 + 硬切纯白品牌终章；支持 6 种可自由编排场景与 6 套锁定字体方案，按旁白时长自动精准定拍",
+      "signals": [
+        "把一篇功能介绍文章、Skill 宣传稿或产品教程转成专业演示短视频",
+        "有明确脚本与旁白，需要「提出痛点 → 拖入数据/发指令 → 实机成品演示 → 多场景画廊 → 纯白品牌收尾」的通用商业片范式",
+        "需要亮色清爽高级感、真实官方 Icon 与清晰中文字幕"
+      ],
+      "fits": [
+        "AI Skill / 智能体功能介绍视频",
+        "软件/SaaS/效率工具文章转演示视频",
+        "产品更新发布与场景案例解读",
+        "技术或方法论图文长稿转口播演示片"
+      ],
+      "avoid": [
+        "不需要旁白的纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）",
+        "传统榜单排名（用 tier-list 或 tunnel-countdown）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（sky/warm-ivory/mint/indigo）、字体方案 fontPreset、以及按叙事顺序组合的 scenes 数组（opener-laptop / kinetic-title / prompt-chat / perspective-showcase / scene-gallery / outro-brand）与实机截图/录屏",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "product-story-demo"
+    },
+    {
+      "id": "editorial-explainer",
+      "name": "暖纸宋体口播教程（工作台交互 + 放大镜 + 云文档）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖米白建筑方格纸 + 思源宋体砖红手绘下划线主标 + 01/02/03 卡片提纲 + 痛点对比卡 + 豆包工作真实界面实机交互（欢迎态→对话流→悬停查数→一键写入） + 1.6×–2.3× 实时局部放大镜拆解 + 飞书云文档嵌入编辑演示（悬停工具条→侧栏改数换风→无遮挡同步与评论） + 多主题画廊，全程自然口播讲解与逐字同步字幕",
+      "signals": [
+        "制作教程类 / 科普讲解类短视频，需要带完整口播讲解、去官方广告味",
+        "宣传或教学数据可视化、图表、数据科学、BI 工具或 AI Skill，需要展示真实软件界面交互（豆包工作 / 飞书云文档）",
+        "需要用局部放大镜把图表语义标注、门槛线、箭头批注讲透，并演示文档内二次编辑复用"
+      ],
+      "fits": [
+        "AI Skill / 工具实操教程与功能深度讲解",
+        "图表助手 / 数据科学可视化 / BI 工具科普宣传",
+        "技术文档、方法论文章转带旁白纯代码教程视频"
+      ],
+      "avoid": [
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）",
+        "传统榜单排名（用 tier-list 或 tunnel-countdown）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（warm-paper / swiss-cream / slate-lab）、按讲解节奏编排的 7 种 scenes[] 原语（agenda-cards / thesis-compare / interactive-workflow / chart-spotlight / catalog-gallery / doc-embed-demo / outro-card）与无水印 2×/4K 高清成品图；完整制作规范见 references/tutorial-explainer-guide.md",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "editorial-explainer",
+      "example": "engines/launch/examples/editorial-explainer-example.json",
+      "guide": "references/tutorial-explainer-guide.md"
+    },
+    {
+      "id": "data-physics-cinema",
+      "name": "暗夜数据物理科普大片（CSV 粒子变形 + 反转揭秘）",
+      "group": "tutorial",
+      "binding": "generic",
+      "form": "暗夜观测站坐标星野（obsidian-cyan / emerald-matrix / amber-telemetry）+ 真实 CSV/JSON 或参数化分布驱动的连续数据粒子物理：单点均值炸裂成 N 颗粒子 → 10/20/30 档分箱实时变形与扫描读数 → 粒子无剪辑飞散成多分组箱线图与离群点脉冲 → 散点冲击波着色反转（如辛普森悖论） → 暗夜单屏/三联监视器 → 粒子汇聚三层旋转星环环绕官方 Icon，全程自然口播与逐字同步字幕",
+      "signals": [
+        "用真实数据或统计案例讲一个反直觉的科普故事（平均值陷阱、辛普森悖论、A/B 测试人群分化、分布双峰）",
+        "宣传数据科学、BI、算法诊断、科研或 AI 分析类 Skill，追求 3Blue1Brown / The Pudding 级的暗黑高格调数据电影质感",
+        "需要把同一批数据点从单值、直方图、箱线图到散点图连续变形展示，并无缝衔接真实产品监视器"
+      ],
+      "fits": [
+        "数据科学 / 统计学 / 算法原理反直觉科普（如辛普森悖论、平均值谎言）",
+        "数据科学可视化 / 机器学习诊断 / BI 分析类 Skill 高格调宣传片",
+        "商业洞察、实验复盘、调研数据报告的电影感口播短视频"
+      ],
+      "avoid": [
+        "侧重办公软件操作步骤与飞书文档改数演示的软件教程（用 editorial-explainer）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "支持两种数据输入：传入真实 CSV/JSON（csvPath + valueField/groupField/xField/yField）或直接配置 syntheticGroups 统计参数；按叙事编排 7 种 scenes[] 原语（mean-shatter / bin-morph / group-boxplot / scatter-reveal / lab-monitors / prompt-showcase / orbit-outro），可选真实官方 logoImage 与产品监视器图",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "data-physics-cinema",
+      "example": "engines/launch/examples/data-physics-cinema-example.json"
+    },
+    {
+      "id": "editorial-flipbook",
+      "name": "纸本翻页画报电影（3D 实体翻页 + 报刊亭杂志美学）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖亚麻棉纸与胶片颗粒（archival-linen / gallery-ivory / mocha-press）+ 零原生 HTML 卡片/胶囊的出版级排版（锐利 1–3px 纸角、罗马数字目录、裁切角标）+ 全屏实拍刊头开场 → 蓝图线框按词擦现成实页 → 真实 3D rotateY 纸本翻页书与纸张翻页声 → 三栏通栏满版画报瀑布墙 → 深胡桃木设计师桌面三图扇形展开 → 双细线博物馆版权页终章；内置明快阳光 96 BPM G 大调咖啡馆 Bossa 配乐、温润中文口播与 cuePhrase 逐词音画锁步",
+      "signals": [
+        "宣传图文排版、杂志画报、设计美学、生活方式、摄影集、读书专栏或内容创作类 Skill / 产品",
+        "追求《Monocle》《Kinfolk》式实体纸本杂志翻页手感与高级出版美学，彻底拒绝 SaaS 网页圆角卡片与胶囊感",
+        "需要严格按旁白语词触发翻页/擦现/摊开动画（cuePhrase 自动音画锁步）与阳光松弛的咖啡馆听感"
+      ],
+      "fits": [
+        "杂志风图文 / 海报排版 / 内容创作类 AI Skill 宣传片",
+        "品牌画册、电子刊、摄影集、城市旅行特刊的翻页导读短片",
+        "设计方法论、编辑部版式解析、生活方式与审美科普口播视频"
+      ],
+      "avoid": [
+        "侧重豆包工作/飞书云文档等软件界面操作录屏的教程（用 editorial-explainer）",
+        "侧重统计学粒子变形与暗夜观测站数据科普（用 data-physics-cinema）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（archival-linen / gallery-ivory / mocha-press）、按叙事编排 6 种 scenes[] 原语（photo-masthead / blueprint-morph / flipbook / fullbleed-wall / desk-fan / colophon-outro）与 3:4 杂志成品图，每项动画可填 cuePhrase 自动锁定旁白发声时刻",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "editorial-flipbook",
+      "example": "engines/launch/examples/editorial-flipbook-example.json"
+    },
+    {
+      "id": "spatial-odyssey",
+      "name": "一镜到底 3D 空间运镜大片（真实软件开场 + 旋转卫星星图 + 四岛俯冲）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "4200×4200 深空无限空间画布（midnight-cosmos / deep-slate / warm-obsidian）+ 真实日常办公软件开场（红褐顶栏 PowerPoint 窗口逐页点击真实截图缩略图）→ 镜头拉远解体成 13 节点行星公转星图（三层同心罗盘环反向旋转 + 8 张真实作品卫星图卡沿 R=780 轨道持续公转且自动保持水平 + 中央通透发光枢纽）→ 沿发光轨迹依次优雅俯冲飞入 4 座实录动态/高清作品主岛（支持 MP4 自动抽帧/帧目录/静图，第 3→4 岛间可穿插悬浮一句指令节点）→ 拉回四岛同屏运转全景收束；内置强鼓点实录电子摇滚配乐 Cutting Edge（CC BY 4.0，含人声频段避让 EQ）与自然口播字幕",
+      "signals": [
+        "宣传无限画布、空间演示、白板、多场景作品集、建筑/园区导览或对比传统线性 PPT 的产品与 AI Skill",
+        "希望用一镜到底 3D 缩放平移旋转运镜把「从全局鸟瞰到局部细节」的空间体验直接演出来",
+        "手头有多段实录视频（MP4/GIF）或高清多场景成品图，想要深空星图与强鼓点现代节奏感"
+      ],
+      "fits": [
+        "空间演示 / 无限画布 / 白板协作 / 创意工作台类 AI Skill 与产品宣传片",
+        "多场景交互作品集、旅游路线、建筑导览与立体翻页书功能展示",
+        "替代传统 PPT 线性汇报、突出「全局关系 + 局部下钻」的沉浸式口播演示"
+      ],
+      "avoid": [
+        "侧重暖纸杂志排版与实体纸本翻页质感的内容（用 editorial-flipbook）",
+        "侧重豆包工作/飞书周报界面微距实操的办公教程（用 editorial-explainer）",
+        "无旁白纯电音卡点快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选官方 logoImage）、opener.slides[]（3–4 张真实案例裁剪图用于模拟日常 PPT 翻页）、orbit.satellites[]（最多 8 张真实作品卫星图，缺省自动从主岛抽帧补全）、islands[4]（支持 video 实录 MP4/framesDir/image 与可选 promptCard）以及 finale 口播与 CTA",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "spatial-odyssey",
+      "example": "engines/launch/examples/spatial-odyssey-example.json"
+    },
+    {
+      "id": "fx-magnifier-cinema",
+      "name": "暗黑动感花字 + 光学放大镜实录大片（原比例零裁切）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "深邃暗黑电影舞台 + 金属渐变/镂空幽灵数字/斜贴彩带/发光画笔下划线无边框动感花字（零素薄边框 UI 盒）+ 100% 原比例零裁切实机视频/序列播放（9:16 竖屏与 16:9 横屏不切边、完整保留标题与 KPI）+ 2D Canvas 确定性帧序列渲染（彻底解决 Metal GPU 纹理缓存定格）+ 430px 真光学圆镜放大镜（(fx, fy) 精准锁点与圆切线光锥投影，实时 1.6×–2.8× 放大播放中的特效/细节）+ 底部双色 36 柱声波律动与 ttsSpoken 多音字防误读支持",
+      "signals": [
+        "展示动效视频、节奏图表、特效软件、数据可视化动画或 9:16 / 16:9 实录产品画面，要求完整不裁切边缘且同时放大局部特效细节",
+        "需要「完整实机视频播放 + 真光学放大镜精准定位特效区域」的双层同屏叙事",
+        "追求暗黑炫酷高能花字美学，拒绝简陋细边框卡片与原生 HTML 网页盒"
+      ],
+      "fits": [
+        "节奏图表 / 动态数据视频 / 特效剪辑工具类 AI Skill 与软件宣传片",
+        "带丰富局部细节（粒子爆发、事件字卡、指标标注、实时榜单）的产品实录拆解",
+        "9:16 竖屏或 16:9 横屏实拍/录屏素材在 3:4 画幅下的高质感零裁切口播展示"
+      ],
+      "avoid": [
+        "偏亮色暖纸手账或生活图文分享美学（用 creator-atelier 或 editorial-flipbook）",
+        "侧重传统办公软件飞书文档改数教程（用 editorial-explainer）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选真实官方 logoImage）、opener（完整原比例 video/framesDir/image + 3 条设计感花字印章）、specMetrics[]、magnifierShowcases[]（支持 1–5 组 (fx, fy, zoom, color, label) 精准局部放大与动态扫点 fxStart/fxEnd）、studio（灵活微调指令条 + 实机预览）及 finale；支持每幕 ttsSpoken 多音字读音覆写",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "fx-magnifier-cinema",
+      "example": "engines/launch/examples/fx-magnifier-cinema-example.json"
+    },
+    {
+      "id": "creator-atelier",
+      "name": "暖纸创作者工坊 + 多端真机预览大片（3D 扇展卡片 + Canvas 实录）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖奶白手账点阵纸（warm-coral / matcha-cream / apricot-ink）+ 柔和彩晕 + 斜贴胶带与珊瑚/青翠/琥珀渐变无边框编辑花字（零素薄边框卡片）+ 3D 扇形展开 100% 原比例 3:4 作品封面 → 多赛道 3 连页实拍摊开与底部公式宣言 → 2D Canvas 确定性实录工作台（图文与文案同步交付）→ 2D Canvas 实时多端/多主题切换实录（PC ⇄ Pad ⇄ 手机 + 浅/暖/深色，底部联动步进高亮条零定格）+ 轻快阳光配乐与 ttsSpoken 多音字安全口播",
+      "signals": [
+        "宣传小红书/公众号图文工具、创作者工作台、内容排版、多端响应式预览或生活方式类 AI Skill 与产品",
+        "手头有多组 3:4 封面/成套图文作品，以及真实 HTML 工作台或 PC/Pad/手机多端切换录屏序列",
+        "追求明亮清爽温暖的创作者手账美学，同时需要把真实交互界面与多端切换流畅演出来"
+      ],
+      "fits": [
+        "自媒体图文笔记 / 社媒发布工具 / 创作者平台类 AI Skill 与产品宣传片",
+        "多赛道视觉模版集（如生活方式、干货攻略、情感语录、美食探店）成套卡片展演",
+        "需要演示真实 HTML 预览页与 PC / Pad / 手机响应式实时切换的口播教程与发布片"
+      ],
+      "avoid": [
+        "偏深空暗黑炫酷动效或局部光学放大镜拆解（用 fx-magnifier-cinema）",
+        "侧重传统纸本实体书脊 3D 翻页的报刊亭杂志风（用 editorial-flipbook）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选真实官方 logoImage）、palette（warm-coral / matcha-cream / apricot-ink）、opener（最多 4 张 3:4 实拍封面与 3 条胶带花字）、tracks[]（最多 4 组赛道，每组 3 张 3:4 实拍卡）、workspaceDemo（真实工作台交互 framesDir/video/image）、devicePreviewDemo（多端切换 framesDir/video + steps[] 步进高亮标签）及 finale",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "creator-atelier",
+      "example": "engines/launch/examples/creator-atelier-example.json"
     },
     {
       "id": "transit-route-3d",

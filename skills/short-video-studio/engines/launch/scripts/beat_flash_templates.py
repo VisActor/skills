@@ -14,7 +14,6 @@ Both compilers are 100% data-driven from generic JSON specs and support static `
 animated `framesDir` (`_frames`), optional `browserBar` webpage-preview framing, and clean
 typographic fallback cards when media is omitted.
 """
-
 from __future__ import annotations
 
 import array
@@ -59,9 +58,7 @@ def _write_stereo_wav(path: Path, left: list[float], right: list[float]) -> None
         wf.writeframes(pcm.tobytes())
 
 
-def _add_boom(
-    bl: list[float], br: list[float], t0: float, amp: float = 0.50, dur: float = 0.36
-) -> None:
+def _add_boom(bl: list[float], br: list[float], t0: float, amp: float = 0.50, dur: float = 0.36) -> None:
     s = int(t0 * SR)
     e = min(len(bl), s + int(dur * SR))
     for idx in range(max(0, s), e):
@@ -90,9 +87,7 @@ def _add_snap(bl: list[float], br: list[float], t0: float, amp: float = 0.32) ->
         br[idx] += v * 1.04
 
 
-def _add_whoosh(
-    bl: list[float], br: list[float], t_hit: float, dur: float = 0.24, amp: float = 0.22
-) -> None:
+def _add_whoosh(bl: list[float], br: list[float], t_hit: float, dur: float = 0.24, amp: float = 0.22) -> None:
     rng = random.Random(int(t_hit * 1000) + 77)
     s = int((t_hit - dur * 0.72) * SR)
     n = max(1, int(dur * SR))
@@ -101,20 +96,13 @@ def _add_whoosh(
     for idx in range(max(0, s), e):
         p = (idx - s) / n
         env = math.sin(math.pi * p) ** 1.6
-        lp += (0.06 + 0.38 * (p**1.5)) * (rng.uniform(-1.0, 1.0) - lp)
+        lp += (0.06 + 0.38 * (p ** 1.5)) * (rng.uniform(-1.0, 1.0) - lp)
         v = lp * env * amp
         bl[idx] += v * (1.2 - 0.3 * p)
         br[idx] += v * (0.8 + 0.3 * p)
 
 
-def _add_chime(
-    bl: list[float],
-    br: list[float],
-    t0: float,
-    freqs: tuple[float, ...],
-    dur: float = 2.6,
-    amp: float = 0.16,
-) -> None:
+def _add_chime(bl: list[float], br: list[float], t0: float, freqs: tuple[float, ...], dur: float = 2.6, amp: float = 0.16) -> None:
     s = int(t0 * SR)
     e = min(len(bl), s + int(dur * SR))
     for idx in range(max(0, s), e):
@@ -153,11 +141,7 @@ def mix_beat_flash_audio(
     for t, freqs, cdur in chimes:
         _add_chime(bl, br, t, freqs, dur=cdur)
 
-    src_bgm = (
-        bgm_path
-        if (bgm_path and bgm_path.is_file())
-        else (DEFAULT_BGM if DEFAULT_BGM.is_file() else None)
-    )
+    src_bgm = bgm_path if (bgm_path and bgm_path.is_file()) else (DEFAULT_BGM if DEFAULT_BGM.is_file() else None)
     if not src_bgm:
         # Procedural fallback pulse bed if BGM file missing
         beat_sec = 60.0 / bpm
@@ -166,11 +150,7 @@ def mix_beat_flash_audio(
             if bgm_cut_at is not None and t >= bgm_cut_at:
                 continue
             bt = t % beat_sec
-            kick = (
-                math.sin(2.0 * math.pi * (96.0 * math.exp(-bt * 16.0) + 46.0) * bt)
-                * math.exp(-bt * 10.0)
-                * 0.36
-            )
+            kick = math.sin(2.0 * math.pi * (96.0 * math.exp(-bt * 16.0) + 46.0) * bt) * math.exp(-bt * 10.0) * 0.36
             bass = math.sin(2.0 * math.pi * 55.0 * t) * 0.18
             bl[i] += kick + bass
             br[i] += kick + bass
@@ -197,28 +177,11 @@ def mix_beat_flash_audio(
     )
     subprocess.run(
         [
-            _bin("ffmpeg"),
-            "-y",
-            "-v",
-            "error",
-            "-ss",
-            f"{bgm_offset:.3f}",
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(src_bgm),
-            "-i",
-            str(sfx_tmp),
-            "-filter_complex",
-            fc,
-            "-map",
-            "[out]",
-            "-ar",
-            str(SR),
-            "-ac",
-            "2",
-            "-t",
-            f"{duration:.3f}",
+            _bin("ffmpeg"), "-y", "-v", "error",
+            "-ss", f"{bgm_offset:.3f}", "-stream_loop", "-1", "-i", str(src_bgm),
+            "-i", str(sfx_tmp),
+            "-filter_complex", fc,
+            "-map", "[out]", "-ar", str(SR), "-ac", "2", "-t", f"{duration:.3f}",
             str(out_wav),
         ],
         check=True,
@@ -232,38 +195,10 @@ def _normalize_chapters_art(spec: dict[str, Any]) -> list[dict[str, Any]]:
     raw = spec.get("chapters") or []
     if not raw:
         raw = [
-            {
-                "kicker": "CHAPTER 01 · DATA",
-                "title": "交互图表",
-                "subtitle": "确定性可视化渲染",
-                "theme": "blueprint",
-                "tags": ["CHART", "DASHBOARD"],
-                "items": [{"label": "Live Dashboard", "pill": "01"}],
-            },
-            {
-                "kicker": "CHAPTER 02 · SPATIAL",
-                "title": "3D 空间",
-                "subtitle": "立体实时态势联动",
-                "theme": "prism",
-                "tags": ["WEBGL 3D", "MAP"],
-                "items": [{"label": "3D Spatial View", "pill": "02"}],
-            },
-            {
-                "kicker": "CHAPTER 03 · EDITORIAL",
-                "title": "杂志排版",
-                "subtitle": "出版级版式输出",
-                "theme": "gold",
-                "tags": ["EDITORIAL", "3:4"],
-                "items": [{"label": "Magazine Spread", "pill": "03"}],
-            },
-            {
-                "kicker": "CHAPTER 04 · SOCIAL",
-                "title": "交互预览",
-                "subtitle": "多端翻页一键导出",
-                "theme": "pop",
-                "tags": ["WEB PREVIEW", "EXPORT"],
-                "items": [{"label": "Web Preview App", "pill": "04", "browserBar": True}],
-            },
+            {"kicker": "CHAPTER 01 · DATA", "title": "交互图表", "subtitle": "确定性可视化渲染", "theme": "blueprint", "tags": ["CHART", "DASHBOARD"], "items": [{"label": "Live Dashboard", "pill": "01"}]},
+            {"kicker": "CHAPTER 02 · SPATIAL", "title": "3D 空间", "subtitle": "立体实时态势联动", "theme": "prism", "tags": ["WEBGL 3D", "MAP"], "items": [{"label": "3D Spatial View", "pill": "02"}]},
+            {"kicker": "CHAPTER 03 · EDITORIAL", "title": "杂志排版", "subtitle": "出版级版式输出", "theme": "gold", "tags": ["EDITORIAL", "3:4"], "items": [{"label": "Magazine Spread", "pill": "03"}]},
+            {"kicker": "CHAPTER 04 · SOCIAL", "title": "交互预览", "subtitle": "多端翻页一键导出", "theme": "pop", "tags": ["WEB PREVIEW", "EXPORT"], "items": [{"label": "Web Preview App", "pill": "04", "browserBar": True}]},
         ]
     out = []
     for i, ch in enumerate(raw[:5]):
@@ -284,40 +219,10 @@ def _normalize_chapters_drop(spec: dict[str, Any]) -> list[dict[str, Any]]:
     raw = spec.get("chapters") or []
     if not raw:
         raw = [
-            {
-                "num": "01",
-                "kicker": "CHAPTER 01 · ENGINE",
-                "title": "交互图表与看板",
-                "subtitle": "SCROLLED LIVE CHARTS",
-                "style": "cobalt",
-                "items": [{"label": "Live Dashboard", "pill": "DASHBOARD"}],
-            },
-            {
-                "num": "02",
-                "kicker": "CHAPTER 02 · SPATIAL 3D",
-                "title": "3D 空间大屏",
-                "subtitle": "60 FPS WEBGL",
-                "style": "wireframe",
-                "items": [{"label": "3D Spatial Globe", "pill": "3D MAP"}],
-            },
-            {
-                "num": "03",
-                "kicker": "CHAPTER 03 · EDITORIAL",
-                "title": "杂志风图文",
-                "subtitle": "PRINT-GRADE HTML",
-                "style": "repeat-wall",
-                "wallWords": ["magazine", "editorial", "layout", "print"],
-                "items": [{"label": "Editorial Cover", "pill": "MAGAZINE"}],
-            },
-            {
-                "num": "04",
-                "kicker": "CHAPTER 04 · WEB APP",
-                "title": "爆款图文预览页",
-                "subtitle": "INTERACTIVE WEB OUTPUT",
-                "style": "crimson-drop",
-                "wallWords": ["WEB PREVIEW", "CAROUSEL", "ONE PROMPT"],
-                "items": [{"label": "Web Preview", "pill": "WEB APP", "browserBar": True}],
-            },
+            {"num": "01", "kicker": "CHAPTER 01 · ENGINE", "title": "交互图表与看板", "subtitle": "SCROLLED LIVE CHARTS", "style": "cobalt", "items": [{"label": "Live Dashboard", "pill": "DASHBOARD"}]},
+            {"num": "02", "kicker": "CHAPTER 02 · SPATIAL 3D", "title": "3D 空间大屏", "subtitle": "60 FPS WEBGL", "style": "wireframe", "items": [{"label": "3D Spatial Globe", "pill": "3D MAP"}]},
+            {"num": "03", "kicker": "CHAPTER 03 · EDITORIAL", "title": "杂志风图文", "subtitle": "PRINT-GRADE HTML", "style": "repeat-wall", "wallWords": ["magazine", "editorial", "layout", "print"], "items": [{"label": "Editorial Cover", "pill": "MAGAZINE"}]},
+            {"num": "04", "kicker": "CHAPTER 04 · WEB APP", "title": "爆款图文预览页", "subtitle": "INTERACTIVE WEB OUTPUT", "style": "crimson-drop", "wallWords": ["WEB PREVIEW", "CAROUSEL", "ONE PROMPT"], "items": [{"label": "Web Preview", "pill": "WEB APP", "browserBar": True}]},
         ]
     out = []
     for i, ch in enumerate(raw[:5]):
@@ -337,9 +242,14 @@ def _normalize_chapters_drop(spec: dict[str, Any]) -> list[dict[str, Any]]:
 # TEMPLATE 5: art-style-flash (128 BPM Art-History Style Flash, Zero Voiceover)
 # ─────────────────────────────────────────────────────────────────────────────
 
-
 def build_art_style_flash_html(
-    spec: dict[str, Any], width: int, height: int, fps: int
+    spec: dict[str, Any],
+    width: int,
+    height: int,
+    fps: int,
+    *,
+    font_css: str = "",
+    font_loader_html: str = "",
 ) -> tuple[str, dict[str, Any]]:
     bpm = float(spec.get("bpm", 128.0))
     beat = 60.0 / bpm
@@ -358,7 +268,8 @@ def build_art_style_flash_html(
     opener = spec.get("opener") or {}
     finale = spec.get("finale") or {}
     brand = str(spec.get("brand") or finale.get("brand") or "VisActor / skills")
-    logo_char = str(opener.get("logoChar") or brand[:1].upper() or "V")
+    logo_image = str(spec.get("logoImage") or opener.get("logoImage") or finale.get("logoImage") or "").strip()
+    logo_char = str(opener.get("logoChar") or spec.get("logoChar") or "").strip()
     left_digits = str(opener.get("leftDigits") or f"{n_ch * 3:02d}")
     right_digits = str(opener.get("rightDigits") or "UI")
     opener_sub = str(opener.get("subtitle") or "ONE REPO · VISUAL SKILL MATRIX")
@@ -368,13 +279,11 @@ def build_art_style_flash_html(
     if not strobe_items:
         for ch in chapters:
             for it in ch.get("items", []):
-                strobe_items.append(
-                    {
-                        "image": it.get("image", ""),
-                        "_frames": it.get("_frames", []),
-                        "label": str(it.get("pill") or it.get("label") or ch["title"]).upper()[:24],
-                    }
-                )
+                strobe_items.append({
+                    "image": it.get("image", ""),
+                    "_frames": it.get("_frames", []),
+                    "label": str(it.get("pill") or it.get("label") or ch["title"]).upper()[:24],
+                })
     if not strobe_items:
         strobe_items = [{"image": "", "_frames": [], "label": brand.upper()[:24]}]
 
@@ -382,6 +291,7 @@ def build_art_style_flash_html(
         "bpm": bpm,
         "beat": beat,
         "brand": brand,
+        "logoImage": logo_image,
         "logoChar": logo_char,
         "leftDigits": left_digits,
         "rightDigits": right_digits,
@@ -394,9 +304,7 @@ def build_art_style_flash_html(
         "finaleStart": finale_start,
         "finale": {
             "tagline": str(finale.get("tagline") or "One repo. Visual skills that ship."),
-            "ctaCmd": str(
-                finale.get("ctaCmd") or spec.get("installCmd") or "$ npx skills add your-org/skills"
-            ),
+            "ctaCmd": str(finale.get("ctaCmd") or spec.get("installCmd") or "$ npx skills add your-org/skills"),
             "url": str(finale.get("url") or spec.get("repoUrl") or ""),
         },
     }
@@ -409,15 +317,18 @@ def build_art_style_flash_html(
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width={width},height={height},initial-scale=1"/>
 <title>{title}</title>
+{font_loader_html}
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  {font_css}
   html, body {{
     width: {width}px; height: {height}px; overflow: hidden; background: #0d0d10;
-    font-family: "PingFang SC", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans, "Noto Sans SC", "Space Grotesk", "PingFang SC", sans-serif);
     color: #fff; -webkit-font-smoothing: antialiased;
   }}
-  .serif {{ font-family: "Songti SC", "Georgia", serif; }}
-  .mono {{ font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; }}
+  .display {{ font-family: var(--font-display, "Smiley Sans", "Syne", "Noto Sans SC", sans-serif); }}
+  .serif {{ font-family: var(--font-serif, "Noto Serif SC", "Songti SC", Georgia, serif); }}
+  .mono {{ font-family: var(--font-mono, "Space Grotesk", "SF Mono", "JetBrains Mono", Menlo, monospace); }}
   #root {{ position: relative; width: {width}px; height: {height}px; overflow: hidden; }}
   .layer {{ position: absolute; inset: 0; opacity: 0; overflow: hidden; pointer-events: none; }}
   #hud {{
@@ -519,10 +430,20 @@ const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 
 $("open-l").textContent = D.leftDigits;
 $("open-r").textContent = D.rightDigits;
-$("open-char").textContent = D.logoChar;
+if (D.logoImage) {{
+  $("open-char").innerHTML = `<img src="${{esc(D.logoImage)}}" style="width:76%;height:76%;object-fit:contain;border-radius:24px;"/>`;
+  $("st-emblem").innerHTML = `<img src="${{esc(D.logoImage)}}" style="width:76%;height:76%;object-fit:contain;border-radius:36px;"/>`;
+  $("fin-logo").innerHTML = `<img src="${{esc(D.logoImage)}}" style="width:76%;height:76%;object-fit:contain;border-radius:28px;"/>`;
+}} else if (D.logoChar) {{
+  $("open-char").textContent = D.logoChar;
+  $("st-emblem").textContent = D.logoChar;
+  $("fin-logo").textContent = D.logoChar;
+}} else {{
+  $("open-logo").style.display = "none";
+  $("st-emblem").style.display = "none";
+  $("fin-logo").style.display = "none";
+}}
 $("open-sub").textContent = D.openerSub;
-$("st-emblem").textContent = D.logoChar;
-$("fin-logo").textContent = D.logoChar;
 $("fin-brand").textContent = D.brand;
 $("fin-tag").textContent = D.finale.tagline;
 $("fin-cmd").textContent = D.finale.ctaCmd;
@@ -785,9 +706,14 @@ window.addEventListener("load", () => seekAsync(0));
 # TEMPLATE 6: kinetic-drop-launch (120 BPM Sneaker/Hardware Drop, Zero Voiceover)
 # ─────────────────────────────────────────────────────────────────────────────
 
-
 def build_kinetic_drop_html(
-    spec: dict[str, Any], width: int, height: int, fps: int
+    spec: dict[str, Any],
+    width: int,
+    height: int,
+    fps: int,
+    *,
+    font_css: str = "",
+    font_loader_html: str = "",
 ) -> tuple[str, dict[str, Any]]:
     bpm = float(spec.get("bpm", 120.0))
     beat = 60.0 / bpm
@@ -803,31 +729,28 @@ def build_kinetic_drop_html(
     finale = spec.get("finale") or {}
     brand = str(spec.get("brand") or finale.get("brand") or "VisActor")
     accent_word = str(spec.get("accentWord") or "SKILLS.")
-    logo_char = str(spec.get("logoChar") or brand[:1].upper() or "V")
+    logo_image = str(spec.get("logoImage") or finale.get("logoImage") or "").strip()
+    logo_char = str(spec.get("logoChar") or "").strip()
 
     filmstrip = spec.get("filmstrip") or []
     if not filmstrip:
         for ch in chapters:
             it = (ch.get("items") or [{}])[0]
-            filmstrip.append(
-                {"image": it.get("image", ""), "_frames": it.get("_frames", []), "text": ch["num"]}
-            )
+            filmstrip.append({"image": it.get("image", ""), "_frames": it.get("_frames", []), "text": ch["num"]})
         filmstrip.insert(2, {"text": f"{n_ch * 3:02d}", "bg": "#e11d48", "color": "#fff"})
         filmstrip.append({"text": "RUN", "bg": "#fff", "color": "#09090b"})
 
     slash_hero = spec.get("slashHero") or {}
     if not slash_hero and chapters:
         first_item = (chapters[0].get("items") or [{}])[0]
-        slash_hero = {
-            "image": first_item.get("image", ""),
-            "_frames": first_item.get("_frames", []),
-        }
+        slash_hero = {"image": first_item.get("image", ""), "_frames": first_item.get("_frames", [])}
 
     payload = {
         "bpm": bpm,
         "beat": beat,
         "brand": brand,
         "accentWord": accent_word,
+        "logoImage": logo_image,
         "logoChar": logo_char,
         "openerMeta": str(spec.get("openerMeta") or f"0{n_ch} CHAPTERS"),
         "openerSub": str(spec.get("openerSub") or "LIVE INTERACTIVE DEMOS"),
@@ -840,9 +763,7 @@ def build_kinetic_drop_html(
         "finale": {
             "brandFull": str(finale.get("brand") or f"{brand}/{accent_word.rstrip('.').lower()}"),
             "tagline": str(finale.get("tagline") or "Open-Source Visual & Data Skill Matrix"),
-            "ctaCmd": str(
-                finale.get("ctaCmd") or spec.get("installCmd") or "$ npx skills add your-org/skills"
-            ),
+            "ctaCmd": str(finale.get("ctaCmd") or spec.get("installCmd") or "$ npx skills add your-org/skills"),
             "url": str(finale.get("url") or spec.get("repoUrl") or ""),
         },
     }
@@ -855,14 +776,17 @@ def build_kinetic_drop_html(
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width={width},height={height},initial-scale=1"/>
 <title>{title}</title>
+{font_loader_html}
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  {font_css}
   html, body {{
     width: {width}px; height: {height}px; overflow: hidden; background: #0a0a0c;
-    font-family: "PingFang SC", "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-family: var(--font-sans, "Noto Sans SC", "Space Grotesk", "PingFang SC", sans-serif);
     color: #fff; -webkit-font-smoothing: antialiased;
   }}
-  .mono {{ font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; }}
+  .display {{ font-family: var(--font-display, "Barlow Condensed", "Smiley Sans", "Noto Sans SC", sans-serif); }}
+  .mono {{ font-family: var(--font-mono, "Space Grotesk", "SF Mono", "JetBrains Mono", Menlo, monospace); }}
   #root {{ position: relative; width: {width}px; height: {height}px; overflow: hidden; }}
   .layer {{ position: absolute; inset: 0; opacity: 0; overflow: hidden; pointer-events: none; }}
   .strip-card {{
@@ -959,7 +883,13 @@ $("ko-bpm").textContent = `${{D.brand.toUpperCase()}} DROP · ${{Math.round(D.bp
 $("ko-b1").textContent = D.brand.toUpperCase();
 $("ko-b2").textContent = D.accentWord.toUpperCase();
 $("ko-meta").innerHTML = `${{esc(D.openerMeta)}}<br/>${{esc(D.openerSub)}}`;
-$("kf-char").textContent = D.logoChar;
+if (D.logoImage) {{
+  $("kf-ring").outerHTML = `<div id="kf-ring" style="width:220px;height:220px;border-radius:52px;background:#ffffff;padding:24px;margin-bottom:44px;box-shadow:0 24px 64px rgba(15,23,42,0.14);display:flex;align-items:center;justify-content:center;"><img src="${{esc(D.logoImage)}}" style="width:100%;height:100%;object-fit:contain;"/></div>`;
+}} else if (D.logoChar) {{
+  $("kf-char").textContent = D.logoChar;
+}} else {{
+  $("kf-ring").style.display = "none";
+}}
 $("kf-brand").textContent = D.finale.brandFull;
 $("kf-tag").textContent = D.finale.tagline;
 $("kf-cmd").textContent = D.finale.ctaCmd;

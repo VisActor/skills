@@ -33,11 +33,18 @@
 | `snapshot-polaroid` | 闪拍拍立得相纸 | 照片叙事 | 素材约束 | 9:16 | 穿搭合集 / 聚会/旅行合影 / 宠物照片 |
 | `style-breakdown` | 博主风格拆解 | 照片叙事 | 素材约束 | 3:4 / 9:16 | 穿搭博主风格 / 摄影博主调色 / 家居博主布置 |
 | `color-formula` | 配色公式色卡 | 照片叙事 | 素材约束 | 9:16 / 3:4 | 穿搭配色 / 家居配色 / 妆容配色 |
+| `editorial-explainer` | 暖纸宋体口播教程（工作台交互 + 放大镜 + 云文档） | 教程与科普讲解 | 素材约束 | 3:4 | AI Skill 教程 / 数据可视化与 BI 科普 / 工具实操与飞书周报场景讲解 |
+| `data-physics-cinema` | 暗夜数据物理科普大片（CSV 粒子变形 + 反转揭秘） | 教程与科普讲解 | 通用形式 | 3:4 | 平均值陷阱与辛普森悖论科普 / 数据科学与算法 Skill 宣传 / 调研与实验数据故事 |
+| `editorial-flipbook` | 纸本翻页画报电影（3D 实体翻页 + 报刊亭杂志美学） | 教程与科普讲解 | 素材约束 | 3:4 | 杂志风图文与排版 Skill 宣传 / 电子刊与摄影画册翻页导读 / 编辑部审美科普 |
+| `spatial-odyssey` | 一镜到底 3D 空间运镜大片（真实软件开场 + 旋转卫星星图 + 四岛俯冲） | 教程与科普讲解 | 素材约束 | 3:4 | 空间演示与无限画布 Skill 宣传 / 多场景交互作品集导览 / 替代线性 PPT 的全景演示 |
+| `fx-magnifier-cinema` | 暗黑动感花字 + 光学放大镜实录大片（原比例零裁切） | 教程与科普讲解 | 素材约束 | 3:4 | 节奏图表与动效软件宣传 / 实录视频局部特效光学放大拆解 / 9:16 原比例零裁切口播展示 |
+| `creator-atelier` | 暖纸创作者工坊 + 多端真机预览大片（3D 扇展卡片 + Canvas 实录） | 教程与科普讲解 | 素材约束 | 3:4 | 自媒体图文笔记与社媒创作 Skill 宣传 / 多赛道 3:4 卡片展演 / PC·Pad·手机响应式实录演示 |
 | `launch-showcase` | 代码游标宣言 + 能力快闪 | 发布与宣传 | 素材约束 | 3:4 | 开源仓库宣传 / SaaS 新版本发布 / App 上线宣传（默认 3:4 竖屏） |
 | `eclipse-cinema` | 黑曜石星跃 + 日蚀微距大片 | 发布与宣传 | 素材约束 | 3:4 | AI Agent / 开源仓库 / 开发者工具极简电影感发布片 |
 | `hardware-3d-reel` | 3D 触感按键 + 丝带剪辑台快剪 | 发布与宣传 | 素材约束 | 3:4 | 开源效率工具 / 设计软件 30 秒高燃卡点预告片 |
 | `art-style-flash` | 艺术史风格快闪（128 BPM 无旁白） | 发布与宣传 | 素材约束 | 3:4 | 多风格 AI Skills / 设计系统仓库无旁白分章节强卡点快闪 |
 | `kinetic-drop-launch` | 潮牌/硬件发布会巨字卡点（120 BPM 无旁白） | 发布与宣传 | 素材约束 | 3:4 | 开源仓库 / 视觉产品商业级巨字卡点分章节发布片 |
+| `product-story-demo` | 文章/功能演示商业片（天蓝纯白工作台） | 发布与宣传 | 素材约束 | 3:4 | 产品更新发布 / 功能文章转商业演示片 |
 | `transit-route-3d` | 跨城中转 3D 跟飞 | 地图与路线 | 内容强绑定 | 9:16 | 上海去首尔只要 350 / 最便宜陆路联程 |
 | `city-terrain-guide` | 城市地形攻略 | 地图与路线 | 内容强绑定 | 9:16 | 大理两天一夜 / 京都一日动线 / 故宫/龙门石窟不走回头路 |
 | `globe-loop` | 3D 地球多城环线 | 地图与路线 | 内容强绑定 | 9:16 | 1480 元穷游云南 / 川西小环线 4 日攻略 / 东南亚大环线 |
@@ -196,6 +203,75 @@
 - **实现**：引擎 `photo-story`，机制 `color-formula`，字段规范见 [video-mode.md](../engines/photo-story/references/video-mode.md)
 
 
+## 教程与科普讲解
+
+### `editorial-explainer` · 暖纸宋体口播教程（工作台交互 + 放大镜 + 云文档 · 素材约束）
+
+- **画面**：暖米白建筑方格纸 + 思源宋体砖红手绘下划线主标 + `01/02/03` 卡片提纲 + 痛点对比卡 + **真实豆包工作界面实机交互**（左侧导航任务栏、欢迎态工作区无空白、底部云电脑/项目/技能栏、发送后平滑切入对话流与悬停查数浮层）+ **1.6×–2.3× 实时局部放大镜**拆解标注细节 + **真实飞书云文档嵌入编辑演示**（顶栏面包屑与分享/问问豆包、左侧目录、悬浮块工具条、滑入式右侧改数换风抽屉、零遮挡同步提示与同事评论）+ 多主题画廊，全程自然口播讲解与逐字同步字幕
+- **选它的信号**：制作**教程类 / 科普讲解类**视频，需要带完整口播、去官方广告味；宣传或教学数据可视化、图表、数据科学、BI 工具或 AI Skill，需要展示真实软件交互与细节放大
+- **适用内容**：AI Skill / 工具实操教程与深度宣传、图表助手 / 数据科学可视化 / BI 科普讲解、技术长文与方法论转带旁白纯代码教程片
+- **不适合**：不需要旁白的纯电音快闪（用 `art-style-flash` 或 `kinetic-drop-launch`）；传统榜单排名
+- **需要准备**：可选真实官方 `logoImage`、配色主题（`warm-paper` / `swiss-cream` / `slate-lab`）、7 种可自由编排场景原语（`agenda-cards` / `thesis-compare` / `interactive-workflow` / `chart-spotlight` / `catalog-gallery` / `doc-embed-demo` / `outro-card`）与无水印 2×/4K 高清图
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `editorial-explainer`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)，完整教程制作铁律见 [tutorial-explainer-guide.md](tutorial-explainer-guide.md)
+- **示例配方**：[editorial-explainer-example.json](../engines/launch/examples/editorial-explainer-example.json)
+
+### `data-physics-cinema` · 暗夜数据物理科普大片（CSV 粒子变形 + 反转揭秘 · 通用形式）
+
+- **画面**：暗夜观测站坐标星野（`obsidian-cyan` / `emerald-matrix` / `amber-telemetry`）+ **真实 CSV/JSON 或参数化分布驱动的连续粒子物理**：单一均值数字炸裂成 `N` 颗发光粒子 → `10/20/30` 档分箱实时变形与激光扫描读数 → 粒子无剪辑飞散成多分组箱线图与脉冲离群点 → 二维散点「单色错觉拟合线 → 指令冲击波 → 分组着色反转多条趋势线」→ 暗夜单屏/三联高清监视器 → 粒子汇聚成三层旋转星环环绕真实官方 Icon，全程自然口播讲解与逐字同步字幕
+- **选它的信号**：用真实数据或统计案例讲清反直觉洞察（平均值陷阱、辛普森悖论、A/B 测试异质性、双峰分布）；追求 *3Blue1Brown × The Pudding* 级暗黑数据电影质感，或宣传数据科学/机器学习/BI 类 Skill
+- **适用内容**：数据科学与统计学反直觉科普、数据科学可视化/算法诊断 Skill 高格调宣传、调研与实验数据的电影感口播短视频
+- **不适合**：侧重豆包工作/飞书云文档等办公界面操作演示的软件教程（用 `editorial-explainer`）；无旁白纯电音快闪（用 `art-style-flash`）
+- **需要准备**：`data` 区块支持直接传入真实 `csvPath`/`jsonPath` + 字段映射，或无表格时配置 `syntheticGroups` 统计参数自动生成演示粒子；自由组合 7 种 `scenes[]` 原语（`mean-shatter` / `bin-morph` / `group-boxplot` / `scatter-reveal` / `lab-monitors` / `prompt-showcase` / `orbit-outro`），可选真实 `logoImage` 与监视器成品图
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `data-physics-cinema`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
+- **示例配方**：[data-physics-cinema-example.json](../engines/launch/examples/data-physics-cinema-example.json)
+
+### `editorial-flipbook` · 纸本翻页画报电影（3D 实体翻页 + 报刊亭杂志美学 · 素材约束）
+
+- **画面**：暖亚麻棉纸与胶片颗粒（`archival-linen` / `gallery-ivory` / `mocha-press`）+ 零原生 HTML 卡片/胶囊的出版级排版（锐利 `1–3px` 纸角、斜体罗马数字目录、裁切角标）+ 全屏实拍刊头开场 → 蓝图线框按词擦现成实页 → 真实 3D `rotateY` 纸本翻页书与纸张翻页声 → 三栏通栏满版画报瀑布墙 → 深胡桃木设计师桌面三图扇形展开 → 双细线博物馆版权页终章；内置阳光明快 96 BPM G 大调咖啡馆 Bossa 配乐、温润自然口播与 `cuePhrase` 逐词音画锁步
+- **选它的信号**：宣传图文排版、杂志画报、设计美学、生活方式、摄影集或内容创作类 Skill/产品；追求 *Monocle / Kinfolk* 纸本翻页质感、零网页组件味与严格音画对齐
+- **适用内容**：杂志风图文 / 排版类 AI Skill 宣传片、品牌画册与城市特刊翻页导读、编辑部版式与视觉审美科普口播
+- **不适合**：侧重豆包工作/飞书文档等软件界面实操录屏的教程（用 `editorial-explainer`）；侧重统计学粒子物理的暗夜数据科普（用 `data-physics-cinema`）
+- **需要准备**：可选真实官方 `logoImage`、配色主题、按叙事编排 6 种 `scenes[]` 原语（`photo-masthead` / `blueprint-morph` / `flipbook` / `fullbleed-wall` / `desk-fan` / `colophon-outro`）与 3:4 画报成品图（支持 `cuePhrase` 绑定旁白词自动定拍）
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `editorial-flipbook`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
+- **示例配方**：[editorial-flipbook-example.json](../engines/launch/examples/editorial-flipbook-example.json)
+
+### `spatial-odyssey` · 一镜到底 3D 空间运镜大片（真实软件开场 + 旋转卫星星图 + 四岛俯冲 · 素材约束）
+
+- **画面**：`4200×4200` 深空无限画布（`midnight-cosmos` / `deep-slate` / `warm-obsidian`）+ 真实日常办公软件开场（红褐顶栏 PowerPoint 窗口逐页点击真实案例缩略图）→ 镜头拉远解体成 **13 节点行星公转星图**（三层同心罗盘环反向旋转 + 8 张真实作品卫星图卡沿 `R=780` 圆形轨道持续公转且自动反向补偿保持水平 + 中央通透发光枢纽）→ 镜头丝滑俯冲飞入 4 座动态/高清主岛（支持实录 MP4 自动 10fps 抽帧、`framesDir` 或静图，第 3→4 岛间可悬浮一句需求卡片）→ 拉回四岛同屏运转星图终章；内置强鼓点实录电子摇滚配乐 `Cutting Edge`（CC BY 4.0，自动人声频段避让 EQ）与自然口播描边字幕
+- **选它的信号**：宣传空间演示、无限画布、白板协作、多场景作品集或对比传统线性 PPT 的产品与 AI Skill；需要用一镜到底 3D 缩放旋转运镜直观演出「全局鸟瞰 → 局部深入」
+- **适用内容**：空间演示 / 无限画布 / 交互作品集类 AI Skill 宣传片、建筑与旅游路线导览演示、多场景 MP4 实录沉浸式串联口播
+- **不适合**：追求暖纸杂志翻页手感的内容（用 `editorial-flipbook`）；侧重飞书/豆包办公界面的周报教程（用 `editorial-explainer`）
+- **需要准备**：`brand`（含真实 `logoImage`）、`opener.slides[]`（真实案例图模拟日常 PPT 翻页）、`orbit.satellites[]`（可选 8 张卫星图）、`islands[4]`（支持 `video` MP4 / `framesDir` / `image` 与可选 `promptCard`）及 `finale`
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `spatial-odyssey`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
+- **示例配方**：[spatial-odyssey-example.json](../engines/launch/examples/spatial-odyssey-example.json)
+
+### `fx-magnifier-cinema` · 暗黑动感花字 + 光学放大镜实录大片（原比例零裁切 · 素材约束）
+
+- **画面**：暗黑炫酷舞台 + 金属渐变/镂空大字/斜贴霓虹彩带/发光画笔下划线无边框设计感花字（彻底淘汰素薄边框卡片）+ **100% 原比例零裁切实机视频/序列播放**（9:16 竖屏与 16:9 横屏原比例完整入画，标题/KPI/边缘绝不被切）+ **2D Canvas 确定性帧序列渲染**（杜绝无头 Metal Chrome 缓存定格）+ **430px 真光学圆镜放大镜**（精准 `(fx, fy)` 靶环与圆切线光锥投影，实时 `1.6×–2.8×` 放大播放中的特效细节）+ 底部双色 36 柱声波律动与 `ttsSpoken` 多音字安全口播
+- **选它的信号**：展示动效视频、节奏图表、特效/剪辑软件或高信息密度动态可视化，既要完整呈现原比例实机画面，又要同屏用光学放大镜精准定位放大局部特效
+- **适用内容**：节奏图表 / 动态数据视频 / 音画特效工具类 AI Skill 宣传片、实录视频局部细节拆解、9:16 / 16:9 录屏在 3:4 画幅下的零裁切高能口播
+- **不适合**：偏亮色暖纸手账生活图文风格（用 `creator-atelier`）；偏办公文档改数教学（用 `editorial-explainer`）
+- **需要准备**：`brand`（含真实 `logoImage`）、`opener`（完整原比例 `video`/`framesDir`/`image` + 花字印章）、`specMetrics[]`、`magnifierShowcases[]`（含 `(fx, fy, zoom, color, label)` 精准放大坐标与可选动态扫点 `fxStart/fxEnd`）、`studio`（微调指令与实机预览）及 `finale`
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `fx-magnifier-cinema`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
+- **示例配方**：[fx-magnifier-cinema-example.json](../engines/launch/examples/fx-magnifier-cinema-example.json)
+
+### `creator-atelier` · 暖纸创作者工坊 + 多端真机预览大片（3D 扇展卡片 + Canvas 实录 · 素材约束）
+
+- **画面**：暖奶白手账点阵纸（`warm-coral` / `matcha-cream` / `apricot-ink`）+ 柔和彩晕与无边框斜贴胶带渐变花字 + 开场 4 张 `3:4` 封面 3D 扇形展开 → 多赛道 3 连页实拍摊开与底部公式宣言 → **2D Canvas 确定性实录工作台**（图文翻页与一键复制文案实机演示）→ **2D Canvas 实时多端/多主题切换实录**（`PC ⇄ Pad ⇄ 手机` + 浅/暖/深色，底部联动步进高亮条零定格）+ 阳光轻快配乐与 `ttsSpoken` 多音字安全口播
+- **选它的信号**：宣传图文笔记、内容创作、社媒发布、响应式多端预览或生活方式类 AI Skill/工具；拥有多组 `3:4` 实拍封面与真实 HTML 工作台/多端切换录屏序列
+- **适用内容**：自媒体图文笔记 / 社媒发布平台类 AI Skill 宣传片、多赛道视觉模版展演、真实交互预览页与 `PC/Pad/手机` 响应式切换口播演示
+- **不适合**：暗黑炫酷动效与光学放大镜拆解（用 `fx-magnifier-cinema`）；传统书脊 3D 翻页报刊亭杂志风（用 `editorial-flipbook`）
+- **需要准备**：`brand`（含真实 `logoImage`）、`palette`、`opener`（最多 4 张 `3:4` 封面与胶带花字）、`tracks[]`（最多 4 赛道 × 3 张 `3:4` 实拍卡）、`workspaceDemo`（实机工作台序列）、`devicePreviewDemo`（多端切换序列 + `steps[]` 步进标签）及 `finale`
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `creator-atelier`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
+- **示例配方**：[creator-atelier-example.json](../engines/launch/examples/creator-atelier-example.json)
+
+
 ## 发布与宣传
 
 ### `launch-showcase` · 代码游标宣言 + 能力快闪（素材约束）
@@ -248,10 +324,20 @@
 - **选它的信号**：潮牌/硬件发布会质感、巨字强视觉冲击力；无旁白纯鼓点卡点、按明确章节盘点多类产品成品
 - **适用内容**：开源视觉仓库 / AI 产品大版本发布、设计工具/图文引擎/看板产品商业级宣发、硬件或 App 高燃新品 Drop 预告
 - **不适合**：需要口播解说细节的深度教程；温馨生活类 vlog
-- **需要准备**：品牌名、2–5 个分类章节（支持 `cobalt` / `wireframe` / `repeat-wall` / `crimson-drop` 四种视觉风格，兼容 `framesDir` 录屏、静态图与 `browserBar` 网页预览框）、安装命令
+- **需要准备**：品牌名、可选真实官方 `logoImage`、2–5 个分类章节（支持 `cobalt` / `wireframe` / `repeat-wall` / `crimson-drop` 四种视觉风格，兼容 `framesDir` 录屏、静态图与 `browserBar` 网页预览框）、安装命令
 - **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
 - **实现**：引擎 `launch`，机制 `kinetic-drop-launch`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
 - **示例配方**：[kinetic-drop-launch-example.json](../engines/launch/examples/kinetic-drop-launch-example.json)
+
+### `product-story-demo` · 文章/功能演示商业片（天蓝纯白工作台 · 素材约束）
+
+- **画面**：天蓝柔和摄影棚底色（支持 `sky` / `warm-ivory` / `mint` / `indigo` 配色）+ 浮空纯白 macOS 应用窗 + 真实官方 Icon（未传不自造）+ 矢量光标点击触发 + 3D 透视实机成品展台 + 浅/深色双场景画廊 + 硬切纯白品牌终章；内置 `studio_fonts.py` 6 套锁定字体方案，按旁白自动精准定拍与单数据源字幕
+- **选它的信号**：要把一篇功能介绍文章、Skill 宣传稿或产品教程转成专业演示短视频；有明确旁白脚本，需要「痛点开场 → 发指令/附数据 → 实机成品演示 → 多场景画廊 → 纯白品牌收尾」的通用范式
+- **适用内容**：AI Skill / 智能体功能介绍视频、软件/SaaS/效率工具文章转演示视频、产品更新发布与场景案例解读、技术或方法论长稿转口播演示片
+- **不适合**：不需要旁白的纯电音快闪（用 `art-style-flash` 或 `kinetic-drop-launch`）；传统榜单排名
+- **需要准备**：可选真实官方 `logoImage`、字体方案 `fontPreset`、按叙事顺序组合的 `scenes[]`（支持 `opener-laptop` / `kinetic-title` / `prompt-chat` / `perspective-showcase` / `scene-gallery` / `outro-brand`）与真实成品截图/录屏
+- **画幅**：3:4（支持 `aspect` 切换 9:16 / 16:9 / 1:1）
+- **实现**：引擎 `launch`，机制 `product-story-demo`，字段规范见 [template-spec.md](../engines/launch/references/template-spec.md)
 
 
 ## 地图与路线

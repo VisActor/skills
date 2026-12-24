@@ -1,0 +1,59 @@
+{
+  "mechanism": "creator-atelier",
+  "palette": "warm-coral",
+  "fontPreset": "kinetic-pop",
+  "voiceGender": "female",
+  "bpm": 118,
+  "brand": {
+    "name": "NoteAtelier",
+    "kicker": "CREATOR WORKSPACE"
+  },
+  "opener": {
+    "title": "一句话，组图文案预览全做好",
+    "spoken": "有想法和实拍图却卡在排版？丢给创作工作台，一次把高清组图、正文话题和多端预览全做好。",
+    "callouts": [
+      { "tag": "01 · 高清组图", "title": "原生排版不糊字" },
+      { "tag": "02 · 完整文案", "title": "标题正文话题齐" },
+      { "tag": "03 · 多端预览", "title": "PC / 手机随心切" }
+    ]
+  },
+  "tracksTitle": "四大高频内容场景全覆盖",
+  "tracksSpoken": "针对穿搭、旅行、美食、情感四个高频场景，按模块化叙事结构直出原生高清图，绝不重绘毁掉原图。",
+  "tracks": [
+    { "num": "01", "tape": "TRACK 01 · 穿搭", "name": "精简衣橱三层法", "sub": "格纹拆解 · 剪贴手账双风格", "color": "#ff3252", "titleClass": "hz-coral" },
+    { "num": "02", "tape": "TRACK 02 · 旅行", "name": "城市漫步攻略", "sub": "摄影杂志 · 实景路线标注", "color": "#0d9488", "titleClass": "hz-teal" }
+  ],
+  "formula": {
+    "leftNum": "6",
+    "leftTitle": "种爆款叙事结构",
+    "leftSub": "总览拆解 · 步骤教程 · 对比避坑",
+    "rightNum": "HTML",
+    "rightTitle": "原生直出高清图",
+    "rightSub": "字迹锐利 · 绝不重绘毁原图"
+  },
+  "workspaceDemo": {
+    "title": "高清组图 + 文案话题同步生成",
+    "spoken": "左边翻看连贯多页高清轮播，右边同步配齐标题、正文和话题，一键复制或打包下载。",
+    "callouts": [
+      { "tag": "LEFT · 连贯高清图", "title": "实机翻页核对版式" },
+      { "tag": "RIGHT · 标题正文话题", "title": "整套文案一键复制" },
+      { "tag": "EXPORT · 打包交付", "title": "全套原图直接下载" }
+    ]
+  },
+  "devicePreviewDemo": {
+    "title": "PC · Pad · 手机一键实时切换",
+    "spoken": "发帖前点开离线预览页，直接切换电脑、平板和手机三种画幅，以及深色、浅色和暖色背景。",
+    "steps": [
+      { "kicker": "DESKTOP", "label": "PC 网页端", "startP": 0.15, "endP": 0.36, "color": "#ff3252" },
+      { "kicker": "TABLET",  "label": "Pad 平板",  "startP": 0.36, "endP": 0.56, "color": "#0d9488" },
+      { "kicker": "MOBILE",  "label": "手机真机",  "startP": 0.56, "endP": 0.76, "color": "#ff3252" },
+      { "kicker": "THEMES",  "label": "浅 / 暖 / 深色", "startP": 0.76, "endP": 1.01, "color": "#d97706" }
+    ]
+  },
+  "finale": {
+    "tagline": "把草稿箱里的想法，一次做成可发布的成品图文",
+    "chips": ["四大热门赛道", "图文话题同步交付", "PC / Pad / 手机预览"],
+    "cta": "立即开启创作工作台",
+    "spoken": "现在就把你的想法丢进去试试吧。"
+  }
+}

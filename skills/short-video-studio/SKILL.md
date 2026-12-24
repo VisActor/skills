@@ -1,10 +1,10 @@
 ---
 name: short-video-studio
-description: 当用户需要制作抖音等自媒体短视频（口播、榜单、测评、对比、照片叙事、产品快闪或 3D 地图路线）时触发；不适用于纯静态图文或实拍文生视频。内置 21 套按展现形式命名的纯代码模版，自动路由并交付带官方双音色旁白、逐字花字字幕与合规配乐的有声 MP4 及可编辑 HTML 工程。
+description: 当用户需要制作抖音等自媒体短视频（口播、榜单、测评、对比、照片叙事、暖纸宋体口播教程、暗夜数据物理科普大片、纸本翻页画报电影、一镜到底 3D 空间运镜大片、暗黑花字光学放大镜实录大片、暖纸创作者工坊多端预览大片、产品快闪或 3D 地图路线）时触发；不适用于纯静态图文或实拍文生视频。内置 28 套按展现形式命名的纯代码模版，自动路由并交付带官方双音色旁白、锁定多字体排版、逐字字幕与合规配乐的有声 MP4 及可编辑 HTML 工程。
 license: LicenseRef-Proprietary
 metadata:
   display_name: "VisActor-爆款短视频"
-  version: "2.11.0"
+  version: "2.18.0"
   requires:
     python: ">=3.10"
     python_packages: ["numpy", "Pillow>=10,<13"]
@@ -64,6 +64,13 @@ metadata:
 | 照片举例 + 观点讲解（有人物/实物原照） | `scrapbook` / `torn-collage` / `snapshot-polaroid` | 素材 | — |
 | 拆解某博主/品牌/作者的风格 | `style-breakdown` 博主风格拆解 | 素材 | — |
 | 讲配色 | `color-formula` 配色公式色卡 | 素材 | — |
+| 教程/科普口播讲解（AI Skill / 工具实操：暖纸宋体 + 豆包工作与飞书云文档实机模拟 + 2.2× 局部放大镜） | `editorial-explainer` 暖纸宋体口播教程 | 素材 | `data-physics-cinema` / `product-story-demo` |
+| 数据故事/统计反转科普（暗夜粒子物理：真实 CSV 粒子分箱变形 + 箱线离群点 + 散点冲击波反转 + 模型监视器） | `data-physics-cinema` 暗夜数据物理科普大片 | 通用 | `editorial-explainer` / `concept-explainer` |
+| 杂志画报/排版美学/图文创作导读（暖纸 3D 翻页书 + 蓝图擦现 + 三栏满版画报墙 + 阳光咖啡馆 Bossa + 逐词锁步） | `editorial-flipbook` 纸本翻页画报电影 | 素材 | `editorial-explainer` / `style-breakdown` |
+| 空间演示/无限画布/多场景交互作品集（真实 PPT 开场 + 13 节点旋转卫星星图 + 一镜到底四岛俯冲 + 强鼓点配乐） | `spatial-odyssey` 一镜到底 3D 空间运镜大片 | 素材 | `editorial-explainer` / `eclipse-cinema` |
+| 动效视频/节奏图表/特效软件实录拆解（100% 原比例零裁切视频 + 430px 真光学放大镜精准局部放大 + 暗黑设计感花字 + 2D Canvas 帧序列） | `fx-magnifier-cinema` 暗黑动感花字 + 光学放大镜实录大片 | 素材 | `spatial-odyssey` / `eclipse-cinema` |
+| 自媒体图文笔记/创作者工坊/多端预览实录（暖奶白点阵手账 + 3D 扇展 3:4 卡片 + 多赛道 3 连页 + 2D Canvas PC/Pad/手机多端切换实录） | `creator-atelier` 暖纸创作者工坊 + 多端真机预览大片 | 素材 | `editorial-flipbook` / `editorial-explainer` |
+| 文章/Skill/产品功能介绍转演示视频（有旁白脚本、亮色天蓝工作台范式） | `product-story-demo` 文章/功能演示商业片 | 素材 | `editorial-explainer` / `eclipse-cinema` |
 | 产品/开源仓库/Agent Skills 宣传（128 BPM 无旁白分章节多风格快闪） | `art-style-flash` 艺术史风格快闪 | 素材 | `kinetic-drop-launch` / `launch-showcase` |
 | 产品/开源仓库商业级发布（120 BPM 无旁白巨字卡点 Drop） | `kinetic-drop-launch` 潮牌/硬件发布会巨字卡点 | 素材 | `art-style-flash` / `launch-showcase` |
 | AI 工具/开发者产品极简高级感发布片 | `eclipse-cinema` 黑曜石日蚀微距大片 | 素材 | `hardware-3d-reel` / `launch-showcase` |
@@ -87,6 +94,14 @@ metadata:
   - 配方中可通过 `voiceGender: "female" | "male"`（或 `global.voice.gender`）切换男女声，`--tts auto` 会在云容器内按需自动安装并调用 `edge-tts`，不连接任何内网开发机。**严禁使用 `XiaoyiNeural`、`XiaoxiaoNeural`、`YunyangNeural` 等任何第三种音色**；**概念/哲学讲解（`concept-explainer`）等口播类模版必须合成真实旁白，除非用户明确要求静音视频，严禁使用 `--tts none` 交付无旁白成片**。
 - **标准化「点赞·收藏·关注」互动结尾模版（CTA Outro Template，全工坊 21 套模版全覆盖）**：全部 5 大引擎（`narrative`、`ranking`、`geo-route`、`photo-story`、`launch`）结尾均内置短视频原生「点赞 · 收藏 · 关注」三连动画组件（`scripts/shortvideo_fx.py`），支持在配方中通过 `cta: { enabled: true, style: "compact" | "endcard", prompt: "...", question: "评论区聊聊...", handle: "@账号名", actions: ["点赞", "收藏", "关注"] }` 切换轻巧浮条或独立片尾互动幕，也可设为 `cta: false` 关闭。
 - **产品宣传多图展示与排版规范（`launch-showcase`）**：展示多张静态作品图时，禁止平铺密集小图网格，优先使用 `waterfall`（三栏反向错速瀑布流）或 `live-media` 双模式画廊（`concave-ribbon` 浅色极简 3 轨曲面流 / `depth-flythrough` 暗黑深空 3D 纵深穿透画廊，相邻多图章节明暗交替防重复）；标题采用「能力名 · 效果」无副标题无外边框极简布局，内置 `text-wrap: balance` 与单行品牌锁定，杜绝孤字换行与拖尾破折号。
-- **短视频原生花字与标注美学（去 HTML / SaaS 卡片化）**：所有排名标注、数据标签、地图浮标与片头大字统一采用底层短视频花字组件（`scripts/shortvideo_fx.py`：粗黑描边 `paint-order: stroke fill`、硬偏移阴影、斜贴高光胶带与亮色综艺角标），字幕采用无黑框纯白粗黑描边花字，彻底告别 HTML 圆角灰框与网页后台卡片风格。
+- **统一锁定字体体系与真实官方 Icon 铁律（杜绝素黑系统字体与自造假 Icon）**：
+  - `scripts/studio_fonts.py` + `assets/font-lock.json` 为发布与演示类模版提供 6 套锁定字体预设（`fontPreset`: `doubao-clean` / `editorial-serif` / `kinetic-pop` / `tech-cinema` / `editorial-warm` / `bold-poster`），按文案字符集精准拉取并 SHA-256 校验 `Noto Sans SC`、`Noto Serif SC`、`Barlow Condensed`、`Long Cang`，并随包内置离线 `Smiley Sans`（得意黑）、`Syne`、`Space Grotesk`，渲染器在抓帧前强制等待 `window.__STUDIO_FONTS_READY__` 与 `document.fonts.ready` 解码完成。
+  - **严禁凭空捏造产品/Skill 图标**：有官方图标时必须传入真实本地图片 `logoImage`；未拿到真实图标时自动隐藏图标槽位，禁止用单字方块或点阵图冒充官方 Icon。
+- **短视频原生花字与标注美学（去 HTML / SaaS 卡片化）**：所有排名标注、数据标签、地图浮标与片头大字统一采用底层短视频花字组件（`scripts/shortvideo_fx.py`：粗黑描边 `paint-order: stroke fill`、硬偏移阴影、斜贴高光胶带与亮色综艺角标）以及无边框渐变花字、镂空幽灵数字、发光画笔下划线，字幕采用无黑框纯白粗黑描边花字，彻底告别 HTML 圆角灰框与素薄边框卡片风格。
+- **实录视频原比例零裁切 + 2D Canvas 确定性序列渲染 + 多音字 TTS 读音安全**：
+  - 在 `3:4` 画布中嵌入 `9:16` 或 `16:9` 实机视频/网页录屏时，容器必须严格按原比例留白展示，严禁 `object-fit: cover` 裁切顶栏、KPI 与边缘内容。
+  - 凡是在无头 Metal Chrome 下播放高分辨率录屏/视频抽帧序列，统一使用 `<canvas>` + `ctx.drawImage()` 确定性绘制（不依赖 `will-change` 静态层上的 `<img src>` 刷新与被节流的 `requestAnimationFrame`），彻底杜绝成片画面定格。
+  - 遇中文多音字易误读场景（如「一行/排行/行业」读 `háng`），配方支持 `ttsSpoken` 与 `spoken` 分离：屏幕字幕显示准确汉字，TTS 合成使用同音字确保读音零出错。
 - **零文生视频**：所有画面由 HTML/CSS/SVG/Canvas/WebGL/GSAP 逐帧确定性渲染，禁止改用文生视频模型。
-- **引擎文档**：各引擎保留完整字段规范与写稿方法——[讲解类](engines/narrative/references/template-spec.md)、[榜单对比类](engines/ranking/references/template-spec.md)、[发布宣传类](engines/launch/references/template-spec.md)、[照片叙事类](engines/photo-story/ENGINE.md)、[地图路线类](engines/geo-route/ENGINE.md)。
+- **教程与科普讲解类铁律（`editorial-explainer`，详见 [教程类制作指南](references/tutorial-explainer-guide.md)）**：制作工具/Skill/数据产品教程与科普讲解视频时，优先选用 `editorial-explainer`（7 种场景原语自由组合），遵循「**真实工作台模拟（豆包工作左栏 + 欢迎态消除空白 + 发送切对话流 + 底部工具栏）+ 真实飞书云文档模拟（顶栏/目录/悬浮工具条/右侧改数抽屉/卡片顶缘无遮挡同步提示）+ `canvasRect()` 动态光标对齐 + `1.6×–2.3×` 像素级放大镜 + 无水印 2×/4K 高清图 + 领域中立可配置配方**」六项标准，严禁简陋空白弹窗或硬编码业务文案。
+- **引擎文档**：各引擎保留完整字段规范与写稿方法——[教程类指南](references/tutorial-explainer-guide.md)、[讲解类](engines/narrative/references/template-spec.md)、[榜单对比类](engines/ranking/references/template-spec.md)、[发布宣传类](engines/launch/references/template-spec.md)、[照片叙事类](engines/photo-story/ENGINE.md)、[地图路线类](engines/geo-route/ENGINE.md)。

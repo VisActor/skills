@@ -16,7 +16,7 @@ VisActor Skills 提供图表、看板、数据故事和海报相关的技能，�
 | [unit-data-storytelling](skills/unit-data-storytelling/SKILL.md) | 用单元可视化讲述交互式数据故事，每个数据单元代表一条记录或固定数量。在随滚动推进的全屏画面中，点阵可以聚成读者熟悉的形象，再以粒子动画散开，按时间、类别或数值重排，让读者看见个体在整体中的位置。 |
 | [editorial-magazine](skills/editorial-magazine/SKILL.md) | 杂志风图文：新闻、生平、穿搭、旅行、时序故事与科普，默认采用手机易读的 3:4 版，保留经典 9:16 版，导出 HTML / PNG |
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | 自媒体爆款图文笔记，覆盖穿搭、旅行、美食、情感，包含文案、逐页脚本、可编辑 HTML 与 PNG 导出 |
-| [short-video-studio](skills/short-video-studio/SKILL.md) | VisActor-爆款短视频：面向抖音等自媒体的纯代码短视频工坊，内置 21 套按展现形式命名的模版（仿真聊天、概念图解、金字塔/倒数/从夯到拉/红黑榜、等量 PK、照片叙事、产品快闪发布与 3D 地图路线），交付有声 MP4、可编辑 HTML 工程与配方 |
+| [short-video-studio](skills/short-video-studio/SKILL.md) | VisActor-爆款短视频：面向抖音等自媒体的纯代码短视频工坊，内置 28 套按展现形式命名的模版（仿真聊天、概念图解、金字塔/倒数/从夯到拉/红黑榜、等量 PK、照片叙事、暖纸口播教程、暗夜数据物理大片、纸本 3D 翻页画报、一镜到底空间运镜、暗黑花字光学放大镜、暖纸创作者工坊多端预览、产品快闪发布与 3D 地图路线），交付有声 MP4、可编辑 HTML 工程与配方 |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | 人物生平海报：照片墙、中心网格、照片环与可编辑时间线 |
 | [person-poster](skills/person-poster/SKILL.md) | 人物主导的数据信息图，原生 VChart 图表、可编辑 HTML 与高清 PNG |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | 经营概览、指标监测与专题分析，支持筛选联动和进一步探索 |
