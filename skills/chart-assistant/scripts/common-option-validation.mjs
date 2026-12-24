@@ -18,6 +18,29 @@ const ordinaryStackTemplates = new Set(['bar', 'area', 'mekko']);
 const columnDataTypes = new Set(['number', 'date', 'text']);
 const formatDataTypes = new Set(['digit', 'percent', 'permil']);
 const inheritedFontKeys = ['fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'fontStyle'];
+const scaleUnitSymbols = {
+  CN_K: '千',
+  CN_W: '万',
+  CN_BW: '百万',
+  CN_QW: '千万',
+  CN_Y: '亿',
+  K: 'K',
+  M: 'M',
+  B: 'B'
+};
+
+function postfixDuplicatesScaleSymbol(postfix, symbol) {
+  if (typeof postfix !== 'string' || typeof symbol !== 'string') return false;
+  const trimmedSymbol = symbol.trim();
+  const trimmedPostfix = postfix.trimStart();
+  if (!trimmedSymbol || !trimmedPostfix) return false;
+  if (/^[A-Za-z]+$/.test(trimmedSymbol)) {
+    if (!trimmedPostfix.startsWith(trimmedSymbol)) return false;
+    const nextChar = trimmedPostfix.slice(trimmedSymbol.length, trimmedSymbol.length + 1);
+    return !nextChar || !/[A-Za-z]/.test(nextChar);
+  }
+  return trimmedPostfix.startsWith(trimmedSymbol);
+}
 
 // 只检查样式中的确定性几何关系；不解释业务数据、target 或动态样式函数。
 // 仅合并确定适用于全部图元的覆盖；业务组/单图元的匹配交给运行时。
@@ -139,7 +162,7 @@ export function validateTextureLayouts(input, location = 'input') {
   return failures;
 }
 
-function validateNumberPresentation(format, path) {
+function validateNumberPresentation(format, path, inherited = {}) {
   if (!object(format)) return [];
   const failures = [];
   if (format.significantDigits !== undefined &&
@@ -149,25 +172,115 @@ function validateNumberPresentation(format, path) {
   if (format.unitSymbol !== undefined && typeof format.unitSymbol !== 'string') {
     failures.push(`${path}.unitSymbol: must be a string.`);
   }
+  const effectiveUnit = format.unit !== undefined ? format.unit : inherited.unit;
+  const defaultSymbol = typeof effectiveUnit === 'string' ? scaleUnitSymbols[effectiveUnit] : undefined;
+  const inheritedSymbol = format.unit !== undefined && format.unit !== inherited.unit ? undefined : inherited.unitSymbol;
+  const effectiveSymbol = typeof format.unitSymbol === 'string'
+    ? format.unitSymbol
+    : typeof inheritedSymbol === 'string'
+      ? inheritedSymbol
+      : defaultSymbol;
+  if (defaultSymbol && postfixDuplicatesScaleSymbol(format.postfix, effectiveSymbol)) {
+    const remainder = format.postfix.trimStart().slice(effectiveSymbol.trim().length);
+    const suggestion = remainder ? `use postfix ${JSON.stringify(remainder)} or unitSymbol` : 'omit the duplicated postfix or customize unitSymbol';
+    failures.push(
+      `${path}.postfix: unit ${JSON.stringify(effectiveUnit)} already outputs ${JSON.stringify(effectiveSymbol)}, ` +
+      `so postfix ${JSON.stringify(format.postfix)} duplicates it; ${suggestion}.`
+    );
+  }
   if (object(format.contentFormat)) {
+    const nextInherited = { unit: effectiveUnit, unitSymbol: effectiveSymbol };
     Object.entries(format.contentFormat).forEach(([key, value]) => {
-      failures.push(...validateNumberPresentation(value, `${path}.contentFormat[${JSON.stringify(key)}]`));
+      failures.push(...validateNumberPresentation(value, `${path}.contentFormat[${JSON.stringify(key)}]`, nextInherited));
     });
   }
   return failures;
 }
 
-function validateComponentNumberPresentation(config, at) {
+function inspectFormatConfigsInTree(root, rootPath) {
   const failures = [];
   const visit = (value, path) => {
     if (Array.isArray(value)) return value.forEach((item, i) => visit(item, `${path}[${i}]`));
     if (!object(value)) return;
     Object.entries(value).forEach(([key, item]) => {
       if (key === 'formatConfig') failures.push(...validateNumberPresentation(item, `${path}.${key}`));
-      else if (!['data', 'target', 'selector'].includes(key)) visit(item, `${path}.${key}`);
+      else if (!['data', 'values', 'target', 'selector'].includes(key)) visit(item, `${path}.${key}`);
     });
   };
-  visit(config, `${at}.options.config`);
+  visit(root, rootPath);
+  return failures;
+}
+
+function inspectColumnFormatPresentations(data, path) {
+  if (!object(data) || data.type !== 'standard') return [];
+  let value = data.value;
+  const valuePath = `${path}.value`;
+  if (typeof value === 'string') {
+    try { value = JSON.parse(value); }
+    catch { return []; }
+  }
+  if (!object(value) || !Array.isArray(value.columnFormats)) return [];
+  const failures = [];
+  value.columnFormats.forEach((column, index) => {
+    failures.push(...validateNumberPresentation(column?.dataFormat, `${valuePath}.columnFormats[${index}].dataFormat`));
+  });
+  return failures;
+}
+
+// 仅检查确定性的数值格式配置（含保存态优先策略），不改动输入也不执行全量结构校验。
+export function validateNumberPresentations(input, location = 'input') {
+  const failures = [];
+  const inspectChart = (options, at) => {
+    if (!object(options)) return;
+    failures.push(...inspectColumnFormatPresentations(options.data, `${at}.data`));
+    if (options.config !== undefined) failures.push(...inspectFormatConfigsInTree(options.config, `${at}.config`));
+    if (options.spec !== undefined) failures.push(...inspectFormatConfigsInTree(options.spec, `${at}.spec`));
+    for (const key of ['modelSpec', 'dataGroupSpec', 'marker']) {
+      if (options[key] !== undefined && !(object(options.config) && options.config[key] !== undefined)) {
+        failures.push(...inspectFormatConfigsInTree(options[key], `${at}.${key}`));
+      }
+    }
+  };
+  const inspectElements = (elements, path, saved) => {
+    if (!Array.isArray(elements)) return;
+    elements.forEach((element, index) => {
+      const key = saved ? 'attribute' : 'options';
+      if (element?.type === 'chart') inspectChart(element[key], `${path}[${index}].${key}`);
+    });
+  };
+  const inspectSaved = (layers, path) => {
+    if (!Array.isArray(layers)) return;
+    layers.forEach((layer, index) => {
+      inspectElements(layer?.elements, `${path}[${index}].elements`, true);
+      if (Array.isArray(layer?.businessCompositions)) {
+        layer.businessCompositions.forEach((comp, compIndex) => {
+          failures.push(...inspectColumnFormatPresentations(
+            comp?.dataset?.data,
+            `${path}[${index}].businessCompositions[${compIndex}].dataset.data`
+          ));
+        });
+      }
+    });
+  };
+  if (Array.isArray(input)) inspectSaved(input, location);
+  else if (object(input)) {
+    const saved = input.editorData ?? input.browserData;
+    if (saved !== undefined) inspectSaved(saved, `${location}.${input.editorData != null ? 'editorData' : 'browserData'}`);
+    else if (object(input.commonOption)) inspectElements(input.commonOption.elements, `${location}.commonOption.elements`, false);
+    else inspectElements(input.elements, `${location}.elements`, false);
+  }
+  return failures;
+}
+
+function validateComponentNumberPresentation(options, at) {
+  const failures = [];
+  if (options.config !== undefined) failures.push(...inspectFormatConfigsInTree(options.config, `${at}.options.config`));
+  if (options.spec !== undefined) failures.push(...inspectFormatConfigsInTree(options.spec, `${at}.options.spec`));
+  for (const key of ['modelSpec', 'dataGroupSpec', 'marker']) {
+    if (options[key] !== undefined && !(object(options.config) && options.config[key] !== undefined)) {
+      failures.push(...inspectFormatConfigsInTree(options[key], `${at}.options.${key}`));
+    }
+  }
   return failures;
 }
 
@@ -458,7 +571,7 @@ export function validateCommonOption(commonOption, location = 'commonOption') {
       failures.push(...validateBusinessProtocols(options, at));
       failures.push(...validateModelSpec(options, at));
       failures.push(...validateStandardColumnFormats(options, at));
-      failures.push(...validateComponentNumberPresentation(options.config, at));
+      failures.push(...validateComponentNumberPresentation(options, at));
       failures.push(...validateLayerShareContent(options, at));
       failures.push(...validateAxisGroupLabelPlacement(options, at));
     }

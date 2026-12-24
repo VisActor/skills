@@ -5,7 +5,7 @@ import { open, link, unlink, access } from 'node:fs/promises';
 import { resolve, dirname, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { validateCommonOption, validateTextureLayouts } from './common-option-validation.mjs';
+import { validateCommonOption, validateNumberPresentations, validateTextureLayouts } from './common-option-validation.mjs';
 
 // 产品域名依据 chart-editor-app/src/utils/http.ts；新入口须部署后才可线上使用。
 export const DEFAULT_ENDPOINT = 'https://charteasy.visactor.com/api/v1/chart_assistant/export_image';
@@ -105,7 +105,7 @@ export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidt
     if (!singleChart) throw new Error('数值排序仅支持单图表 commonOption');
     input.commonOption = sortHorizontalRanking(input.commonOption, sortBy, sortOrder);
   }
-  // 导出时由完整结构校验一次覆盖纹理；独立请求构造仍保留原有纹理检查。
+  // 导出时由完整结构校验一次覆盖纹理与数值格式；独立请求构造仍保留这两项检查。
   // 保存态只检查实际保存配置，不检查 record 中的旧 commonOption。
   if (validateStructure && input.type === 'commonOption') {
     const errors = validateCommonOption(input.commonOption);
@@ -113,6 +113,8 @@ export function buildRequest(value, { width, height, layoutWidth, autoLayoutWidt
   } else {
     const textureErrors = validateTextureLayouts(input);
     if (textureErrors.length) throw new Error(`纹理参数无效：${textureErrors.join('\n')}`);
+    const formatErrors = validateNumberPresentations(input);
+    if (formatErrors.length) throw new Error(`数值格式参数无效：${formatErrors.join('\n')}`);
   }
   const targetLayoutWidth = layoutWidth ?? (singleChart ? autoLayoutWidth : undefined);
   return { protocol_version: '1.0', input, output: { format: 'png', ...(targetLayoutWidth !== undefined ? { layoutWidth: targetLayoutWidth } : {}), ...(width !== undefined ? { width } : {}), ...(height !== undefined ? { height } : {}), dpr, background } };

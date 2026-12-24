@@ -25,7 +25,7 @@ compatibility: 纯配置生成与解释只需包内资料可读；执行包内�
 
 - 原始数据或已读取为standard的Sheet/Base首次建内置图：`commonOption.elements[]` 使用 `id/type/position/options`，`chartType/data/config` 属于 `options`。完整编辑态 `ILayerData[].elements[]` 才使用 `id/type/rect/attribute`；不能混写或凭空拼装browserData。可信导出fixture、已有readback或用户明确提供ILayerData时可原样编辑/保存。详细结构读[DSL对应章节](references/dsl.md)。
 - commonOption的标准 `data.value` 是对象；保存态 `attribute.data.value` 通常序列化为JSON字符串。编辑完整record时保留原 `commonOption`、来源、尺寸模式、`dataVersion` 和未知字段；新数据省略未知版本。首次飞书卡片使用固定尺寸模式，字段和三种来源trigger由[卡片协议](references/feishu-doc-card.md)定义。
-- 不用ECharts、HTML或静态图片替代用户要的可编辑配置。只交付一种匹配当前任务的最终结构；产物用业务主题命名，不把DSL/record等实现名当标题。
+- 不用ECharts、HTML或静态图片替代用户要的可编辑配置。只交付一种匹配当前任务的最终结构；产物用业务主题命名，不把DSL/record等实现名当标题。用户只说“可编辑图表”且未提供飞书文档、也未限定“只要JSON/配置”时，默认同时交付可编辑配置和实际导出的PNG预览（缺导出能力时仅保留配置并说明缺口），不转去生成HTML网页。
 - 数据、图型、映射、来源和已有样式遵从用户授权。未知单位不从字段名猜；0、缺失、未到期、未定义分别保留。不同参照、百分点/相对增长、因果/前后变化不能互换；不把示例数值带入答案。口径或能力待定时，仅说明必要缺口，不自行补造替代结论。
 - 标题和普通标签写入实际 `modelSpec` 组件，不写加载白名单外的 `config.title/label`；`modelSpec`、`dataGroupSpec`、`markStyle` 分别负责组件、分组、单图元样式。内部ID按已验证模板契约或当前实例取得，不猜；字段与身份见[模型协议](references/model-spec.md)。
 - 风神透视图标注写入表格的 [attribute.pivotMarkers](references/pivot-markers.md)。普通图新建业务标注用[语义target](references/semantic-marker-anchors.md)，由Core解析坐标；API默认 `markerFormat:"editor-marker-authoring/v1"`、`markerCapabilityVersion:"core-semantic-v1"`，不恢复旧generatedMarkers生成路线。历史坐标只按兼容协议编辑，原生spec由Core实际导出。开发DSL不以发布版本作生成门禁，但不能据此声称线上可用。
@@ -74,6 +74,6 @@ MBB按通用部分、当前图型策略与默认设计生成规则读取；只�
 
 Skill自带DSL、协议和零npm依赖图片客户端，不自带飞书授权、数据源插件、CLI/MCP或凭证。涉及外部动作时才核对宿主能力与权限；纯配置生成不要求安装应用。创建飞书卡片统一用ISV版，按卡片协议确认安装、文档及来源权限，不能用“技能已加载”替代可用性证据。
 
-只交付DSL/卡片时默认不启动本地渲染、截图、保存重开循环或修编译环境，参考图任务也遵循本次指定的交付范围。用户要求图片时必须实际导出；明确要求看效果、视觉对照/验收或排查视觉问题时，才处理对应图面。系列连接线、三次贝塞尔等新能力直接按协议配置并采用运行时结果，不另加控制点计算、逐项自检或保存重开门槛。不重复探测已确认不可用的环境；未观察图面时不声称视觉核验通过。
+仅要求纯DSL/配置，或直接写入飞书卡片时，默认不启动额外PNG导出、本地渲染、截图、保存重开循环或修编译环境，参考图任务也遵循本次指定的交付范围。用户要求图片，或只说“可编辑图表”且未指定飞书文档时，导出PNG预览作为可视交付；明确要求看效果、视觉对照/验收或排查视觉问题时，才处理对应图面。系列连接线、三次贝塞尔等新能力直接按协议配置并采用运行时结果，不另加控制点计算、逐项自检或保存重开门槛。不重复探测已确认不可用的环境；未观察图面时不声称视觉核验通过。
 
 需要外部能力却缺少时，按[待定请求的交付前检查](references/validation.md#待定请求的交付前检查)说明实际完成项。新文档创建成功而插卡失败时保留文档并复用重试；结果不明先回读，不盲目重复创建或自行删除。
