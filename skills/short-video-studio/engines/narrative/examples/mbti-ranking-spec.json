@@ -1,0 +1,82 @@
+{
+  "mechanism": "mbti-ranking",
+  "questionTitle": "MBTI里哪个人格最吸引异性？",
+  "hookSpoken": "最吸引异性的MBTI，前五有你吗？",
+  "ttsRate": "+14%",
+  "bgmVolume": 0.22,
+  "topItems": [
+    {
+      "rank": 5,
+      "code": "INFJ",
+      "nickname": "提倡者 · 神性共情",
+      "dims": "温柔克制 × 一眼看透灵魂",
+      "reason": "外冷内热的宿命感，最懂你没说出口的脆弱",
+      "color": "#34d399",
+      "avatar": "assets/mbti_infj.jpg",
+      "spoken": "第五名，INFJ。温柔又清醒的宿命感，总能一眼看穿你没说出口的心事。"
+    },
+    {
+      "rank": 4,
+      "code": "ENFP",
+      "nickname": "快乐小狗 · 情绪太阳",
+      "dims": "热烈真诚 × 永远充满新鲜感",
+      "reason": "靠近就会被治愈，把平淡日常过成浪漫电影",
+      "color": "#fbbf24",
+      "avatar": "assets/mbti_enfp.jpg",
+      "spoken": "第四名，ENFP。永远热烈真诚的快乐小狗，靠近他就像晒到冬日暖阳。"
+    },
+    {
+      "rank": 3,
+      "code": "INTJ",
+      "nickname": "建筑师 · 慕强天花板",
+      "dims": "高智清醒 × 极致专一反差",
+      "reason": "对全世界高冷疏离，唯独把偏爱写进你的未来规划",
+      "color": "#a855f7",
+      "avatar": "assets/mbti_intj.jpg",
+      "spoken": "第三名，INTJ。高智感慕强天花板，对全世界高冷，却只对你流露反差温柔。"
+    },
+    {
+      "rank": 2,
+      "code": "ISTP",
+      "nickname": "鉴赏家 · 松弛感大佬",
+      "dims": "冷静靠谱 × 若即若离神秘感",
+      "reason": "情绪稳如泰山、动手能力拉满，越抓不住越让人上头",
+      "color": "#38bdf8",
+      "avatar": "assets/mbti_istp.jpg",
+      "spoken": "第二名，ISTP。松弛感与神秘感拉满，情绪极度稳定，越捉摸不透越让人上头。"
+    },
+    {
+      "rank": 1,
+      "code": "ENTP",
+      "nickname": "辩论家 · 智力性感之王",
+      "dims": "幽默风趣 × 推拉高手 × 灵魂共振",
+      "reason": "能接住所有奇思妙想，三分坏笑七分清醒的顶级拉扯感",
+      "color": "#facc15",
+      "avatar": "assets/mbti_entp.jpg",
+      "spoken": "第一名，ENTP！幽默与高智并存的推拉天花板，接得住你所有梗，灵魂共振直接拉满！"
+    }
+  ],
+  "pyramidOrder": [
+    "ENTP",
+    "ISTP",
+    "INTJ",
+    "ENFP",
+    "INFJ",
+    "ENTJ",
+    "ENFJ",
+    "INTP",
+    "ISFP",
+    "ESTP",
+    "INFP",
+    "ESFP",
+    "ISFJ",
+    "ESFJ",
+    "ESTJ",
+    "ISTJ"
+  ],
+  "pyramidSpoken": "完整十六型人格吸引力金字塔都在这张图里了，暂停看看你的MBTI排在第几层？",
+  "pyramidCta": "你的 MBTI 在第几层？评论区对号入座！",
+  "introBadge": "MBTI 16型人格图鉴",
+  "introSub": "来看看你的 MBTI 排第几？",
+  "pyramidTitle": "MBTI里哪个人格最吸引异性？ · 16型人格金字塔全榜"
+}

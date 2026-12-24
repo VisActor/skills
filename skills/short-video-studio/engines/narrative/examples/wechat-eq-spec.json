@@ -1,0 +1,55 @@
+{
+  "mechanism": "wechat-eq",
+  "contactName": "Crush 💭",
+  "contactEmoji": "🐱",
+  "chatTime": "上午 10:42",
+  "incomingText": "刚睡醒～",
+  "incomingSticker": "assets/sleepy_cat.jpg",
+  "hookSpoken": "对方发刚睡醒怎么回？看这四种！",
+  "ttsRate": "+12%",
+  "bgmVolume": 0.18,
+  "rounds": [
+    {
+      "badge": "❌ 踩雷示范：查户口型",
+      "tone": "bad",
+      "reply": "怎么睡到这么晚？快起来吃早饭了。",
+      "theirReaction": "哦好（瞬间冷场…）",
+      "subtext": "像班主任查岗一样说教，瞬间把暧昧分享欲浇灭，对方根本没法往下接。",
+      "score": "-20",
+      "spoken": "先避雷查户口型：怎么睡到这么晚，快去吃早饭。爹味说教，一秒把天聊死。"
+    },
+    {
+      "badge": "第一种：暧昧拉扯型",
+      "tone": "good",
+      "reply": "巧了，我也在床上呢，咋没看见你？",
+      "theirReaction": "哈哈哈讨厌，你在想什么呢！",
+      "subtext": "用错位空间感制造一点点无伤大雅的小暧昧，瞬间激活情绪波动。",
+      "score": "+45",
+      "spoken": "第一种，暧昧拉扯型：巧了，我也在床上呢，咋没看见你？用空间错位制造轻松推拉。"
+    },
+    {
+      "badge": "第二种：幽默反撩型",
+      "tone": "good",
+      "reply": "昨晚在我梦里跑了一整晚，怪不得睡到现在才醒。",
+      "theirReaction": "切，嘴这么甜跟谁学的～",
+      "subtext": "把对方赖床顺势接成「梦见你」，不油腻又暗戳戳表露好感。",
+      "score": "+50",
+      "spoken": "第二种，幽默反撩型：昨晚在我梦里跑了一整晚，怪不得睡到现在才醒。自然植入想念。"
+    },
+    {
+      "badge": "第三种：顺势邀约型",
+      "tone": "good",
+      "reply": "刚醒就向我报备呀？奖励你中午跟我去吃顿好的！",
+      "theirReaction": "好呀！吃什么你定～",
+      "subtext": "先曲解成「主动报备」拉近关系，再丝滑抛出线下约饭钩子，水到渠成。",
+      "score": "+60",
+      "spoken": "第三种，顺势邀约型：刚醒就向我报备呀，奖励你中午跟我去吃顿好的！直接把线上聊推向线下见面。"
+    }
+  ],
+  "outroTitle": "高情商回话 3 招公式 · 建议收藏",
+  "outroSpoken": "记住少说教多接情绪，把这份话术卡收藏起来，下次聊天直接抄作业！",
+  "subtextLabel": "💡 潜台词与心理机制",
+  "scoreLabel": "好感度",
+  "docTitle": "微信高情商回复拆解",
+  "inputPlaceholder": "输入高情商回复..."
+}

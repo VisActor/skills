@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "revision": "2026-11-26.2",
+  "updated": "2026-11-26",
+  "purpose": "用户试听后选定的两首内置音乐，按具体主题选择片段，不是平台榜单",
+  "license_evidence": "https://incompetech.com/music/royalty-free/licenses/",
+  "tracks": [
+    {
+      "id": "km-usuan1100499",
+      "title": "Cold Funk",
+      "artist": "Kevin MacLeod",
+      "scenes": [
+        "outfit",
+        "travel",
+        "food",
+        "emotion"
+      ],
+      "moods": [
+        "groovy",
+        "relaxed"
+      ],
+      "energy": "中等",
+      "editorial_note": "放松的律动，适合通勤和料理展示；跨场景仅用于适合该情绪的内容，安静或沉重的主题不强套",
+      "bpm": 112.0,
+      "bpm_source": "composer-catalog; not measured",
+      "vocals": "none listed in composer instrumentation",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100499",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100499",
+        "attribution_required": true,
+        "redistribution": true,
+        "allowed_uses": [
+          "personal",
+          "commercial",
+          "advertising",
+          "client"
+        ],
+        "checked": "2026-11-26"
+      },
+      "credit": "\"Cold Funk\" — Kevin MacLeod (incompetech.com), CC BY 4.0",
+      "audio": {
+        "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cold%20Funk.mp3",
+        "sha256": "a7d0b772f05b99c4ac3df28cb2feaa5190781c2b87bceef5052cc45408b6fc75",
+        "bytes": 11690312,
+        "seconds": 288.290556,
+        "extension": ".mp3"
+      },
+      "review": {
+        "status": "user-selected",
+        "user_approved": true,
+        "selected_at": "2026-11-26",
+        "note": "用户试听后明确只保留这两首；认可来源为本次选曲，具体片段和主题适配仍需试听"
+      },
+      "segments": [
+        {
+          "id": "main",
+          "offset": 12,
+          "available_seconds": 275.791,
+          "preview_seconds": 24,
+          "reason": "放松的律动，适合通勤和料理展示"
+        },
+        {
+          "id": "opening",
+          "offset": 0,
+          "available_seconds": 287.791,
+          "preview_seconds": 24,
+          "reason": "原曲开头，适合需要保留铺垫的内容"
+        }
+      ],
+      "availability": "bundled",
+      "fallback": {
+        "path": "assets/music/tracks/cold-funk.mp3",
+        "sha256": "a7d0b772f05b99c4ac3df28cb2feaa5190781c2b87bceef5052cc45408b6fc75",
+        "source_offset": 0,
+        "seconds": 288.290556,
+        "changes": "作者官方完整 MP3 原文件，随包未剪辑、未转码；成片取段与混音改动另行记录"
+      }
+    },
+    {
+      "id": "km-usuan1400054",
+      "title": "Life of Riley",
+      "artist": "Kevin MacLeod",
+      "scenes": [
+        "outfit",
+        "travel",
+        "food",
+        "emotion"
+      ],
+      "moods": [
+        "bright",
+        "warm"
+      ],
+      "energy": "中等",
+      "editorial_note": "清爽日常感，适合轻松出游；跨场景仅用于适合该情绪的内容，安静或沉重的主题不强套",
+      "bpm": 102.0,
+      "bpm_source": "composer-catalog; not measured",
+      "vocals": "none listed in composer instrumentation",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054",
+        "attribution_required": true,
+        "redistribution": true,
+        "allowed_uses": [
+          "personal",
+          "commercial",
+          "advertising",
+          "client"
+        ],
+        "checked": "2026-11-26"
+      },
+      "credit": "\"Life of Riley\" — Kevin MacLeod (incompetech.com), CC BY 4.0",
+      "audio": {
+        "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3",
+        "sha256": "1916f05cd1860949f9241e17966d334c39852b531329e4a05802720bb154c564",
+        "bytes": 7533831,
+        "seconds": 235.363281,
+        "extension": ".mp3"
+      },
+      "review": {
+        "status": "user-selected",
+        "user_approved": true,
+        "selected_at": "2026-11-26",
+        "note": "用户试听后明确只保留这两首；认可来源为本次选曲，具体片段和主题适配仍需试听"
+      },
+      "segments": [
+        {
+          "id": "main",
+          "offset": 8,
+          "available_seconds": 226.863,
+          "preview_seconds": 24,
+          "reason": "清爽日常感，适合轻松出游"
+        },
+        {
+          "id": "opening",
+          "offset": 0,
+          "available_seconds": 234.863,
+          "preview_seconds": 24,
+          "reason": "原曲开头，适合需要保留铺垫的内容"
+        }
+      ],
+      "availability": "bundled",
+      "fallback": {
+        "path": "assets/music/tracks/life-of-riley.mp3",
+        "sha256": "1916f05cd1860949f9241e17966d334c39852b531329e4a05802720bb154c564",
+        "source_offset": 0,
+        "seconds": 235.363281,
+        "changes": "作者官方完整 MP3 原文件，随包未剪辑、未转码；成片取段与混音改动另行记录"
+      }
+    }
+  ]
+}

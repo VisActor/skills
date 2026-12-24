@@ -1,0 +1,145 @@
+{
+  "title": "平均值之外，看见数据的真实结构",
+  "mechanism": "data-physics-cinema",
+  "aspect": "3:4",
+  "fps": 30,
+  "fontPreset": "editorial-serif",
+  "voiceGender": "male",
+  "voiceRate": "+10%",
+  "theme": {
+    "palette": "obsidian-cyan"
+  },
+  "brand": {
+    "name": "示例数据实验室",
+    "logoImage": "",
+    "tagline": "别只看平均值，看见数据的真实结构",
+    "cta": "关注获取更多数据科学可视化案例",
+    "footnote": "示例演示数据 · 支持直接替换为任意 CSV / JSON"
+  },
+  "data": {
+    "seed": 42,
+    "valueUnit": "万",
+    "valueDecimals": 2,
+    "countUnit": "个样本",
+    "xLabel": "投入指标 X",
+    "yLabel": "产出指标 Y",
+    "syntheticGroups": [
+      {
+        "id": "GroupA",
+        "label": "群体 A",
+        "n": 110,
+        "vMean": 3.65,
+        "vStd": 0.42,
+        "xMean": 39.0,
+        "xStd": 2.6,
+        "yMean": 18.4,
+        "yStd": 1.15,
+        "r": 0.42
+      },
+      {
+        "id": "GroupB",
+        "label": "群体 B",
+        "n": 75,
+        "vMean": 3.70,
+        "vStd": 0.34,
+        "xMean": 48.5,
+        "xStd": 2.8,
+        "yMean": 18.2,
+        "yStd": 1.05,
+        "r": 0.64,
+        "outliers": [2.72, 4.78]
+      },
+      {
+        "id": "GroupC",
+        "label": "群体 C",
+        "n": 115,
+        "vMean": 5.05,
+        "vStd": 0.48,
+        "xMean": 47.5,
+        "xStd": 3.0,
+        "yMean": 15.0,
+        "yStd": 0.98,
+        "r": 0.65
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "type": "mean-shatter",
+      "stepLabel": "01 / 06 · THE MEAN ILLUSION",
+      "kicker": "SYNTHETIC DEMO · n = 302",
+      "title": "平均值，是最会撒谎的数字。",
+      "highlight": "撒谎",
+      "subtitle": "把单一均值敲碎，还原全部观测样本的真实分布",
+      "warningBadge": "⚠ 仅看均值，你以为大多数样本都集中在这里",
+      "rangeLabel": "真实观测范围",
+      "spoken": "只看一个平均值，往往会被表面数字误导。但如果把平均值敲碎，你会发现真实分布远比想象复杂。"
+    },
+    {
+      "type": "bin-morph",
+      "stepLabel": "02 / 06 · INTERACTIVE BINNING",
+      "kicker": "DYNAMIC HISTOGRAM · LIVE MORPH",
+      "title": "换个分箱粒度，真相大变",
+      "highlight": "真相大变",
+      "subtitle": "同一批样本在 10 / 20 / 30 档区间下实时浮现隐藏次高峰",
+      "bins": [10, 20, 30],
+      "peakNote": "▼ 右尾隐藏次高峰（群体 C）",
+      "peakValue": 5.15,
+      "spoken": "同一批数据，把直方图从十档实时切到三十档，藏在右尾的第二个高峰瞬间露头。换个观察粒度，结论完全不同。"
+    },
+    {
+      "type": "group-boxplot",
+      "stepLabel": "03 / 06 · DISTRIBUTION & OUTLIERS",
+      "kicker": "BOXPLOT · QUARTILES & OUTLIERS",
+      "title": "中位数相近，分布却截然不同",
+      "highlight": "截然不同",
+      "subtitle": "箱体看四分位 · 箱须外离群点完整保留 · 口径透明交代",
+      "footerNote": "✦ 保留箱须外离群点（不武断当成脏数据删掉）",
+      "footerTag": "统计严谨",
+      "spoken": "按分组拆成箱线图，前两组中位数几乎一样，组内跨度却完全不同，箱须外的异常点也全部如实保留。"
+    },
+    {
+      "type": "scatter-reveal",
+      "stepLabel": "04 / 06 · SIMPSON'S PARADOX",
+      "beforeKicker": "THE STATISTICAL TRAP · UNCOLORED",
+      "beforeTitle": "合在一起算：表面竟是负相关？",
+      "beforeHighlight": "负相关",
+      "beforeSubtitle": "未区分群体时，整体趋势线向下倾斜",
+      "commandText": "按分组着色，保持横纵坐标范围不变",
+      "afterKicker": "GROUP STRUCTURE REVEALED",
+      "afterTitle": "拆开一看：全都是正相关！",
+      "afterHighlight": "全都是正相关",
+      "afterSubtitle": "三个群体内部趋势全部反转向上，一秒看破辛普森悖论",
+      "spoken": "最反直觉的在这里。所有样本混在一起算竟然呈负相关；只要按分组着色，三条趋势线瞬间全部反转向上，一秒看破辛普森悖论。"
+    },
+    {
+      "type": "prompt-showcase",
+      "stepLabel": "05 / 06 · ONE PROMPT TO HTML",
+      "kicker": "ASK A QUESTION, NOT A CHART NAME",
+      "title": "讲清问题，直出交互网页",
+      "highlight": "交互网页",
+      "attachment": {
+        "badge": "CSV",
+        "name": "sample-observations.csv",
+        "meta": "302 rows"
+      },
+      "skillTag": "data-science-visualization",
+      "prompt": "分析这份表格的分布形态、分组差异与变量相关性，保留离群点和口径说明",
+      "badges": ["✓ 按问题自动选图", "✓ 保留离群与缺失", "✓ 交付交互网页"],
+      "cards": [
+        { "image": "", "label": "分组箱线与离群点视图" },
+        { "image": "", "label": "按分组着色散点交互视图" }
+      ],
+      "spoken": "不用死记硬背图表名称。上传表格讲清你想弄明白的问题，就能直接交付可悬停、可切换粒度、还能继续追问改图的交互网页。"
+    },
+    {
+      "type": "orbit-outro",
+      "stepLabel": "06 / 06 · START EXPLORING",
+      "brandTitle": "数据物理科普大片",
+      "slogan": "别只看平均值，看见数据的真实结构",
+      "cta": "替换任意 CSV · 一键生成同款数据大片",
+      "footnote": "short-video-studio · data-physics-cinema",
+      "spoken": "数据不会说谎，但单一的平均值会。现在换上你的数据表，亲自拆开它的真实结构。"
+    }
+  ]
+}

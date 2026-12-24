@@ -1,0 +1,14 @@
+{
+  "name": "html-storytelling-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "hyperframes check . --json",
+    "preview": "hyperframes preview .",
+    "render": "hyperframes render . --quality delivery --output film.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.93",
+    "gsap": "3.15.0"
+  }
+}

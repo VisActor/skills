@@ -1,0 +1,95 @@
+{
+  "mechanism": "spatial-odyssey",
+  "aspect": "3:4",
+  "theme": {
+    "palette": "midnight-cosmos"
+  },
+  "brand": {
+    "name": "Canvas Studio · 空间画布",
+    "hubKicker": "INFINITE CANVAS",
+    "hubTags": ["路线漫游", "立体书册", "地图联动"],
+    "slogan": "把复杂内容铺成一张能自由缩放的空间画布",
+    "cta": "搜索「Canvas Studio」立即体验"
+  },
+  "opener": {
+    "windowTitle": "季度项目汇报_终版.pptx — PowerPoint",
+    "kicker": "GOODBYE LINEAR SLIDES",
+    "title": "别再一页页翻 PPT",
+    "spoken": "还在做一页页往下翻的 PPT 吗？换个思路，把整份内容铺成一张可以游览的空间画布。先看清全局，再让镜头飞到想看的角落。",
+    "slides": [
+      {
+        "title": "Section 01 · 行程路线规划",
+        "thumbTitle": "行程路线",
+        "section": "SECTION 01",
+        "borderColor": "#1d4ed8",
+        "bullets": ["• 常规模板只能按顺序一页页往后翻", "• 翻到后面容易忘记整体地理位置"]
+      },
+      {
+        "title": "Section 02 · 标本与图集整理",
+        "thumbTitle": "标本图集",
+        "section": "SECTION 02",
+        "borderColor": "#c2410c",
+        "bullets": ["• 零散照片堆在幻灯片里缺少翻阅节奏", "• 很难做出立体画册的触感"]
+      },
+      {
+        "title": "Section 03 · 建筑中轴线导览",
+        "thumbTitle": "建筑导览",
+        "section": "SECTION 03",
+        "borderColor": "#9f1239",
+        "bullets": ["• 平面图和实景照拆在两页，来回切很费劲"]
+      }
+    ]
+  },
+  "orbit": {
+    "kicker": "INFINITE SPATIAL CANVAS",
+    "title": "把内容铺成可游览的画布"
+  },
+  "islands": [
+    {
+      "title": "01 · 路线漫游 · 城市六日游",
+      "subtitle": "起点 → 中转 → 终点",
+      "footer": "镜头顺着编号节点一站站推近",
+      "tag": "ROUTE MODE",
+      "bannerKicker": "WAYPOINT 01 · ROUTE",
+      "bannerTitle": "沿路线一站站漫游",
+      "spoken": "不用写代码也不用调动画，只要说出想法。旅游攻略可以按编号路线一站站推近，行程顺序一眼明白。"
+    },
+    {
+      "title": "02 · 立体书册 · 收集画册",
+      "subtitle": "平铺 / 翻页 / 立体书",
+      "footer": "翻一页看一种，零散图片有了节奏",
+      "tag": "BOOK MODE",
+      "bannerKicker": "WAYPOINT 02 · 3D BOOK",
+      "bannerTitle": "零散照片排成立体书册",
+      "spoken": "手头有一堆照片，直接排成立体收集册，翻一页看一种，浏览更有节奏。"
+    },
+    {
+      "title": "03 · 地图联动 · 建筑导览",
+      "subtitle": "左侧总览 × 右侧实景",
+      "footer": "边看实景细节，边知道走到哪儿",
+      "tag": "MAP LINK",
+      "bannerKicker": "WAYPOINT 03 · MAP LINK",
+      "bannerTitle": "平面总览联动实景图",
+      "spoken": "讲建筑或园区导览，把平面图留在左边，右边同步切到对应实景，不会迷失位置。"
+    },
+    {
+      "title": "04 · 一句成片 · 对话微调",
+      "subtitle": "春 · 夏 · 秋 · 冬",
+      "footer": "不满意继续对话就能调整版式与风格",
+      "tag": "CHAT TO EDIT",
+      "bannerKicker": "WAYPOINT 04 · ONE PROMPT",
+      "bannerTitle": "一句起手，对话微调",
+      "spoken": "一句话就能起手生成翻页画册，不满意接着聊，改短文字或换手绘风都能直接出。",
+      "promptCard": {
+        "kicker": "ONE SENTENCE PROMPT",
+        "prompt": "“做一本《窗边四季》的翻页书册”",
+        "meta": "✓ 不要旁白 · 加轻柔背景音乐"
+      }
+    }
+  ],
+  "finale": {
+    "spoken": "做完既能下载离线播放包，也能直接分享在线链接。现在就试试把想法铺成一张空间画布。",
+    "badges": ["离线播放包下载", "在线链接一键分享"],
+    "cta": "搜索「Canvas Studio」立即体验"
+  }
+}

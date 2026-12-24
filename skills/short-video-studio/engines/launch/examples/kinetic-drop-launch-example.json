@@ -1,0 +1,75 @@
+{
+  "title": "NovaKit — 120 BPM Kinetic Drop Launch",
+  "mechanism": "kinetic-drop-launch",
+  "aspect": "3:4",
+  "width": 1080,
+  "height": 1440,
+  "fps": 30,
+  "bpm": 120,
+  "brand": "NovaKit",
+  "accentWord": "SKILLS.",
+  "logoChar": "N",
+  "openerMeta": "04 CHAPTERS",
+  "openerSub": "LIVE INTERACTIVE DEMOS",
+  "installCmd": "$ npx skills add novakit/skills",
+  "repoUrl": "github.com/novakit/skills",
+  "chapters": [
+    {
+      "num": "01",
+      "kicker": "CHAPTER 01 · DATA ENGINE",
+      "title": "交互图表与看板",
+      "subtitle": "DASHBOARD · CHART · UNIT",
+      "style": "cobalt",
+      "items": [
+        { "label": "light-dashboard · LIVE", "pill": "实时交互渲染", "sub": "面积图、环形占比与可筛选明细表" },
+        { "label": "chart-storytelling · LIVE", "pill": "动态曲线叙事", "sub": "零幻觉数据驱动故事" }
+      ]
+    },
+    {
+      "num": "02",
+      "kicker": "CHAPTER 02 · CAD WIREFRAME TO LIVE 3D",
+      "title": "3D 空间大屏",
+      "subtitle": "map3d-dashboard · map2d-dashboard",
+      "style": "wireframe",
+      "items": [
+        { "label": "WebGL 3D 全球可视化", "pill": "60 FPS GL", "sub": "立体地球与全球实时空间指标" }
+      ]
+    },
+    {
+      "num": "03",
+      "kicker": "CHAPTER 03 · PRINT-GRADE",
+      "title": "杂志风图文",
+      "subtitle": "EDITORIAL MAGAZINE · 6 SCENES",
+      "style": "repeat-wall",
+      "wallWords": ["magazine", "editorial", "novakit", "layout"],
+      "items": [
+        { "label": "editorial-magazine · 旅行画报", "pill": "TRAVEL" },
+        { "label": "editorial-magazine · 穿搭拆解", "pill": "OUTFIT" },
+        { "label": "editorial-magazine · 金融简报", "pill": "NEWS" }
+      ]
+    },
+    {
+      "num": "04",
+      "kicker": "CHAPTER 04 · INTERACTIVE WEB APP",
+      "title": "爆款图文预览页",
+      "subtitle": "网页实时翻页 · 复制文案 · 一键导出",
+      "style": "crimson-drop",
+      "wallWords": ["WEB PREVIEW", "CAROUSEL", "ONE PROMPT"],
+      "items": [
+        {
+          "label": "旅行 · 交互预览网页",
+          "pill": "旅行 WEB",
+          "browserBar": true,
+          "urlLabel": "preview.html · 抖音等自媒体交互预览页",
+          "featurePills": ["📖 实时翻页 · 多端视图切换", "📋 一键复制文案 · 打包导出 PNG"]
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "brand": "NovaKit/skills",
+    "tagline": "Open-Source Visual & Data Skill Matrix",
+    "ctaCmd": "$ npx skills add novakit/skills",
+    "url": "github.com/novakit/skills"
+  }
+}

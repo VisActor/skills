@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "bindingLevels": {
+    "generic": {
+      "label": "通用形式",
+      "rule": "只看内容结构是否匹配，题材不限。食物、影视、职场、科技、城市都可以用同一个模版。"
+    },
+    "asset": {
+      "label": "素材约束",
+      "rule": "题材不限，但必须拿到指定类型的真实素材（人物/实物原照、同尺度俯拍图、配色实拍、产品截图等）。拿不到就换模版，不编造素材。"
+    },
+    "bound": {
+      "label": "内容强绑定",
+      "rule": "画面本身就是这类内容的数据可视化（真实地理坐标、交通段、票价、景区瓦片），只能用于对应题材。"
+    }
+  },
+  "groups": [
+    {
+      "id": "dialogue",
+      "label": "对话与讲解"
+    },
+    {
+      "id": "ranking",
+      "label": "榜单与测评"
+    },
+    {
+      "id": "compare",
+      "label": "对比与选择"
+    },
+    {
+      "id": "photo",
+      "label": "照片叙事"
+    },
+    {
+      "id": "tutorial",
+      "label": "教程与科普讲解"
+    },
+    {
+      "id": "launch",
+      "label": "发布与宣传"
+    },
+    {
+      "id": "geo",
+      "label": "地图与路线"
+    }
+  ],
+  "engines": {
+    "narrative": {
+      "dir": "engines/narrative",
+      "cli": "spec",
+      "doc": "engines/narrative/references/template-spec.md"
+    },
+    "ranking": {
+      "dir": "engines/ranking",
+      "cli": "spec",
+      "doc": "engines/ranking/references/template-spec.md"
+    },
+    "launch": {
+      "dir": "engines/launch",
+      "cli": "launch",
+      "doc": "engines/launch/references/template-spec.md"
+    },
+    "geo-route": {
+      "dir": "engines/geo-route",
+      "cli": "plan",
+      "doc": "engines/geo-route/references/video/travel-templates.md"
+    },
+    "photo-story": {
+      "dir": "engines/photo-story",
+      "cli": "plan",
+      "doc": "engines/photo-story/references/video-mode.md"
+    }
+  },
+  "templates": [
+    {
+      "id": "concept-explainer",
+      "name": "概念词条图解",
+      "group": "dialogue",
+      "binding": "generic",
+      "form": "肖像档案 + 星盘光环 + 命题/对立/演进三段动态图解 + 双色宋体字幕，一期讲透一个概念",
+      "signals": [
+        "解释一个名词、理论、效应或观点",
+        "有代表人物或可类比的二元对立",
+        "系列化「一天一个 X」"
+      ],
+      "fits": [
+        "哲学名词（存在先于本质）",
+        "心理学效应（鸟笼效应）",
+        "经济学概念（沉没成本）",
+        "技术概念（什么是 RAG）"
+      ],
+      "avoid": [
+        "多条并列信息的清单",
+        "需要大量实拍画面的教程"
+      ],
+      "needs": "1–3 张代表人物或主体肖像（可用插画）；命题、对比两栏、4 个演进节点",
+      "aspect": "3:4",
+      "engine": "narrative",
+      "mechanism": "philosophy-term",
+      "example": "engines/narrative/examples/existentialism-spec.json"
+    },
+    {
+      "id": "chat-simulation",
+      "name": "仿真聊天回话",
+      "group": "dialogue",
+      "binding": "generic",
+      "form": "1:1 仿真聊天窗：对方来一句 → 多种回法依次弹出（每轮仅 1 枚顶部类型+加减分胶囊，无冗余第二弹窗）→ 对方反应 → 结尾话术速查",
+      "signals": [
+        "「对方说了 X，怎么回」",
+        "多种回答方式对比优劣",
+        "沟通、话术、情商、应对"
+      ],
+      "fits": [
+        "恋爱聊天（Crush 说刚睡醒）",
+        "职场沟通（领导说这个方案再想想）",
+        "客服话术（顾客说太贵了）",
+        "亲子/家庭沟通",
+        "面试应答"
+      ],
+      "avoid": [
+        "没有明确对话场景的知识点",
+        "长篇叙事"
+      ],
+      "needs": "联系人昵称、来信一句、3–4 轮回复（每轮：类型、回复、对方反应、解析、评分）",
+      "aspect": "3:4",
+      "engine": "narrative",
+      "mechanism": "wechat-eq",
+      "example": "engines/narrative/examples/wechat-eq-spec.json",
+      "labels": [
+        "subtextLabel",
+        "scoreLabel",
+        "inputPlaceholder",
+        "outroTitle",
+        "selfEmoji",
+        "contactEmoji"
+      ]
+    },
+    {
+      "id": "pyramid-ranking",
+      "name": "聚光灯倒数 + 金字塔全榜",
+      "group": "ranking",
+      "binding": "generic",
+      "form": "聚光灯领奖台倒数 TOP N（皇冠加冕）→ 片尾按排名逐层点亮的金字塔全榜，适合「完整排名 + 对号入座」",
+      "signals": [
+        "有完整排名（6–21 项）且想让观众找自己的位置",
+        "人格/类型/群体类排行"
+      ],
+      "fits": [
+        "MBTI 16 型人格排行",
+        "星座排行",
+        "城市宜居度排行",
+        "编程语言受欢迎度",
+        "热门职业幸福感"
+      ],
+      "avoid": [
+        "只有 3 项以内",
+        "需要精确数值对比（用 tunnel-countdown）"
+      ],
+      "needs": "问题标题、TOP 3–5 详解（名称/称号/理由，有生图能力时先生成统一风格角色立绘，不用系统 Emoji）、完整排名列表 pyramidOrder",
+      "aspect": "3:4",
+      "engine": "narrative",
+      "mechanism": "mbti-ranking",
+      "example": "engines/narrative/examples/mbti-ranking-spec.json",
+      "labels": [
+        "introBadge",
+        "introSub",
+        "pyramidTitle",
+        "pyramidCta"
+      ]
+    },
+    {
+      "id": "tunnel-countdown",
+      "name": "3D 隧道数值倒数榜",
+      "group": "ranking",
+      "binding": "generic",
+      "form": "3D 透视速度线隧道 + 巨型排名数字冲镜 + 实拍推拉 + 数值 HUD/比例条/换算胶囊 + 结尾横向总榜",
+      "signals": [
+        "TOP N 且每项有一个可比较的数值",
+        "「最高/最低/最贵/最快」"
+      ],
+      "fits": [
+        "食物热量排行",
+        "城市房价/物价排行",
+        "手机跑分/续航排行",
+        "电影票房排行",
+        "年度最贵咖啡"
+      ],
+      "avoid": [
+        "没有统一数值口径",
+        "主观分档（用 tier-list）"
+      ],
+      "needs": "每项 1 张高清图（有生图能力时先生成统一风格配图，仅离线兜底用字卡）、数值 value、统一单位 unitLabel，可选换算 equivalent 与标签 badge",
+      "aspect": "3:4",
+      "engine": "ranking",
+      "mechanism": "calorie-ranking",
+      "example": "engines/ranking/examples/low-calorie-top5.json"
+    },
+    {
+      "id": "tier-list",
+      "name": "从夯到拉分档锐评",
+      "group": "ranking",
+      "binding": "generic",
+      "form": "斜雨速度线砸屏片头 → 左侧五档等级表 + 右侧逐个大图展示 → 卡片弹性飞入对应档位 → 结论卡",
+      "signals": [
+        "主观锐评/分级",
+        "一组同类对象逐个打分",
+        "「从夯到拉」「T0 到 T5」"
+      ],
+      "fits": [
+        "美食/主食测评",
+        "影视剧/综艺锐评",
+        "手机/数码产品",
+        "城市/景点",
+        "游戏角色",
+        "奶茶品牌"
+      ],
+      "avoid": [
+        "只有 2–3 个对象",
+        "需要精确数值排名"
+      ],
+      "needs": "标题、6–12 个对象（名称、档位、一句点评；有生图能力时先生成统一风格白底单品图，禁止全片纯字卡凑数）",
+      "aspect": "3:4",
+      "engine": "ranking",
+      "mechanism": "tier-list",
+      "example": "engines/ranking/examples/tier-list-spec.json",
+      "labels": [
+        "tiers",
+        "introKicker",
+        "disclaimer",
+        "outroHeader",
+        "outroRule"
+      ]
+    },
+    {
+      "id": "red-black-list",
+      "name": "红黑榜图鉴快切",
+      "group": "compare",
+      "binding": "generic",
+      "form": "红绿光晕扇形发牌 + 双印章盖章片头 → 白底单品卡快切（红榜/黑榜徽章）→ 双栏速查总表",
+      "signals": [
+        "推荐 vs 避雷",
+        "好坏两组对照清单",
+        "「红榜/黑榜」「闭眼入/快避雷」"
+      ],
+      "fits": [
+        "易瘦 vs 易胖食物",
+        "护肤成分红黑榜",
+        "App/工具推荐与避雷",
+        "景点值得去 vs 不值得",
+        "租房避坑"
+      ],
+      "avoid": [
+        "只有一边",
+        "需要多档细分（用 tier-list）"
+      ],
+      "needs": "每项：名称、红/黑、一句理由，有生图能力时先生成白底单品图（仅离线环境兜底字卡）与 meta",
+      "aspect": "3:4",
+      "engine": "ranking",
+      "mechanism": "red-black-cards",
+      "example": "engines/ranking/examples/red-black-spec.json",
+      "labels": [
+        "goodStamp",
+        "badStamp",
+        "goodPill",
+        "badPill",
+        "goodVerdict",
+        "badVerdict",
+        "summaryTitle",
+        "goodColumn",
+        "badColumn",
+        "introTopTag",
+        "introRedLabel",
+        "introBlackLabel",
+        "introBottomLine",
+        "hookPrefix",
+        "hookJoin"
+      ]
+    },
+    {
+      "id": "equal-pk",
+      "name": "等量双栏俯拍 PK",
+      "group": "compare",
+      "binding": "asset",
+      "form": "俯拍桌面 + 中线虚线 + 顶部数值跳表 + 综艺括号花字 → 左右实物盘滑入，粉笔圈与漫画线强调差距，多轮换盘",
+      "signals": [
+        "同样的预算/热量/时间，两种选择差距多大",
+        "「同样 X，你选哪个」"
+      ],
+      "fits": [
+        "同样 200 大卡吃什么",
+        "同样 100 元买什么",
+        "同样 1 小时能做什么",
+        "同样 30 元的外卖对比"
+      ],
+      "avoid": [
+        "拿不到同尺度俯拍实物图",
+        "超过两个选项"
+      ],
+      "needs": "每轮两张同尺度俯拍实物图（缺图会退化为字卡，效果明显变弱）、预算标签 budgetLabel、左右名称与分量",
+      "aspect": "3:4",
+      "engine": "ranking",
+      "mechanism": "equal-kcal-pk",
+      "example": "engines/ranking/examples/equal-kcal-pk-spec.json",
+      "labels": [
+        "bracketTop",
+        "bracketBottom",
+        "outroHeadline",
+        "hookCaption",
+        "outroCaption",
+        "defaultUnit"
+      ]
+    },
+    {
+      "id": "film-roll-diary",
+      "name": "手绘胶卷日记",
+      "group": "photo",
+      "binding": "asset",
+      "form": "彩点手账纸 + 炭笔手绘横向 35mm 胶卷过片 + 手写日记批注，纯音乐自动卡点",
+      "signals": [
+        "一组生活感照片 + 轻叙事",
+        "不需要讲解数据"
+      ],
+      "fits": [
+        "旅行碎片",
+        "周末日常 vlog",
+        "毕业/纪念日回忆",
+        "宠物成长记录",
+        "探店随拍"
+      ],
+      "avoid": [
+        "需要逐条讲解信息",
+        "没有成组照片"
+      ],
+      "needs": "6–12 张真实照片 + 每张一句手写短句",
+      "aspect": "3:4",
+      "engine": "geo-route",
+      "mechanism": "film-roll"
+    },
+    {
+      "id": "scrapbook",
+      "name": "HTML 剪贴手账",
+      "group": "photo",
+      "binding": "asset",
+      "form": "纸感条纹画框 + 大画幅主图与角落贴纸图 + 手撕白边抠图 + 荧光引号/胶带便签/胶囊气泡 + 相机切相册转场",
+      "signals": [
+        "照片举例 + 观点纸条",
+        "有人物或实物可抠图"
+      ],
+      "fits": [
+        "穿搭单品讲解",
+        "好物分享",
+        "读书笔记 + 实拍",
+        "手作过程"
+      ],
+      "avoid": [
+        "没有真实照片"
+      ],
+      "needs": "真实人物/实物原照（可做透明抠图）+ 定稿文案",
+      "aspect": "3:4",
+      "engine": "photo-story",
+      "mechanism": "scrapbook"
+    },
+    {
+      "id": "torn-collage",
+      "name": "打孔撕纸拼贴",
+      "group": "photo",
+      "binding": "asset",
+      "form": "打孔撕纸 + 胶带人物剪贴的杂志拼贴风，照片蒙太奇开场",
+      "signals": [
+        "照片多、想要杂志拼贴质感"
+      ],
+      "fits": [
+        "穿搭合集",
+        "旅行合集",
+        "品牌 Lookbook"
+      ],
+      "avoid": [
+        "没有人物/实物照片"
+      ],
+      "needs": "多张真实照片（人物照最佳）",
+      "aspect": "3:4",
+      "engine": "photo-story",
+      "mechanism": "collage"
+    },
+    {
+      "id": "snapshot-polaroid",
+      "name": "闪拍拍立得相纸",
+      "group": "photo",
+      "binding": "asset",
+      "form": "手机对焦快门闪白定格 → 扇形拍立得相纸展开",
+      "signals": [
+        "定格瞬间",
+        "多张照片收束成一组"
+      ],
+      "fits": [
+        "穿搭合集",
+        "聚会/旅行合影",
+        "宠物照片"
+      ],
+      "avoid": [
+        "没有照片"
+      ],
+      "needs": "多张真实照片",
+      "aspect": "3:4",
+      "engine": "photo-story",
+      "mechanism": "snapshot"
+    },
+    {
+      "id": "style-breakdown",
+      "name": "博主风格拆解",
+      "group": "photo",
+      "binding": "asset",
+      "form": "3×3 主页九宫格 → 手写信纸 3D 翻页 + 取色胶囊 → 相册横滑单品箭头标注",
+      "signals": [
+        "拆解某个博主/品牌/作者的风格",
+        "有一组同一来源的作品图"
+      ],
+      "fits": [
+        "穿搭博主风格",
+        "摄影博主调色",
+        "家居博主布置",
+        "插画师画风"
+      ],
+      "avoid": [
+        "只有零散几张不同来源的图"
+      ],
+      "needs": "同一来源 9 张以上作品图 + 风格关键词",
+      "aspect": "3:4",
+      "engine": "photo-story",
+      "mechanism": "ins-blogger"
+    },
+    {
+      "id": "color-formula",
+      "name": "配色公式色卡",
+      "group": "photo",
+      "binding": "asset",
+      "form": "实拍图上真实取色圆点 + 比例条 + 2–4 色公式，结尾配色速查墙",
+      "signals": [
+        "讲配色",
+        "有颜色明确的实拍图"
+      ],
+      "fits": [
+        "穿搭配色",
+        "家居配色",
+        "妆容配色",
+        "海报/UI 配色"
+      ],
+      "avoid": [
+        "素材颜色杂乱或无关配色"
+      ],
+      "needs": "每组 1 张配色清晰的实拍图 + 取色值",
+      "aspect": "3:4",
+      "engine": "photo-story",
+      "mechanism": "color-formula"
+    },
+    {
+      "id": "launch-showcase",
+      "name": "代码游标宣言 + 能力快闪",
+      "group": "launch",
+      "binding": "asset",
+      "form": "终端游标宣言（防孤字平衡换行）→ 巨字章回卡 + 8 种动态舞台（实机录屏/网页预览、双模式多图画廊「浅色 3 轨曲面流 / 暗黑 3D 纵深穿透」、三栏反向瀑布流、图表/杂志/幻灯片/卡片扇/真机/架构，含 4 种切换转场与无边框极简排版）→ 半拍快闪 → 暖金散景品牌收束，按原曲节拍器 0 漂移卡点",
+      "signals": [
+        "产品/开源项目/品牌发布或宣传",
+        "有多个能力模块要逐个亮相"
+      ],
+      "fits": [
+        "开源仓库宣传",
+        "SaaS 新版本发布",
+        "App 上线宣传",
+        "团队/品牌年度回顾"
+      ],
+      "avoid": [
+        "没有可展示的产品能力或截图",
+        "个人生活内容"
+      ],
+      "needs": "定位宣言、3–11 个能力模块（支持 framesDir 录屏、galleryDir 双模式多图画廊、imagesDir 三栏瀑布流与静态截图）、品牌名与仓库/官网地址",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "code-manifesto-showcase",
+      "example": "engines/launch/examples/repo-launch-example.json"
+    },
+    {
+      "id": "eclipse-cinema",
+      "name": "黑曜石星跃 + 日蚀微距大片",
+      "group": "launch",
+      "binding": "asset",
+      "form": "纯黑星际跃迁速度线开场 + 景深变焦切字 → 行星地平线日蚀光弧托起深色工作台并微距推入输入框打字 → ASCII 代码矩阵 + 横向光学激光切割转场 → 纯黑虚空真机录屏/海报轮展 → 地平线光弧品牌终章",
+      "signals": [
+        "高级极简黑曜石电影感产品宣传片",
+        "AI Agent / 开发者工具 / 开源仓库官宣",
+        "需要「敲一句话 → 出真机成品」的苹果级广告节奏"
+      ],
+      "fits": [
+        "AI Agent / Skill 仓库宣传",
+        "开发者工具 / IDE / CLI 官宣",
+        "极客开源项目发布片",
+        "高级感 SaaS 产品微距演示"
+      ],
+      "avoid": [
+        "日常轻松生活类内容",
+        "传统榜单排名"
+      ],
+      "needs": "开场痛点钩子、工作台提示词、1–4 组章节与真实产品截图/网页录屏帧目录（framesDir）、品牌名与安装命令",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "eclipse-cinema",
+      "example": "engines/launch/examples/eclipse-cinema-example.json"
+    },
+    {
+      "id": "hardware-3d-reel",
+      "name": "3D 触感按键 + 丝带剪辑台快剪",
+      "group": "launch",
+      "binding": "asset",
+      "form": "倾斜暗黑对话音频钩子 → 发光圆点爆发成 3D 珊瑚橙实体方圆按键特写按下 → 熔岩琥珀丝带 + 3D 倾斜暗黑 NLE 剪辑台 → 电光钴蓝丝带 + 3D 视口与悬浮白色 3D 控制卡 → 多平面 Z 轴炸开图层穿行 → 高调白光一键导出终章",
+      "signals": [
+        "30 秒高燃卡点产品/工具快剪宣传片",
+        "想突出丝滑工作流、多素材剪辑台、3D 实时交互感",
+        "节奏紧凑、视觉冲击力强的短视频宣传"
+      ],
+      "fits": [
+        "开源效率工具 / AI 剪辑 / 设计软件快剪",
+        "多 Skill 视觉工具集 30 秒高光混剪",
+        "App / 桌面软件新版本高燃预告片"
+      ],
+      "avoid": [
+        "需要慢节奏深度科普讲解的内容",
+        "无视觉界面的纯文字工具"
+      ],
+      "needs": "音频对话钩子、工作台多段真机截图或网页录屏帧目录（framesDir）、3D 焦点画面、多模态作品缩略图与一键安装命令",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "hardware-3d-reel",
+      "example": "engines/launch/examples/hardware-3d-reel-example.json"
+    },
+    {
+      "id": "art-style-flash",
+      "name": "艺术史风格快闪（128 BPM 无旁白）",
+      "group": "launch",
+      "binding": "asset",
+      "form": "紫粉蒸汽波网格开场 → 锚定同一个品牌徽标按 128 BPM 强拍硬切四大视觉世界章节（蓝图交互图表 / 彩虹棱镜 3D 大屏 / 金箔杂志画报 / 波普交互网页预览）→ 0.5 拍极速全作品闪切 → 骤静纯黑高级品牌定格，全程纯音乐无旁白",
+      "signals": [
+        "想要无旁白、纯强卡点快闪、高大上的产品/仓库宣传片",
+        "按清晰章节归类展示多风格视觉能力或交互网页产物",
+        "节奏快（128 BPM）、强反差「噪到静」结尾"
+      ],
+      "fits": [
+        "多风格 AI Skills / 设计系统开源仓库宣传",
+        "数据可视化 / 图文 / 3D 综合工具集官宣",
+        "创意工作室 / SaaS 多模块无旁白高能预告"
+      ],
+      "avoid": [
+        "需要慢速口播逐句讲解原理的教程",
+        "无视觉成品展示的纯后端库"
+      ],
+      "needs": "品牌名与单字徽标、2–5 个分类章节（每章可附 framesDir 交互网页录屏或高清成品图，支持 browserBar 浏览器预览框）、安装命令与仓库地址",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "art-style-flash",
+      "example": "engines/launch/examples/art-style-flash-example.json"
+    },
+    {
+      "id": "kinetic-drop-launch",
+      "name": "潮牌/硬件发布会巨字卡点（120 BPM 无旁白）",
+      "group": "launch",
+      "binding": "asset",
+      "form": "黑底胶片滚轴 + 三斜杠遮罩切入开场 → 按 120 BPM 踩点分章炸场（钴蓝巨字章节 / 线框粒子 3D 视口 / 戴森风重复字墙杂志展 / 猩红潮牌字墙交互网页预览）→ 哑白底红环精准定格，全程纯音乐无旁白",
+      "signals": [
+        "潮牌/硬件发布会质感、巨字强视觉冲击力",
+        "无旁白纯鼓点卡点、按明确章节盘点多类产品成品",
+        "高对比商业广告快剪风"
+      ],
+      "fits": [
+        "开源视觉仓库 / AI 产品大版本发布",
+        "设计工具 / 图文引擎 / 看板产品商业级宣发",
+        "硬件或 App 高燃新品 Drop 预告"
+      ],
+      "avoid": [
+        "需要口播解说细节的深度教程",
+        "温馨生活类 vlog"
+      ],
+      "needs": "品牌名、2–5 个分类章节（支持 cobalt / wireframe / repeat-wall / crimson-drop 四种视觉世界，均兼容 framesDir 录屏、静态图与 browserBar 网页框）、安装命令",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "kinetic-drop-launch",
+      "example": "engines/launch/examples/kinetic-drop-launch-example.json"
+    },
+    {
+      "id": "product-story-demo",
+      "name": "文章/功能演示商业片（天蓝纯白工作台）",
+      "group": "launch",
+      "binding": "asset",
+      "form": "天蓝柔和摄影棚底色 + 浮空纯白 macOS 应用窗 + 真实官方 Icon + 矢量光标点击触发 + 3D 透视实机成品展台 + 浅/深色双场景画廊 + 硬切纯白品牌终章；支持 6 种可自由编排场景与 6 套锁定字体方案，按旁白时长自动精准定拍",
+      "signals": [
+        "把一篇功能介绍文章、Skill 宣传稿或产品教程转成专业演示短视频",
+        "有明确脚本与旁白，需要「提出痛点 → 拖入数据/发指令 → 实机成品演示 → 多场景画廊 → 纯白品牌收尾」的通用商业片范式",
+        "需要亮色清爽高级感、真实官方 Icon 与清晰中文字幕"
+      ],
+      "fits": [
+        "AI Skill / 智能体功能介绍视频",
+        "软件/SaaS/效率工具文章转演示视频",
+        "产品更新发布与场景案例解读",
+        "技术或方法论图文长稿转口播演示片"
+      ],
+      "avoid": [
+        "不需要旁白的纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）",
+        "传统榜单排名（用 tier-list 或 tunnel-countdown）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（sky/warm-ivory/mint/indigo）、字体方案 fontPreset、以及按叙事顺序组合的 scenes 数组（opener-laptop / kinetic-title / prompt-chat / perspective-showcase / scene-gallery / outro-brand）与实机截图/录屏",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "product-story-demo"
+    },
+    {
+      "id": "editorial-explainer",
+      "name": "暖纸宋体口播教程（工作台交互 + 放大镜 + 云文档）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖米白建筑方格纸 + 思源宋体砖红手绘下划线主标 + 01/02/03 卡片提纲 + 痛点对比卡 + 豆包工作真实界面实机交互（欢迎态→对话流→悬停查数→一键写入） + 1.6×–2.3× 实时局部放大镜拆解 + 飞书云文档嵌入编辑演示（悬停工具条→侧栏改数换风→无遮挡同步与评论） + 多主题画廊，全程自然口播讲解与逐字同步字幕",
+      "signals": [
+        "制作教程类 / 科普讲解类短视频，需要带完整口播讲解、去官方广告味",
+        "宣传或教学数据可视化、图表、数据科学、BI 工具或 AI Skill，需要展示真实软件界面交互（豆包工作 / 飞书云文档）",
+        "需要用局部放大镜把图表语义标注、门槛线、箭头批注讲透，并演示文档内二次编辑复用"
+      ],
+      "fits": [
+        "AI Skill / 工具实操教程与功能深度讲解",
+        "图表助手 / 数据科学可视化 / BI 工具科普宣传",
+        "技术文档、方法论文章转带旁白纯代码教程视频"
+      ],
+      "avoid": [
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）",
+        "传统榜单排名（用 tier-list 或 tunnel-countdown）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（warm-paper / swiss-cream / slate-lab）、按讲解节奏编排的 7 种 scenes[] 原语（agenda-cards / thesis-compare / interactive-workflow / chart-spotlight / catalog-gallery / doc-embed-demo / outro-card）与无水印 2×/4K 高清成品图；完整制作规范见 references/tutorial-explainer-guide.md",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "editorial-explainer",
+      "example": "engines/launch/examples/editorial-explainer-example.json",
+      "guide": "references/tutorial-explainer-guide.md"
+    },
+    {
+      "id": "data-physics-cinema",
+      "name": "暗夜数据物理科普大片（CSV 粒子变形 + 反转揭秘）",
+      "group": "tutorial",
+      "binding": "generic",
+      "form": "暗夜观测站坐标星野（obsidian-cyan / emerald-matrix / amber-telemetry）+ 真实 CSV/JSON 或参数化分布驱动的连续数据粒子物理：单点均值炸裂成 N 颗粒子 → 10/20/30 档分箱实时变形与扫描读数 → 粒子无剪辑飞散成多分组箱线图与离群点脉冲 → 散点冲击波着色反转（如辛普森悖论） → 暗夜单屏/三联监视器 → 粒子汇聚三层旋转星环环绕官方 Icon，全程自然口播与逐字同步字幕",
+      "signals": [
+        "用真实数据或统计案例讲一个反直觉的科普故事（平均值陷阱、辛普森悖论、A/B 测试人群分化、分布双峰）",
+        "宣传数据科学、BI、算法诊断、科研或 AI 分析类 Skill，追求 3Blue1Brown / The Pudding 级的暗黑高格调数据电影质感",
+        "需要把同一批数据点从单值、直方图、箱线图到散点图连续变形展示，并无缝衔接真实产品监视器"
+      ],
+      "fits": [
+        "数据科学 / 统计学 / 算法原理反直觉科普（如辛普森悖论、平均值谎言）",
+        "数据科学可视化 / 机器学习诊断 / BI 分析类 Skill 高格调宣传片",
+        "商业洞察、实验复盘、调研数据报告的电影感口播短视频"
+      ],
+      "avoid": [
+        "侧重办公软件操作步骤与飞书文档改数演示的软件教程（用 editorial-explainer）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "支持两种数据输入：传入真实 CSV/JSON（csvPath + valueField/groupField/xField/yField）或直接配置 syntheticGroups 统计参数；按叙事编排 7 种 scenes[] 原语（mean-shatter / bin-morph / group-boxplot / scatter-reveal / lab-monitors / prompt-showcase / orbit-outro），可选真实官方 logoImage 与产品监视器图",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "data-physics-cinema",
+      "example": "engines/launch/examples/data-physics-cinema-example.json"
+    },
+    {
+      "id": "editorial-flipbook",
+      "name": "纸本翻页画报电影（3D 实体翻页 + 报刊亭杂志美学）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖亚麻棉纸与胶片颗粒（archival-linen / gallery-ivory / mocha-press）+ 零原生 HTML 卡片/胶囊的出版级排版（锐利 1–3px 纸角、罗马数字目录、裁切角标）+ 全屏实拍刊头开场 → 蓝图线框按词擦现成实页 → 真实 3D rotateY 纸本翻页书与纸张翻页声 → 三栏通栏满版画报瀑布墙 → 深胡桃木设计师桌面三图扇形展开 → 双细线博物馆版权页终章；内置明快阳光 96 BPM G 大调咖啡馆 Bossa 配乐、温润中文口播与 cuePhrase 逐词音画锁步",
+      "signals": [
+        "宣传图文排版、杂志画报、设计美学、生活方式、摄影集、读书专栏或内容创作类 Skill / 产品",
+        "追求《Monocle》《Kinfolk》式实体纸本杂志翻页手感与高级出版美学，彻底拒绝 SaaS 网页圆角卡片与胶囊感",
+        "需要严格按旁白语词触发翻页/擦现/摊开动画（cuePhrase 自动音画锁步）与阳光松弛的咖啡馆听感"
+      ],
+      "fits": [
+        "杂志风图文 / 海报排版 / 内容创作类 AI Skill 宣传片",
+        "品牌画册、电子刊、摄影集、城市旅行特刊的翻页导读短片",
+        "设计方法论、编辑部版式解析、生活方式与审美科普口播视频"
+      ],
+      "avoid": [
+        "侧重豆包工作/飞书云文档等软件界面操作录屏的教程（用 editorial-explainer）",
+        "侧重统计学粒子变形与暗夜观测站数据科普（用 data-physics-cinema）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "可选真实官方 logoImage、配色主题（archival-linen / gallery-ivory / mocha-press）、按叙事编排 6 种 scenes[] 原语（photo-masthead / blueprint-morph / flipbook / fullbleed-wall / desk-fan / colophon-outro）与 3:4 杂志成品图，每项动画可填 cuePhrase 自动锁定旁白发声时刻",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "editorial-flipbook",
+      "example": "engines/launch/examples/editorial-flipbook-example.json"
+    },
+    {
+      "id": "spatial-odyssey",
+      "name": "一镜到底 3D 空间运镜大片（真实软件开场 + 旋转卫星星图 + 四岛俯冲）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "4200×4200 深空无限空间画布（midnight-cosmos / deep-slate / warm-obsidian）+ 真实日常办公软件开场（红褐顶栏 PowerPoint 窗口逐页点击真实截图缩略图）→ 镜头拉远解体成 13 节点行星公转星图（三层同心罗盘环反向旋转 + 8 张真实作品卫星图卡沿 R=780 轨道持续公转且自动保持水平 + 中央通透发光枢纽）→ 沿发光轨迹依次优雅俯冲飞入 4 座实录动态/高清作品主岛（支持 MP4 自动抽帧/帧目录/静图，第 3→4 岛间可穿插悬浮一句指令节点）→ 拉回四岛同屏运转全景收束；内置强鼓点实录电子摇滚配乐 Cutting Edge（CC BY 4.0，含人声频段避让 EQ）与自然口播字幕",
+      "signals": [
+        "宣传无限画布、空间演示、白板、多场景作品集、建筑/园区导览或对比传统线性 PPT 的产品与 AI Skill",
+        "希望用一镜到底 3D 缩放平移旋转运镜把「从全局鸟瞰到局部细节」的空间体验直接演出来",
+        "手头有多段实录视频（MP4/GIF）或高清多场景成品图，想要深空星图与强鼓点现代节奏感"
+      ],
+      "fits": [
+        "空间演示 / 无限画布 / 白板协作 / 创意工作台类 AI Skill 与产品宣传片",
+        "多场景交互作品集、旅游路线、建筑导览与立体翻页书功能展示",
+        "替代传统 PPT 线性汇报、突出「全局关系 + 局部下钻」的沉浸式口播演示"
+      ],
+      "avoid": [
+        "侧重暖纸杂志排版与实体纸本翻页质感的内容（用 editorial-flipbook）",
+        "侧重豆包工作/飞书周报界面微距实操的办公教程（用 editorial-explainer）",
+        "无旁白纯电音卡点快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选官方 logoImage）、opener.slides[]（3–4 张真实案例裁剪图用于模拟日常 PPT 翻页）、orbit.satellites[]（最多 8 张真实作品卫星图，缺省自动从主岛抽帧补全）、islands[4]（支持 video 实录 MP4/framesDir/image 与可选 promptCard）以及 finale 口播与 CTA",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "spatial-odyssey",
+      "example": "engines/launch/examples/spatial-odyssey-example.json"
+    },
+    {
+      "id": "fx-magnifier-cinema",
+      "name": "暗黑动感花字 + 光学放大镜实录大片（原比例零裁切）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "深邃暗黑电影舞台 + 金属渐变/镂空幽灵数字/斜贴彩带/发光画笔下划线无边框动感花字（零素薄边框 UI 盒）+ 100% 原比例零裁切实机视频/序列播放（9:16 竖屏与 16:9 横屏不切边、完整保留标题与 KPI）+ 2D Canvas 确定性帧序列渲染（彻底解决 Metal GPU 纹理缓存定格）+ 430px 真光学圆镜放大镜（(fx, fy) 精准锁点与圆切线光锥投影，实时 1.6×–2.8× 放大播放中的特效/细节）+ 底部双色 36 柱声波律动与 ttsSpoken 多音字防误读支持",
+      "signals": [
+        "展示动效视频、节奏图表、特效软件、数据可视化动画或 9:16 / 16:9 实录产品画面，要求完整不裁切边缘且同时放大局部特效细节",
+        "需要「完整实机视频播放 + 真光学放大镜精准定位特效区域」的双层同屏叙事",
+        "追求暗黑炫酷高能花字美学，拒绝简陋细边框卡片与原生 HTML 网页盒"
+      ],
+      "fits": [
+        "节奏图表 / 动态数据视频 / 特效剪辑工具类 AI Skill 与软件宣传片",
+        "带丰富局部细节（粒子爆发、事件字卡、指标标注、实时榜单）的产品实录拆解",
+        "9:16 竖屏或 16:9 横屏实拍/录屏素材在 3:4 画幅下的高质感零裁切口播展示"
+      ],
+      "avoid": [
+        "偏亮色暖纸手账或生活图文分享美学（用 creator-atelier 或 editorial-flipbook）",
+        "侧重传统办公软件飞书文档改数教程（用 editorial-explainer）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选真实官方 logoImage）、opener（完整原比例 video/framesDir/image + 3 条设计感花字印章）、specMetrics[]、magnifierShowcases[]（支持 1–5 组 (fx, fy, zoom, color, label) 精准局部放大与动态扫点 fxStart/fxEnd）、studio（灵活微调指令条 + 实机预览）及 finale；支持每幕 ttsSpoken 多音字读音覆写",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "fx-magnifier-cinema",
+      "example": "engines/launch/examples/fx-magnifier-cinema-example.json"
+    },
+    {
+      "id": "creator-atelier",
+      "name": "暖纸创作者工坊 + 多端真机预览大片（3D 扇展卡片 + Canvas 实录）",
+      "group": "tutorial",
+      "binding": "asset",
+      "form": "暖奶白手账点阵纸（warm-coral / matcha-cream / apricot-ink）+ 柔和彩晕 + 斜贴胶带与珊瑚/青翠/琥珀渐变无边框编辑花字（零素薄边框卡片）+ 3D 扇形展开 100% 原比例 3:4 作品封面 → 多赛道 3 连页实拍摊开与底部公式宣言 → 2D Canvas 确定性实录工作台（图文与文案同步交付）→ 2D Canvas 实时多端/多主题切换实录（PC ⇄ Pad ⇄ 手机 + 浅/暖/深色，底部联动步进高亮条零定格）+ 轻快阳光配乐与 ttsSpoken 多音字安全口播",
+      "signals": [
+        "宣传小红书/公众号图文工具、创作者工作台、内容排版、多端响应式预览或生活方式类 AI Skill 与产品",
+        "手头有多组 3:4 封面/成套图文作品，以及真实 HTML 工作台或 PC/Pad/手机多端切换录屏序列",
+        "追求明亮清爽温暖的创作者手账美学，同时需要把真实交互界面与多端切换流畅演出来"
+      ],
+      "fits": [
+        "自媒体图文笔记 / 社媒发布工具 / 创作者平台类 AI Skill 与产品宣传片",
+        "多赛道视觉模版集（如生活方式、干货攻略、情感语录、美食探店）成套卡片展演",
+        "需要演示真实 HTML 预览页与 PC / Pad / 手机响应式实时切换的口播教程与发布片"
+      ],
+      "avoid": [
+        "偏深空暗黑炫酷动效或局部光学放大镜拆解（用 fx-magnifier-cinema）",
+        "侧重传统纸本实体书脊 3D 翻页的报刊亭杂志风（用 editorial-flipbook）",
+        "无旁白纯电音快闪（用 art-style-flash 或 kinetic-drop-launch）"
+      ],
+      "needs": "brand（含可选真实官方 logoImage）、palette（warm-coral / matcha-cream / apricot-ink）、opener（最多 4 张 3:4 实拍封面与 3 条胶带花字）、tracks[]（最多 4 组赛道，每组 3 张 3:4 实拍卡）、workspaceDemo（真实工作台交互 framesDir/video/image）、devicePreviewDemo（多端切换 framesDir/video + steps[] 步进高亮标签）及 finale",
+      "aspect": "3:4",
+      "engine": "launch",
+      "mechanism": "creator-atelier",
+      "example": "engines/launch/examples/creator-atelier-example.json"
+    },
+    {
+      "id": "transit-route-3d",
+      "name": "跨城中转 3D 跟飞",
+      "group": "geo",
+      "binding": "bound",
+      "form": "2× 高清卫星底图一镜到底 3D 俯冲跟飞 + 票价卡（直飞 vs 中转）+ 叠票汇总",
+      "signals": [
+        "跨国/跨省省钱交通路线",
+        "有真实交通段与票价"
+      ],
+      "fits": [
+        "上海去首尔只要 350",
+        "最便宜陆路联程"
+      ],
+      "avoid": [
+        "任何非交通路线题材"
+      ],
+      "needs": "真实站点坐标（脚本拉取）、每段交通方式/票价/耗时",
+      "aspect": "3:4",
+      "engine": "geo-route",
+      "mechanism": "budget-transit"
+    },
+    {
+      "id": "city-terrain-guide",
+      "name": "城市地形攻略",
+      "group": "geo",
+      "binding": "bound",
+      "form": "Esri 真实地形底图 + WGS84 锚点连线 + 行程时间轴 + 预算条",
+      "signals": [
+        "单城/环湖多日行程",
+        "单个景区/园区不走回头路路线"
+      ],
+      "fits": [
+        "大理两天一夜",
+        "京都一日动线",
+        "故宫/龙门石窟不走回头路"
+      ],
+      "avoid": [
+        "非行程类内容"
+      ],
+      "needs": "站点坐标、每日行程、预算",
+      "aspect": "3:4",
+      "engine": "geo-route",
+      "mechanism": "city-guide"
+    },
+    {
+      "id": "globe-loop",
+      "name": "3D 地球多城环线",
+      "group": "geo",
+      "binding": "bound",
+      "form": "WebGL 真实卫星地球 + 按站点地理跨度自动俯冲缩放与高清局部卫星贴图 + 大圆发光飞线 + 里程/花费 HUD",
+      "signals": [
+        "多城环线/区域自驾环线 + 总预算",
+        "跨省/跨洲长途路线复盘"
+      ],
+      "fits": [
+        "1480 元穷游云南",
+        "川西小环线 4 日攻略",
+        "东南亚大环线"
+      ],
+      "avoid": [
+        "单城步行或非旅行内容"
+      ],
+      "needs": "多城坐标（脚本自动拉取世界地球+局部高清卫星图）、每段交通、花费明细",
+      "aspect": "3:4",
+      "engine": "geo-route",
+      "mechanism": "globe-budget"
+    }
+  ]
+}

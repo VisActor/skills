@@ -1,0 +1,66 @@
+{
+  "mechanism": "fx-magnifier-cinema",
+  "fontPreset": "tech-cinema",
+  "voiceGender": "male",
+  "bpm": 128,
+  "brand": {
+    "name": "MotionFX Studio",
+    "kicker": "REAL-TIME 3D ENGINE"
+  },
+  "opener": {
+    "title": "把原始数据做成踩点 3D 大片",
+    "kicker": "FULL-FRAME 3D DEMO",
+    "badge": "完整实机 9:16 预览",
+    "spoken": "别再放静态截图了，把数据丢进引擎，一键生成踩点卡拍的 3D 动效大片。",
+    "stamps": [
+      { "title": "真 3D 演出", "sub": "WebGL 实时渲染" },
+      { "title": "精准踩点", "sub": "拐点贴合音乐重拍" },
+      { "title": "局部放大", "sub": "光学放大镜锁焦特效" },
+      { "title": "一键出片", "sub": "支持 MP4 与网页导出" }
+    ]
+  },
+  "specMetrics": [
+    { "num": "12", "unit": "种", "ghost": "STYLES", "label": "3D 视觉风格", "sub": "赛博线框 · 极光面积 · 粒子地形" },
+    { "num": "10", "unit": "套", "ghost": "COLOR", "label": "质感主题配色", "sub": "黑金 · 霓虹 · 翡翠极光" }
+  ],
+  "magnifierTitle": "完整画面 + 放大镜局部特写",
+  "magnifierSpoken": "展示高光特效时保持完整视频播放，用光学放大镜精准锁住峰值曲线、事件字卡与实时排行榜。",
+  "magnifierShowcases": [
+    {
+      "aspect": "9:16",
+      "badge": "完整竖屏实机 · 特效锁焦",
+      "fx": 0.56,
+      "fy": 0.42,
+      "zoom": 2.0,
+      "color": "#34d399",
+      "label": "高光峰值 · 2.0× 特写"
+    },
+    {
+      "aspect": "16:9",
+      "badge": "完整 16:9 横屏 · 榜单锁焦",
+      "sideTitle": "右上角实时榜单",
+      "fx": 0.85,
+      "fy": 0.24,
+      "zoom": 1.95,
+      "color": "#f472b6",
+      "label": "实时滚动排行榜"
+    }
+  ],
+  "studio": {
+    "title": "边看边改，直接导出成片",
+    "kicker": "CHAT & STUDIO EXPORT",
+    "badge": "完整实机预览",
+    "spoken": "成片后用一句话即可切换配色、改横屏或进可视化剪辑台细调，直接导出高清 MP4。",
+    "commands": [
+      { "tag": "一句话改风格 · 10 PALETTES", "title": "“换一套霓虹配色”", "sub": "实时切换色彩主题与背景电音" },
+      { "tag": "双画幅自适应 · 9:16 ⇄ 16:9", "title": "“改成 16:9 横屏”", "sub": "竖屏短视频与横屏汇报自动重排" },
+      { "tag": "可视化剪辑台 · MP4 / HTML", "title": "细调节奏点直接出片", "sub": "一键导出高清 MP4 或离线网页" }
+    ]
+  },
+  "finale": {
+    "tagline": "把复杂数据变成一眼看懂的踩点 3D 大片",
+    "chips": ["12 种 3D 风格", "9:16 / 16:9 双画幅", "MP4 / 离线网页直出"],
+    "cta": "立即上传数据体验",
+    "spoken": "现在就把你的趋势数据丢进去试试吧。"
+  }
+}

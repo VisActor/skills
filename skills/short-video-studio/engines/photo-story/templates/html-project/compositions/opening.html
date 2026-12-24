@@ -1,0 +1,22 @@
+<template>
+<style>
+#root{position:absolute;inset:0}
+.open-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#F1CBD6 0 72px,#91A36B 72px 144px)}
+.open-panel{position:absolute;inset:180px 72px;display:flex;align-items:center}
+.open-paper{padding:42px;background:#FFF4CC;border:3px solid #222222;box-shadow:12px 12px 0 #222222}
+.open-label{font:700 20px Inter;color:#34382C;margin:0 0 28px;letter-spacing:2px}
+.open-title{font:900 78px/1.04 Inter;color:#222222;margin:0}
+</style>
+<div id="root" data-composition-id="opening" data-width="720" data-height="960">
+  <div class="open-bg"></div>
+  <div id="open-title-clip" class="clip open-panel" data-start="0" data-duration="1.5" data-layout-allow-overlap>
+    <div id="open-paper" class="open-paper"><p class="open-label">EDITABLE HTML</p><h1 class="open-title">Your<br>story,<br>in layers.</h1></div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#open-paper',{y:30,rotation:-2,opacity:1},{y:0,rotation:0,opacity:1,duration:0.4,ease:'power3.out'},0);
+tl.to('#open-paper',{y:-20,opacity:0,duration:0.18},1.28);
+window.__timelines.opening=tl;
+</script>
+</template>
