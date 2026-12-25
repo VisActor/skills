@@ -30,6 +30,7 @@ compatibility: 纯配置生成与解释只需包内资料可读；执行包内�
 
 | 当前任务 | 必读文件（仅读当前行，勿额外通读其他文档） |
 | --- | --- |
+| 已有图 / 飞书卡片仅改数值（极速路径） | 同会话或本地 JSON 直接运行 `node scripts/patch-data.mjs --input chart.json --output updated.json --patches '[{"selector":{"月份":"1月"},"column":"产品A","expectedValue":120,"value":150}]' --export-input export.json && node scripts/export-image.mjs --input export.json --output updated.png`。多图补 `elementId`，只改配置时省略导出。退出码 2（`NEEDS_TEXT_REVIEW`）时按 `affectedTexts` 补 `--text-patches` 修正文案后重跑。导出已校验 PNG，无需额外像素检查。数据形态不支持时按状态码回到 [editing.md](references/editing.md)。飞书卡片优先走受控编辑页原位保存，否则按 [换卡说明](references/existing-card-replacement.md) 执行 `node scripts/replace-card.mjs --inspect` → `--apply --accept-new-block-id`。 |
 | 普通单图新建（柱/条/折/面积/饼/散点 + PNG，或只说“可编辑图表”未指定飞书文档） | [dsl.md](references/dsl.md)（已内含最小合法骨架、6 类常用图型映射、默认标题/轴/单位防重与 PNG 导出命令）；需特殊图型参数再补对应模板目录 |
 | 原生单卡 / 多卡 KPI | [kpi-card.md](references/kpi-card.md)（已内含最小例，**勿读** `data-driven-design.md`/`mbb.md`/`auto-insights.md`）；含月度小图读 [monthly-kpi.md](references/business/recipes/monthly-kpi.md) |
 | 复杂新建 / 咨询风（MBB） / 多面板对比 | [dsl.md](references/dsl.md) + [data-driven-design.md](references/data-driven-design.md) + [mbb.md](references/mbb.md)（按需补 [模板总表](references/templates.md)） |
