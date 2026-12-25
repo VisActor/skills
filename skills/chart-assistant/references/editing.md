@@ -117,6 +117,8 @@
 
 编辑已有图表时保持：`temp`、data、mappingSpec、source/sourceBinding、未涉及的 modelSpec、dataGroupSpec、markStyle、marker、MBB theme。只有用户要求换图/换源时才改这些不变量，并说明 live → snapshot 等后果。
 
+仅调整标签避让、字号、配色或标注样式等局部编辑时，保持既有坐标轴类型（如 `linear`/`time`/`log`）、`min`/`max`、画布元素 `position` 与绘图区 `padding` 不变，不顺手切换轴类型或改变坐标域。若画布上存在以像素坐标指向数据点的独立元素（`curveLine`/`straightLine`/`callout`/`text`），一旦改动了轴类型、轴域、画布尺寸或绘图区留白，必须按新坐标同步重算并核对这些元素的端点和位置，不能沿用旧坐标直接交付。
+
 ## 10. 拒绝条件
 
 - 模板不在能力集合却要求相应字段。
