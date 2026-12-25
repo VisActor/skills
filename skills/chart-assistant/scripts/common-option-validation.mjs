@@ -15,6 +15,18 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const array = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const ordinaryStackTemplates = new Set(['bar', 'area', 'mekko']);
+const builtInChartTypes = new Set([
+  'bar', 'barGroup', 'overlapBar', 'barPercent',
+  'horizontalBar', 'horizontalBarGroup', 'overlapHorizontalBar', 'horizontalBarPercent',
+  'area', 'areaPercent', 'line', 'pie', 'rose', 'scatter', 'dualAxis',
+  'waterfall', 'waterfallDecrease', 'gauge', 'wordCloud', 'radar', 'funnel', 'sankey',
+  'treemap', 'sunburst', 'circlePacking', 'mekko', 'mekkoPercent', 'heatmap',
+  'butterfly', 'dumbbell', 'histogram', 'boxPlot', 'bullet', 'smallMultiples', 'kpiCard'
+]);
+const mappingFieldChannels = [
+  'x', 'y', 'series', 'size', 'color', 'group', 'category', 'value', 'name', 'label',
+  'leftY', 'rightY', 'source', 'target', 'bandWidth', 'keyword', 'frequency'
+];
 const columnDataTypes = new Set(['number', 'date', 'text']);
 const formatDataTypes = new Set(['digit', 'percent', 'permil']);
 const inheritedFontKeys = ['fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'fontStyle'];
@@ -284,6 +296,57 @@ function validateComponentNumberPresentation(options, at) {
   return failures;
 }
 
+function validateStandardDataAndMapping(options, at) {
+  if (options.data?.type !== 'standard' || options.spec !== undefined || options.sourceType !== undefined) return [];
+  const failures = [];
+  let value = options.data.value;
+  const valuePath = `${at}.options.data.value`;
+  if (typeof value === 'string') {
+    let parsed;
+    try { parsed = JSON.parse(value); }
+    catch { return []; } // 无效 JSON 由 validateStandardColumnFormats 统一报错，避免重复。
+    if (!object(parsed) || Object.keys(parsed).length === 0) {
+      return [`${valuePath}: standard data.value string must not be empty; use an object with data rows in commonOption.`];
+    }
+    value = parsed;
+  }
+  if (!object(value)) return [];
+  if (value.data !== undefined) {
+    if (!Array.isArray(value.data)) {
+      failures.push(`${valuePath}.data: must be an array of row objects.`);
+    } else if (value.data.some(row => !object(row))) {
+      failures.push(`${valuePath}.data: every row must be an object.`);
+    } else if (value.data.length === 0 && options.chartType !== 'kpiCard') {
+      failures.push(`${valuePath}.data: must be a non-empty array of row objects (except empty-state kpiCard).`);
+    }
+  }
+  const availableFields = new Set();
+  if (Array.isArray(value.columns) && value.columns.length > 0) {
+    value.columns.forEach(col => { if (typeof col === 'string') availableFields.add(col); });
+  } else if (Array.isArray(value.data) && object(value.data[0])) {
+    // 对齐 StandardParser：缺省 columns 时只以第一行对象键作为有效列。
+    Object.keys(value.data[0]).forEach(key => availableFields.add(key));
+  }
+  const config = object(options.config) ? options.config : {};
+  const mappingSpec = config.mappingSpec !== undefined ? config.mappingSpec : options.mappingSpec;
+  const mappingPath = `${at}.options${config.mappingSpec !== undefined ? '.config' : ''}.mappingSpec`;
+  if (object(mappingSpec) && availableFields.size > 0) {
+    const isMekko = options.chartType === 'mekko' || options.chartType === 'mekkoPercent';
+    for (const channel of mappingFieldChannels) {
+      const ref = mappingSpec[channel];
+      const fields = Array.isArray(ref) ? ref : typeof ref === 'string' ? [ref] : [];
+      for (const field of fields) {
+        if (typeof field !== 'string') continue;
+        if (field === '' && isMekko && channel === 'bandWidth') continue;
+        if (!availableFields.has(field)) {
+          failures.push(`${mappingPath}.${channel}: references unknown field ${JSON.stringify(field)} not found in standard data.`);
+        }
+      }
+    }
+  }
+  return failures;
+}
+
 function validateStandardColumnFormats(options, at) {
   if (options.data?.type !== 'standard' || options.spec !== undefined || options.sourceType !== undefined) return [];
   let value = options.data.value;
@@ -353,6 +416,9 @@ export function validateNewChartDefaults(commonOption, location = 'commonOption'
     const options = element?.options;
     if (element?.type !== 'chart' || options?.data?.type !== 'standard' ||
         !text(options.chartType) || options.spec !== undefined || options.sourceType !== undefined) return;
+    if (!builtInChartTypes.has(options.chartType)) {
+      failures.push(`${location}.elements[${index}].options.chartType: unsupported built-in chartType ${JSON.stringify(options.chartType)}.`);
+    }
     const modelSpec = options.config?.modelSpec !== undefined ? options.config.modelSpec : options.modelSpec;
     const modelPath = `${location}.elements[${index}].options${options.config?.modelSpec !== undefined ? '.config' : ''}.modelSpec`;
     array(modelSpec).forEach((model, modelIndex) => {
@@ -570,6 +636,7 @@ export function validateCommonOption(commonOption, location = 'commonOption') {
     if (element.type === 'chart') {
       failures.push(...validateBusinessProtocols(options, at));
       failures.push(...validateModelSpec(options, at));
+      failures.push(...validateStandardDataAndMapping(options, at));
       failures.push(...validateStandardColumnFormats(options, at));
       failures.push(...validateComponentNumberPresentation(options, at));
       failures.push(...validateLayerShareContent(options, at));
