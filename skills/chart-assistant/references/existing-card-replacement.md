@@ -1,5 +1,27 @@
 # 已有飞书卡片：读取、编辑与替换
 
+## 极速执行入口（`scripts/replace-card.mjs`）
+
+仅改数值时优先用[受控编辑页工具](#受控编辑页工具)原位保存。没有原位通道时，用已授权的 `lark-cli` 读取 Docx URL 或文档 ID。省略 `--block` 可列卡，唯一卡或指定卡返回数据和文案摘要。用户接受更换 block ID 及下述迁移限制后才执行 `--apply`。
+
+```bash
+node scripts/replace-card.mjs --inspect --doc "$DOC" --as user
+node scripts/replace-card.mjs --inspect --doc "$DOC" --block "$BLOCK" --as user
+node scripts/replace-card.mjs --apply --doc "$DOC" --block "$BLOCK" --as user \
+  --patches '[{"selector":{"季度":"Q2"},"column":"实际","expectedValue":140,"value":150}]' \
+  --receipt receipt.json --accept-new-block-id
+# 仅在超时或中断后用原回执恢复
+node scripts/replace-card.mjs --resume --receipt receipt.json --as user
+```
+
+全程保持同一身份（`user` 或 `bot`）。若 CLI 同时缺少 `auth` 和 `whoami`，仅能通过 `user_info` 确认 `open_id` 的用户可写入和恢复。此时机器人或无法确认主体的用户只能执行 `--inspect`。
+
+多图须指定 `elementId`。退出码 2 表示文案待复核，尚未插卡，补 `--text-patches @texts.json` 后再执行。写入结果不确定时只用原回执恢复，禁止重新插卡。
+
+仅在受控文档内执行换卡。插入候选卡后、删除旧卡前，若候选校验失败，或检测到并发编辑导致文档版本或内容变化，脚本会中止并保留两卡。版本检查不提供服务端 CAS 保证。
+
+极速脚本只处理正式 ISV 图表助手卡片，支持缺省 `dataVersion`、`2.11.0` 和 `2.12.0`。优先编辑 `browserData`，缺省时读取 `commonOption`，含 `editorData` 的卡片会被拒绝。旧卡含 `comment` 时必须能确认评论列表为空。候选卡回读允许服务端重建空评论槽位，非空评论、未知评论字段及两次回读之间的槽位身份变化均拒绝。
+
 ## 使用条件
 
 用户希望修改文档中已存在的图表助手卡片。先读取当前卡片，不从首轮 commonOption 或历史生成提示重新制图。
@@ -36,7 +58,7 @@ DELETE /open-apis/docx/v1/documents/:document_id/blocks/:parent_id/children/batc
 5. 在深拷贝上按用户意图修改支持的属性，完整比较变化。保留数据、映射、来源/同步、其他标注、未知扩展字段、原 dataVersion、commonOption、人工尺寸及自动适配状态。目标不唯一或需要未知 runtime identity 时返回候选/受限，不猜 key。
 6. 创建独立实例时，先显式投影：顶层 aeolusToken 是宿主会话缓存，不复制；只有 commentData.comments 确认为空、无未知评论字段且 comment.id 为有效字符串时，去掉空评论实例绑定。记录 removedRuntimeFields 字段名，不保存认证值；其他认证字段、非空评论或未知绑定拒绝。其余完整 record 保留，不能将投影称为逐字节复制。
 
-能力与写卡方式分别判断：允许替换不等于支持任意样式或标注。本地替换执行器仅接受缺省格式版本或已验证的 `2.11.0`，不自动跟随 Core 当前保存版本升级；支持单图中唯一稳定 id 普通文本点标注的 text、六位十六进制 color、1–200 fontSize；另支持步骤4限定的初始化配色与单元格修改；旧/未知版本和其他目标明确拒绝，不能靠删除 dataVersion 绕过。其他宿主按自身已验证的 runtime/DSL 能力判断。
+能力与写卡方式分别判断：允许替换不等于支持任意样式或标注。旧版本地替换执行器仅接受缺省格式版本或已验证的 `2.11.0`，不自动跟随 Core 当前保存版本升级；支持单图中唯一稳定 id 普通文本点标注的 text、六位十六进制 color、1–200 fontSize；另支持步骤4限定的初始化配色与单元格修改；旧/未知版本和其他目标明确拒绝，不能靠删除 dataVersion 绕过。其他宿主按自身已验证的 runtime/DSL 能力判断。
 
 ### 受控编辑页工具
 
