@@ -1,2 +1,2 @@
-playwright>=1.49,<2
-Pillow>=10,<13
+playwright==1.60.0
+Pillow==13.0.0

@@ -6,15 +6,17 @@
 
 `scripts/export.py` 自动调用同目录 `font_loading.py`，只处理页面实际声明为首选的 Noto Sans SC／Noto Serif SC：
 
-1. 从 `[data-page]` 内文本节点的计算样式收集字符、字重和字体，包含 HTML 与 SVG 文本。按实际需要向飞书 `https://miaoda.feishu.cn/fonts/css2` 请求字体样式；使用现代浏览器标识获取 WOFF2 分段，不假定所有请求都返回相同格式。
-2. 只下载与实际字符、字重相交的字体分段；等待 `document.fonts.load()` 成功后才检查布局和截图。CDN 阶段所有字体共用20秒期限，超时或失败依次尝试可选本地 WOFF2、系统字体栈。
-3. CDN 文件先下载再以 data URI 安装，不把远程 stylesheet 留在文档中。安装失败时移除临时样式及字体对象，避免迟到字体改变排版。成功字体与许可说明内嵌进交付 HTML，重开不再依赖 CDN；整页仍是无脚本的静态 HTML。
-4. `report.json` 的 `fontResolution` 记录 family、weights、glyphCount、status、source 和失败原因；同一记录写入 HTML 的 `magazine-font-status` 元数据，渲染期间也可读 `window.__MAGAZINE_FONTS__`。发生系统回退时在交付说明中如实告知，不把 CSS 中写了字体名等同于加载成功。
+1. 统计每个字族实际使用的文字、字重与样式，包括 HTML 与 SVG 文本。默认从 npm 官方仓库读取锁定的 Fontsource 5.3.1 发行包，每个用到的字族一个请求。先校验整包 SHA-512，再校验其中 CSS 和本次用到的 WOFF2 分段的 SHA-256。只把所需分段内嵌进 HTML，保留可变字体 100–900 的字重。
+2. 官方源发生超时或普通网络错误时，从 jsDelivr 读取同版本的 CSS 与本稿需要的分段。两个来源和所有字族共用 20 秒网络预算，给备用来源和后续字族预留时间。普通网络不可用时接续已配置的本地 WOFF2，然后才用系统字体栈。锁定资源摘要不符、URL 非预期或重定向时终止导出。两个网络来源使用相同的字体文件。
+3. 字体文件先下载再以 data URI 安装，不把远程 stylesheet 留在文档中。安装失败时移除临时样式及字体对象，避免迟到字体改变排版。成功字体与许可说明内嵌进交付 HTML，重开不再依赖 CDN；整页仍是无脚本的静态 HTML。
+4. `report.json` 的 `fontResolution` 记录 family、weights、glyphCount、status、source 和失败原因；npm-package 表示已使用发行包，cdn 表示已使用分段 CDN；同一记录写入 HTML 的 `magazine-font-status` 元数据，渲染期间也可读 `window.__MAGAZINE_FONTS__`。发生系统回退时在交付说明中如实告知，不把 CSS 中写了字体名等同于加载成功。
+
+锁文件中的字体摘要由已校验 SHA-512 的固定 npm 发行包生成，运行时不从网络获取预期摘要。升级资源需同时审查版本、许可证与摘要，不能只改 URL 或现场接受新摘要。
 
 字体二进制不随 skill 打包，只有本次实际用到的字体进入成品。CDN 可达性取决于运行环境，不能承诺内网一定可用。系统字体在不同机器上可能不同；回退后仍需查看换行、正文密度和边界。模板源码直接打开会先使用系统栈，正式结果以导出目录里的 `magazine.html` 为准。
 
 ```bash
-# 默认：CDN → 可选本地 WOFF2 → 系统字体
+# 正式导出的默认 auto：固定发行包 → 备用 CDN → 可选本地 WOFF2 → 系统字体
 python scripts/export.py --html /作品.html --output /新输出目录
 # 离线环境：跳过 CDN，先检查本地字体
 python scripts/export.py --html /作品.html --output /新输出目录 --font-mode offline

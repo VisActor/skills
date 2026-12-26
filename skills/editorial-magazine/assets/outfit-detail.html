@@ -1,49 +1,161 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单套穿搭拆解 · 编辑模板</title><style>:root{--paper:#F5F2EB;--ink:#2C2D29;--accent:#514D45;--on-accent:#FFFFFF;--outfit-bg-image:none;--outfit-bg-size:44px 44px;--outline:#FFFCF5;--panel:transparent;--rule:#514D4530}
-*{box-sizing:border-box}body{margin:0;background:#ddd;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}h1,h2,p,figure{margin:0}article[data-page]{width:var(--page-width,1080px);height:var(--page-height,1920px);padding:52px 60px;position:relative;margin:0 auto 36px;background-color:var(--paper);background-image:var(--outfit-bg-image);background-size:var(--outfit-bg-size)}
-.detail-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:18px}.detail-header h1{font-size:38px;font-weight:500;letter-spacing:2px}.detail-header p{font-size:22px}.breakdown{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;grid-template-rows:repeat(3,minmax(0,1fr));gap:24px 20px;min-height:0}.full-look{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0}.full-look img{width:100%;min-height:0;flex:1 1 0;object-fit:contain;filter:drop-shadow(3px 0 var(--outline)) drop-shadow(-3px 0 var(--outline)) drop-shadow(0 3px var(--outline)) drop-shadow(0 -3px var(--outline))}.full-look figcaption{font-size:21px;margin-top:10px;letter-spacing:2px}.item{position:relative;min-height:0;border:1px solid var(--rule);background:var(--panel);border-radius:3px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}.item img{width:100%;min-height:0;flex:1 1 0;object-fit:contain}.item figcaption{width:100%;padding-top:8px}.item h2{font-size:25px;font-weight:500;line-height:1.5}.item p{font-size:20px;line-height:1.5;margin-top:4px}.item-no{position:absolute;left:12px;top:8px;font-size:18px;color:var(--accent)}.outer{grid-column:3;grid-row:1}.inner{grid-column:1;grid-row:2}.pants{grid-column:3;grid-row:2}.bag{grid-column:1;grid-row:3}.shoes{grid-column:3;grid-row:3}.detail-note{grid-column:1;grid-row:1;padding:15px 4px}.detail-note .eyebrow{font-size:20px;letter-spacing:2px}.detail-note h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:37px;line-height:1.35;margin:18px 0}.detail-note p{font-size:23px;line-height:1.6}.detail-summary{border-top:1px solid var(--rule);padding-top:24px;display:grid;grid-template-columns:240px 1fr;gap:36px}.detail-swatches{display:flex;gap:22px;align-items:flex-start}.detail-swatches span{font-size:21px;display:flex;flex-direction:column;gap:10px;align-items:center}.detail-swatches i{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule)}.detail-summary p{font-size:26px;line-height:1.65}.detail-footer{position:static;margin:0;border-top:1px solid var(--rule);padding-top:14px;font-size:20px;display:flex;justify-content:space-between}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单套穿搭拆解 · 编辑模板</title><style>
+:root {
+  --paper: #F5F2EB;
+  --ink: #2C2D29;
+  --accent: #514D45;
+  --on-accent: #FFFFFF;
+  --outfit-bg-image: none;
+  --outfit-bg-size: 44px 44px;
+  --outline: #FFFCF5;
+  --panel: transparent;
+  --rule: #514D4530;
+}
+body { margin: 0; background: #ddd; }
 
-/* Let the captions and analysis take the space they need, then size the photographs. */
 article[data-template="outfit-detail"] {
-  container: outfit-page / size;
+  box-sizing: border-box;
+  width: var(--page-width, 1080px);
+  height: var(--page-height, 1920px);
+  margin: 0 auto 36px;
+  padding: 48px 54px;
   display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  gap: 20px;
+  container: outfit-page / size;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--outfit-bg-image);
+  background-size: var(--outfit-bg-size);
+  font-family: "Noto Sans SC", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+article[data-template="outfit-detail"]:not(:has(> .detail-note)) {
   grid-template-rows: auto minmax(0, 1fr) auto auto;
-  row-gap: 24px;
 }
-.full-look figcaption, .item figcaption { flex: none; }
 
-/* On a tall page, give the last two details a wider frame below the full outfit. */
-@container outfit-page (max-aspect-ratio: 2/3) {
-  .breakdown:has(> .bag):has(> .shoes) {
-    grid-template-columns: 22% 1fr 1fr 22%;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .62fr);
-    grid-template-areas:
-      "note  full  full  outer"
-      "inner full  full  pants"
-      "bag   bag   shoes shoes";
+/* Scope the page so its figures, header and footer can share a book with the overview. */
+@scope (article[data-template="outfit-detail"]) {
+  * { box-sizing: border-box; }
+  :is(h1, h2, p, figure) { margin: 0; }
+  :is(h1, h2) { text-wrap: balance; }
+  .detail-header, .detail-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    text-align: start;
   }
-  .breakdown:has(> .bag):has(> .shoes) > .detail-note { grid-area: note; }
-  .detail-note h2 { font-size: 30px; text-wrap: balance; }
-  .breakdown:has(> .bag):has(> .shoes) > :is(.outer, .inner, .pants) { justify-content: center; }
-  .breakdown:has(> .bag):has(> .shoes) > :is(.outer, .inner, .pants) img { flex: none; height: auto; max-height: 64%; }
-  .breakdown:has(> .bag):has(> .shoes) > .full-look { grid-area: full; }
-  .breakdown:has(> .bag):has(> .shoes) > .outer { grid-area: outer; }
-  .breakdown:has(> .bag):has(> .shoes) > .inner { grid-area: inner; }
-  .breakdown:has(> .bag):has(> .shoes) > .pants { grid-area: pants; }
-  .breakdown:has(> .bag):has(> .shoes) > .bag { grid-area: bag; }
-  .breakdown:has(> .bag):has(> .shoes) > .shoes { grid-area: shoes; }
-}
+  .detail-header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+  }
+  .detail-header::before, .detail-header::after { content: none; }
+  .detail-header h1 { font-size: 42px; line-height: 1.25; font-weight: 550; }
+  .detail-header p { flex: none; font-size: 22px; }
+  .detail-note {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: "title copy";
+    gap: 2px 32px;
+    align-items: center;
+  }
+  .detail-note:has(.eyebrow) { grid-template-areas: "kicker copy" "title copy"; }
+  .detail-note .eyebrow { grid-area: kicker; font-size: 18px; color: var(--accent); letter-spacing: 1px; }
+  .detail-note h2 {
+    grid-area: title;
+    font: 500 var(--reading-label, 37px)/1.28 "Noto Serif SC", "Songti SC", serif;
+  }
+  .detail-note p:not(.eyebrow) { grid-area: copy; font-size: var(--reading-body, 25px); line-height: 1.4; }
+  .detail-note:not(:has(p:not(.eyebrow))) { grid-template-columns: 1fr; grid-template-areas: "title"; }
+  .detail-note:has(.eyebrow):not(:has(p:not(.eyebrow))) { grid-template-areas: "kicker" "title"; }
 
-/* Fewer than four details share one column; only the available photos create rows. */
-.breakdown:not(:has(> .item ~ .item ~ .item ~ .item)) {
-  grid-template-areas: none;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  grid-template-rows: auto repeat(var(--item-count, 1), minmax(0, 1fr));
+  /* Each garment has an independent image track. Longer captions increase the
+     row's minimum; they cannot take the photograph's last few pixels. */
+  .breakdown {
+    --min-photo: clamp(100px, 8.3cqh, 150px);
+    display: grid;
+    min-height: 0;
+    min-width: 0;
+    gap: 16px 22px;
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+    grid-auto-rows: minmax(min-content, 1fr);
+  }
+  .full-look, .item {
+    display: grid;
+    grid-template-rows: minmax(var(--min-photo), 1fr) auto;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+  }
+  .full-look { grid-area: 1 / 1 / span var(--look-rows, 1) / 2; }
+  .full-look img, .item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    contain: size;
+    object-fit: contain;
+    object-position: center;
+  }
+  .full-look img {
+    filter: drop-shadow(2px 0 var(--outline)) drop-shadow(-2px 0 var(--outline))
+            drop-shadow(0 2px var(--outline)) drop-shadow(0 -2px var(--outline));
+  }
+  .full-look figcaption { text-align: center; font-size: var(--reading-caption, 21px); line-height: 1.35; }
+  .item {
+    position: relative;
+    grid-column: 2;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+  .item figcaption { min-width: 0; }
+  .item h2 { font-size: var(--outfit-item-title, 25px); line-height: 1.24; font-weight: 550; }
+  .item p { font-size: var(--outfit-item-copy, 20px); line-height: 1.36; margin-top: 3px; text-wrap: balance; }
+  .item-no { position: absolute; top: 8px; left: 0; font-size: 18px; color: var(--accent); }
+  .breakdown:has(> :nth-child(2 of .item)) { --look-rows: 2; }
+  .breakdown:has(> :nth-child(3 of .item)) { --look-rows: 3; }
+
+  /* Four and five items flank the full look. When a fifth is available, the
+     long lower garment gets a vertical plate and the accessories a shared row. */
+  .breakdown:has(> :nth-child(4 of .item)) {
+    grid-template-columns: minmax(0,1.28fr) minmax(0,.81fr) minmax(0,.81fr) minmax(0,1.28fr);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    grid-template-areas: "a hero hero c" "b hero hero d";
+  }
+  .breakdown:has(> :nth-child(5 of .item)) {
+    grid-template-columns: minmax(0, 1.46fr) minmax(0, .51fr) minmax(0, .86fr) minmax(0, 1.13fr);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr)) minmax(min-content, .54fr);
+    grid-template-areas: "a hero hero c" "b hero hero c" "d d e e";
+  }
+  .breakdown:has(> :nth-child(4 of .item)) > .full-look { grid-area: hero; }
+  .breakdown:has(> :nth-child(4 of .item)) > :nth-child(1 of .item) { grid-area: a; }
+  .breakdown:has(> :nth-child(4 of .item)) > :nth-child(2 of .item) { grid-area: b; }
+  .breakdown:has(> :nth-child(4 of .item)) > :nth-child(3 of .item) { grid-area: c; }
+  .breakdown:has(> :nth-child(4 of .item)) > :nth-child(4 of .item) { grid-area: d; }
+  .breakdown > :nth-child(5 of .item) { grid-area: e; }
+  .breakdown:has(> :nth-child(5 of .item)) > :nth-child(n+4 of .item) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+    grid-template-rows: minmax(var(--min-photo), 1fr);
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .detail-summary { border-top: 1px solid var(--rule); padding-top: 14px; }
+  .detail-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 6px; }
+  .detail-swatches span { display: inline-flex; align-items: center; gap: 8px; font-size: 23px; }
+  .detail-swatches i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--rule); }
+  .detail-summary p { font-size: var(--reading-body, 26px); line-height: 1.5; }
+  .detail-footer {
+    position: static;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    line-height: 1.35;
+    font-size: 20px;
+  }
 }
-.breakdown:has(> .item ~ .item) { --item-count: 2; }
-.breakdown:has(> .item ~ .item ~ .item) { --item-count: 3; }
-.breakdown:not(:has(> .item ~ .item ~ .item ~ .item)) > .full-look { grid-area: 1 / 1 / -1 / 2; }
-.breakdown:not(:has(> .item ~ .item ~ .item ~ .item)) > :is(.detail-note, .item) { grid-area: auto / 2; }
 </style></head><body>
 <!-- 模板只含轻量矢量占位。正式交付须替换图片与示例文字，重新校准裁切、抠图轮廓及标注。 -->
 <!-- 模板矢量仅说明构图，正式交付用实际全身抠图与对应单品素材替换。 -->
-<article data-page data-template="outfit-detail" aria-label="单套穿搭拆解"><header class="detail-header"><h1>穿搭笔记 / 单套拆解</h1><p>LOOK 01 · 配色与层次</p></header><div class="breakdown"><section class="detail-note"><p class="eyebrow">DAILY WARDROBE</p><h2>基础色里，<br>留一点轻快</h2><p>米白、深色与绿色，<br>让主次一眼清楚。</p></section><figure class="full-look"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMzAiIGhlaWdodD0iODUwIiB2aWV3Qm94PSIwIDAgMzMwIDg1MCI+PGVsbGlwc2UgY3g9IjE2NSIgY3k9Ijg5IiByeD0iNDciIHJ5PSI2MCIgZmlsbD0iI2Q0Yjk5ZSIvPjxwYXRoIGQ9Ik0xMTcgODZRMTA1IDIwIDE2NCAyMFEyMjUgMjAgMjExIDg5TDE5MyA1NFExNjAgNzMgMTM0IDU0WiIgZmlsbD0iIzQwMzgyZiIvPjxwYXRoIGQ9Ik0xNDYgMTM3SDE4M1YxODhIMTQ2WiIgZmlsbD0iI2Q0Yjk5ZSIvPjxwYXRoIGQ9Ik0xNDQgMTY2TDg1IDE5MEw0OSAzNzVMNzUgNDAyTDExOCAyNjlMMTEzIDQ0MUgyMjBMMjEyIDI2OUwyNTUgMzk4TDI4MCAzNzlMMjQ2IDE5M0wxODQgMTY2WiIgZmlsbD0iI2VlZWRlMCIvPjxwYXRoIGQ9Ik0xNDQgMTY2TDE2NiAyMjhMMTg1IDE2NkwyMDEgMTg3TDE5MCA0MjJIMTQwTDEzMCAxODdaIiBmaWxsPSIjMzg4NTVBIi8+PHBhdGggZD0iTTExMyA0MzRIMjIwTDIzNyA3NTVMMTgwIDc2MEwxNjUgNTEwTDE0NyA3NjBMOTEgNzU1WiIgZmlsbD0iIzI4MzkzMiIvPjxwYXRoIGQ9Ik05MCA3NDVMMTQ5IDc0OEwxNDggODAzTDcyIDgwM1E1OSA3ODUgOTAgNzc2WiBNMTc5IDc0OEwyMzcgNzQ3TDI0NCA3NzdRMjgyIDc5MCAyNTggODA0SDE4MFoiIGZpbGw9IiMyNjJiMjkiLz48cGF0aCBkPSJNNTAgMzc0TDc0IDM4NEw2NSA0MjlRNTUgNDQ5IDQwIDQzM1ogTTI1NyAzODVMMjgwIDM3NEwyODkgNDI5UTI3OCA0NDkgMjY1IDQzMVoiIGZpbGw9IiNkNGI5OWUiLz48cGF0aCBkPSJNMjIwIDI2NVEyNzQgMjkxIDI2NiAzNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0M2YzNyIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHJlY3QgeD0iMjQwIiB5PSIzNDciIHdpZHRoPSI2NSIgaGVpZ2h0PSI5NSIgcng9IjE0IiBmaWxsPSIjMzQzZjM3Ii8+PC9zdmc+" alt="全身造型矢量示意，正式制作替换实际透明抠图"><figcaption>LOOK 01 / 完整造型</figcaption></figure><figure class="item outer" data-item="outer"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTg4IDMyIDQzIDUyIDE2IDE0NCA1MSAxNTUgNzYgODkgNjkgMjE2aDEwMmwtNy0xMjcgMjUgNjYgMzUtMTEtMjctOTItNDUtMjAtMzIgMjRaIiBmaWxsPSIjZWVlZGUwIiBzdHJva2U9IiNiNmI1YTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Im04OCAzMiAzMiAyNC0yMyAzMy05LTU3bTY0IDAtMzIgMjQgMjMgMzMgOS01N00xMjAgNTZ2MTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmI1YTkiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="米白外层矢量示意，正式制作替换有依据的单品图"><figcaption><span class="item-no">01</span><h2>米白外层</h2><p>敞开穿，露出内层颜色</p></figcaption></figure><figure class="item inner" data-item="inner"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0ibTgxIDM1LTM1IDIwLTIxIDU4IDM4IDE3IDE1LTI2LTQgMTA4aDkybC00LTEwOCAxNSAyNiAzOC0xNy0yMS01OC0zNS0yMHEtMzkgMzItNzggMFoiIGZpbGw9IiMzODg1NUEiLz48cGF0aCBkPSJNODEgMzVxMzkgNDUgNzggMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjg2MDNlIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=" alt="绿色内搭矢量示意，正式制作替换有依据的单品图"><figcaption><span class="item-no">02</span><h2>绿色内搭</h2><p>小面积亮色，集中视觉</p></figcaption></figure><figure class="item pants" data-item="pants"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTY2IDIwaDEwOWwxOCAyMDZoLTU5bC0xNS0xNDItMTcgMTQySDQzWiIgZmlsbD0iIzI4MzkzMiIvPjxwYXRoIGQ9Ik02NiA0MGgxMTBNMTE5IDQydjQzTTYyIDU4bDI2LTE0bTY2IDAgMjYgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjA1MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+" alt="深色长裤矢量示意，正式制作替换有依据的单品图"><figcaption><span class="item-no">03</span><h2>深色长裤</h2><p>延续宽松的下装轮廓</p></figcaption></figure><figure class="item bag" data-item="bag"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTgzIDEwMVY3M3EzNy02OSA3NCAwdjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNDNmMzciIHN0cm9rZS13aWR0aD0iOSIvPjxyZWN0IHg9IjQ1IiB5PSI4OSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjQiIHJ4PSIyMCIgZmlsbD0iIzM0M2YzNyIvPjxwYXRoIGQ9Ik01NiAxMDloMTI5IiBzdHJva2U9IiM2NjcyNjkiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="深色包袋矢量示意，正式制作替换有依据的单品图"><figcaption><span class="item-no">04</span><h2>深色包袋</h2><p>与下装相近，减少杂色</p></figcaption></figure><figure class="item shoes" data-item="shoes"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTI3IDExM2g2Nmw5IDMxIDMzIDI2cTkgMTktMTMgMjRIMjJxLTE2LTE3IDUtMzlabTEwMS0zOWg2NWw5IDMwIDI1IDI0cTExIDE4LTEwIDI1aC04OXEtMTctMTYgMC00MFoiIGZpbGw9IiMyNjJiMjkiLz48cGF0aCBkPSJNMTggMTg2aDEwNU0xMjQgMTQ1aDk1IiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDc5NzIiIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg==" alt="深色鞋履矢量示意，正式制作替换有依据的单品图"><figcaption><span class="item-no">05</span><h2>深色鞋履</h2><p>让上下明暗关系完整</p></figcaption></figure></div><section class="detail-summary"><div class="detail-swatches"><span><i style="background:#eeede0"></i>米白</span><span><i style="background:#283932"></i>深色</span><span><i style="background:#38855A"></i>绿色</span></div><p>用米白外层与深色长裤建立基础，绿色内搭形成重点。敞开外层露出颜色，鞋包延续深色，让整体保持清楚的明暗关系。</p></section><footer class="detail-footer"><span>版式示意 · 人物和单品均为矢量示意</span><span>单套拆解</span></footer></article></body></html>
+<article data-page data-template="outfit-detail" aria-label="单套穿搭拆解"><header class="detail-header"><h1>穿搭笔记 / 单套拆解</h1><p>LOOK 01 · 配色与层次</p></header><section class="detail-note"><h2>基础色里留一点轻快</h2><p>绿色只露在领口，慢慢带出内外两层。</p></section><div class="breakdown"><figure class="full-look"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMzAiIGhlaWdodD0iODUwIiB2aWV3Qm94PSIwIDAgMzMwIDg1MCI+PGVsbGlwc2UgY3g9IjE2NSIgY3k9Ijg5IiByeD0iNDciIHJ5PSI2MCIgZmlsbD0iI2Q0Yjk5ZSIvPjxwYXRoIGQ9Ik0xMTcgODZRMTA1IDIwIDE2NCAyMFEyMjUgMjAgMjExIDg5TDE5MyA1NFExNjAgNzMgMTM0IDU0WiIgZmlsbD0iIzQwMzgyZiIvPjxwYXRoIGQ9Ik0xNDYgMTM3SDE4M1YxODhIMTQ2WiIgZmlsbD0iI2Q0Yjk5ZSIvPjxwYXRoIGQ9Ik0xNDQgMTY2TDg1IDE5MEw0OSAzNzVMNzUgNDAyTDExOCAyNjlMMTEzIDQ0MUgyMjBMMjEyIDI2OUwyNTUgMzk4TDI4MCAzNzlMMjQ2IDE5M0wxODQgMTY2WiIgZmlsbD0iI2VlZWRlMCIvPjxwYXRoIGQ9Ik0xNDQgMTY2TDE2NiAyMjhMMTg1IDE2NkwyMDEgMTg3TDE5MCA0MjJIMTQwTDEzMCAxODdaIiBmaWxsPSIjMzg4NTVBIi8+PHBhdGggZD0iTTExMyA0MzRIMjIwTDIzNyA3NTVMMTgwIDc2MEwxNjUgNTEwTDE0NyA3NjBMOTEgNzU1WiIgZmlsbD0iIzI4MzkzMiIvPjxwYXRoIGQ9Ik05MCA3NDVMMTQ5IDc0OEwxNDggODAzTDcyIDgwM1E1OSA3ODUgOTAgNzc2WiBNMTc5IDc0OEwyMzcgNzQ3TDI0NCA3NzdRMjgyIDc5MCAyNTggODA0SDE4MFoiIGZpbGw9IiMyNjJiMjkiLz48cGF0aCBkPSJNNTAgMzc0TDc0IDM4NEw2NSA0MjlRNTUgNDQ5IDQwIDQzM1ogTTI1NyAzODVMMjgwIDM3NEwyODkgNDI5UTI3OCA0NDkgMjY1IDQzMVoiIGZpbGw9IiNkNGI5OWUiLz48cGF0aCBkPSJNMjIwIDI2NVEyNzQgMjkxIDI2NiAzNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0M2YzNyIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHJlY3QgeD0iMjQwIiB5PSIzNDciIHdpZHRoPSI2NSIgaGVpZ2h0PSI5NSIgcng9IjE0IiBmaWxsPSIjMzQzZjM3Ii8+PC9zdmc+" alt="全身造型矢量示意，正式制作替换实际透明抠图"><figcaption>LOOK 01 / 完整造型</figcaption></figure><figure class="item outer" data-item="outer"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTg4IDMyIDQzIDUyIDE2IDE0NCA1MSAxNTUgNzYgODkgNjkgMjE2aDEwMmwtNy0xMjcgMjUgNjYgMzUtMTEtMjctOTItNDUtMjAtMzIgMjRaIiBmaWxsPSIjZWVlZGUwIiBzdHJva2U9IiNiNmI1YTkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Im04OCAzMiAzMiAyNC0yMyAzMy05LTU3bTY0IDAtMzIgMjQgMjMgMzMgOS01N00xMjAgNTZ2MTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmI1YTkiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="米白外层矢量示意，正式制作替换有依据的单品图"><figcaption><h2>米白外层</h2><p>敞开穿，露出内层颜色</p></figcaption></figure><figure class="item inner" data-item="inner"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0ibTgxIDM1LTM1IDIwLTIxIDU4IDM4IDE3IDE1LTI2LTQgMTA4aDkybC00LTEwOCAxNSAyNiAzOC0xNy0yMS01OC0zNS0yMHEtMzkgMzItNzggMFoiIGZpbGw9IiMzODg1NUEiLz48cGF0aCBkPSJNODEgMzVxMzkgNDUgNzggMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjg2MDNlIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=" alt="绿色内搭矢量示意，正式制作替换有依据的单品图"><figcaption><h2>绿色内搭</h2><p>小面积亮色，集中视觉</p></figcaption></figure><figure class="item pants" data-item="pants"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTY2IDIwaDEwOWwxOCAyMDZoLTU5bC0xNS0xNDItMTcgMTQySDQzWiIgZmlsbD0iIzI4MzkzMiIvPjxwYXRoIGQ9Ik02NiA0MGgxMTBNMTE5IDQydjQzTTYyIDU4bDI2LTE0bTY2IDAgMjYgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjA1MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+" alt="深色长裤矢量示意，正式制作替换有依据的单品图"><figcaption><h2>深色长裤</h2><p>延续宽松的下装轮廓</p></figcaption></figure><figure class="item bag" data-item="bag"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTgzIDEwMVY3M3EzNy02OSA3NCAwdjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNDNmMzciIHN0cm9rZS13aWR0aD0iOSIvPjxyZWN0IHg9IjQ1IiB5PSI4OSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjQiIHJ4PSIyMCIgZmlsbD0iIzM0M2YzNyIvPjxwYXRoIGQ9Ik01NiAxMDloMTI5IiBzdHJva2U9IiM2NjcyNjkiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="深色包袋矢量示意，正式制作替换有依据的单品图"><figcaption><h2>深色包袋</h2><p>与下装相近，减少杂色</p></figcaption></figure><figure class="item shoes" data-item="shoes"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHBhdGggZD0iTTI3IDExM2g2Nmw5IDMxIDMzIDI2cTkgMTktMTMgMjRIMjJxLTE2LTE3IDUtMzlabTEwMS0zOWg2NWw5IDMwIDI1IDI0cTExIDE4LTEwIDI1aC04OXEtMTctMTYgMC00MFoiIGZpbGw9IiMyNjJiMjkiLz48cGF0aCBkPSJNMTggMTg2aDEwNU0xMjQgMTQ1aDk1IiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDc5NzIiIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg==" alt="深色鞋履矢量示意，正式制作替换有依据的单品图"><figcaption><h2>深色鞋履</h2><p>让上下明暗关系完整</p></figcaption></figure></div><section class="detail-summary"><div class="detail-swatches"><span><i style="background:#eeede0"></i>米白</span><span><i style="background:#283932"></i>深色</span><span><i style="background:#38855A"></i>绿色</span></div><p>用米白外层与深色长裤建立基础，绿色内搭形成重点。敞开外层露出颜色，鞋包延续深色，让整体保持清楚的明暗关系。</p></section><footer class="detail-footer"><span>版式示意 · 人物和单品均为矢量示意</span><span>单套拆解</span></footer></article></body></html>

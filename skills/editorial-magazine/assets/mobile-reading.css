@@ -209,3 +209,17 @@ article.route .map {
   margin-block: 3%;
   height: auto;
 }
+
+/* Detail captions sit beside the complete look. Preserve their reading sizes
+   when the canvas changes and let the page grid allocate room for wrapping. */
+article[data-template="outfit-detail"] {
+  --outfit-item-title: calc(var(--page-width, 1080px) / 30);
+  --outfit-item-copy: calc(var(--page-width, 1080px) / 33.75);
+}
+article[data-template="outfit-detail"] .detail-header h1 { font-size: 48px; }
+article[data-template="outfit-detail"] .detail-header p { font-size: var(--outfit-item-copy); }
+article[data-template="outfit-detail"] .detail-note .eyebrow { font-size: 22px; }
+article[data-template="outfit-detail"] .detail-note h2 { font-size: var(--outfit-item-title); }
+article[data-template="outfit-detail"] .full-look figcaption,
+article[data-template="outfit-detail"] .detail-swatches span { font-size: 30px; }
+article[data-template="outfit-detail"] .detail-footer { font-size: 28px; }
