@@ -137,6 +137,8 @@ type FormatConfig<T extends string = FormatContent> = {
 
 ### 普通数值标签的必要性
 
+显式缩放单位 `unit` 已自带单位符号（`CN_K`→千、`CN_W`→万、`CN_BW`→百万、`CN_QW`→千万、`CN_Y`→亿、`K/M/B`→K/M/B），运行时先按 `unit`（或显式 `unitSymbol`）缩放并输出该符号，再追加 `postfix`。因此 `postfix` 只写不含缩放词的货币或量词：例如原始数据为元、需显示「420万元」时，写 `unit:"CN_W", postfix:"元"`（或 `unit:"CN_W", unitSymbol:"万元"` 且不写重复 `postfix`），禁止写 `unit:"CN_W", postfix:"万元"`（会拼出「420万万元」）。`contentFormat[content]` 继承外层 `unit`/`unitSymbol` 时同样遵守此规则。
+
 参考图明确使用完整缩放单位时，可用 `unit:"B", unitSymbol:" billion"` 或 `unit:"M", unitSymbol:" million"`；显示文字包含所需空格，只改变单位文字，保留原始数据与换算比例。`unitSymbol` 仅作用于显式单位，不改变 `auto` 的自动选单位。两位有效数字用 `significantDigits:2`（合法范围1–20），例如原始 `2268860000→2.3 billion`、`324190000→320 million`；显式数值 `fixed` 优先，不能同时写固定小数位再声称按有效数字舍入。已有格式和无新字段的行为保持；该可选扩展须在支持它的运行时实绘后确认，不能据此声明旧宿主已支持。
 
 趋势或构成图不因存在多个时点就自动打开首尾标签。先看用户是否要求精确值比较；没有此要求且数值在零值、薄层或端点附近拥挤时，可关闭普通标签，保留坐标轴、图例和 tooltip。明确要求的数值不能省略，应调整展示方式并验证可读性。`displayType:"firstLast"` 仅控制候选标签范围，不保证端点文字互不重叠。

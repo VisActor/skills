@@ -7,6 +7,7 @@
 | 输入/请求 | 执行路径 | 完成证据 |
 | --- | --- | --- |
 | 原始/已读取standard数据、指定内置模板 | 对应模板字段 → [commonOption](dsl.md#5-icommonchartassistantdata) → 所需交付工具 | 最终合法配置；复用工具的结构校验结果，指定模板不擅自改型 |
+| 只说“可编辑图表”（未指定飞书文档且未限定只要JSON/配置） | 合法 commonOption + [托管图片交付](image-delivery.md)（导出PNG预览） | 同时交付可编辑配置和实际保存的PNG（缺导出能力时仅保留配置并说明缺口）；不生成HTML网页，需在线编辑再按卡片协议写入飞书 |
 | 已有ILayerData或完整record | 最新readback → 当前操作的[编辑协议](editing.md)/[特殊逻辑](special-logic.md) → 最小更新 | 原身份、未修改字段与人工样式保留 |
 | 已有飞书卡片 | [读取、原位编辑或已授权替换](existing-card-replacement.md) | 工具的已验证更新结果；替换按专用协议记录old/new身份，不重复询问已接受的身份变化 |
 | Sheet/Base/Common URL | [来源角色与同步资格](sources-and-sync.md) | 精确来源配置、live/snapshot及工具返回的实际绑定结果 |

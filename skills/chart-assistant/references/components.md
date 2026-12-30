@@ -249,6 +249,7 @@ interface LineAttribute {
 - 普通线即使是竖线或横线，`commonOption.elements[].position` 的 `width` 和 `height` 也都必须大于 0；线的方向由 `startPoint/endPoint` 表达，不能把外层矩形的某一边设为 0。交付完整画布前运行 commonOption 结构校验，失败时修正后再交付。
 - `ratio` 是目标边界上的运行时连接比例，不是数据坐标。
 - `maxCurveSize` 仅 elbowLine 生效；curveLine 的 controlPoints 由当前几何决定。无法取得布局时，优先创建不连接的直线，不猜控制点。
+- 画布 `straightLine`/`curveLine` 使用固定像素几何，不随数据或坐标轴变化自动重算。指向图表数据点时优先使用支持语义锚点的 `marker.markPoint + target`；确需用固定画布线指向数据点时，后续调标签或样式不得改变轴类型（如 `linear`/`time`）、轴范围或绘图区尺寸，否则必须同步重算 `position` 与 `startPoint`/`endPoint`/`controlPoints`。
 
 ## 6. ChartConnectorLine
 
