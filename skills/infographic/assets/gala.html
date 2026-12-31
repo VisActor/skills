@@ -45,6 +45,11 @@ em { display: inline-block; white-space: nowrap; color: var(--gold); font: 500 2
 footer { border-top: 2px solid var(--gold); display: flex; justify-content: space-between;
          padding-top: 19px; font-size: 28px; color: var(--ice) }
 footer span { color: var(--gold); white-space: nowrap }
+.credit {
+  position: absolute; right: 32px; bottom: 26px;
+  font: 500 30px/40px Arial, sans-serif; color: var(--ice);
+  text-shadow: 0 1px 4px var(--base), 0 0 8px var(--base);
+}
 </style>
 <body>
 <script id="program" type="application/json">__PROGRAM__</script>
@@ -83,6 +88,8 @@ data.pages.forEach((rows, index) => {
     if (row.tag) add(artist, 'em', row.tag)
     add(line, 'p', row.program)
   }
+  const credit = add(slide, 'small', 'created by Visactor Skills')
+  credit.className = 'credit'
   const footer = add(main, 'footer', data.source)
   const next = data.pages[index + 1]
   add(footer, 'span', next ? '左滑看 ' + range(next) + '　→' : '全场共 ' + data.pages.flat().length + ' 组')

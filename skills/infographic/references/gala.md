@@ -29,4 +29,4 @@ python3 -m playwright install chromium
 python3 scripts/gala.py /path/to/workdir
 ```
 
-每版使用新目录，保留 program.json、hero.png、background.png 和生成的 index.html。按数字顺序交付 render/01.png 起的 1080 × 1920 图。render/mobile.png 是 390 px 宽的审阅图。逐页检查头图裁切、题字对比、长标题换行、跨页衔接、录制标记和末条。对照原稿检查节目总数、表演者与曲目。右侧预留 143 px、底部预留 200 px，上线前用目标客户端检查实际遮挡。
+每版使用新目录，保留 program.json、hero.png、background.png 和生成的 index.html。按数字顺序交付 render/01.png 起的 1080 × 1920 图。render/mobile.png 是 390 px 宽的审阅图。每张画布右下角（距右 32 px、距底 26 px）保留模板署名 `created by Visactor Skills`，检查署名在装饰上的对比度。逐页检查头图裁切、题字对比、长标题换行、跨页衔接、录制标记和末条。对照原稿检查节目总数、表演者与曲目。右侧预留 143 px、底部预留 200 px，上线前用目标客户端检查实际遮挡。
