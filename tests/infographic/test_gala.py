@@ -39,3 +39,26 @@ def test_existing_render_is_preserved(installed, tmp_path):
     with pytest.raises(FileExistsError):
         installed['render'](tmp_path, None)
     assert previous.read_bytes() == b'old'
+
+
+def test_collection_index(installed, tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(installed["TEMPLATE"].parents[1] / "scripts"))
+    import collection
+
+    stations = []
+    for name, kind in [("one", "节目单"), ("two", "阵容节选")]:
+        folder = tmp_path / name
+        folder.mkdir()
+        shutil.copyfile(installed["TEMPLATE"].with_name("gala.example.json"), folder / "program.json")
+        stations.append(dict(dir=name, kind=kind, name=name, time="20:00"))
+    data = dict(title="跨年", year="2027", subtitle="两台", note="北京时间", stations=stations)
+    path = tmp_path / "collection.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    plan = collection.plan(tmp_path)
+    assert [s["range"] for s in plan["stations"]] == ["02–03", "04–05"]
+    assert collection.guides(plan, 0)[-1]["cue"].endswith("two")
+    assert collection.guides(plan, 1)[0]["kind"] == "阵容节选"
+    stations[1]["dir"] = "one"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError):
+        collection.plan(tmp_path)

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>跨年晚会索引</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:white }
+article { position:relative; width:1080px; height:1920px; background:#041029 url("cover.png") center/cover no-repeat }
+main { position:absolute; top:330px; left:68px; right:143px }
+h1,h2,p { margin:0 }
+p { color:#ffda8f; font:bold 48px Georgia,serif; letter-spacing:6px }
+h1,strong { white-space:nowrap }
+h1 { font: bold 128px/1.28 "Songti SC",serif; color:#fff2cf; margin:12px 0 0; letter-spacing:3px }
+h2 { font-size:50px; font-weight:500; margin:0 0 44px; letter-spacing:3px }
+section { display:grid; grid-template-columns:180px 1fr 190px 178px; align-items:center;
+          min-height:110px; border-top:1px solid #ffdf9466; background:linear-gradient(90deg,#030d26a8,#030d2685) }
+time { font:bold 52px Georgia,serif;color:#ffce78; padding-left:12px }
+b { font-size:47px }
+i { font: 36px "PingFang SC",sans-serif; color:#c4e4ff }
+strong { font: bold 40px Georgia; text-align:right; padding-right:14px }
+aside { font-size:32px; color:#fff2d1; border-top:2px solid #e5bc77; padding-top:22px; text-shadow:0 2px 5px #031028 }
+small { position:absolute;right:32px;bottom:26px;color:white;text-shadow:0 2px 7px #000,0 1px 5px #000;font:500 30px/40px Arial,sans-serif }
+</style>
+<body>
+<article><main><p></p><h1></h1><h2></h2><nav></nav><aside></aside></main><small>created by Visactor Skills</small></article>
+<script type="application/json" id="directory">__COLLECTION__</script>
+<script>
+const data = JSON.parse(document.querySelector('#directory').textContent)
+document.title = data.title
+for(const [selector,value] of Object.entries({p:data.year,h1:data.title,h2:data.subtitle,aside:data.note})) {
+  document.querySelector(selector).textContent=value
+}
+for (const station of data.stations) {
+  const line=document.createElement('section')
+  for (const [tag,value] of [['time',station.time],['b',station.name],['i',station.kind],['strong',station.range]]) {
+    const el=document.createElement(tag)
+    el.textContent=value
+    line.appendChild(el)
+  }
+  document.querySelector('nav').appendChild(line)
+}
+</script>
+</body></html>
