@@ -50,6 +50,17 @@ footer span { color: var(--gold); white-space: nowrap }
   font: 500 30px/40px Arial, sans-serif; color: var(--ice);
   text-shadow: 0 1px 4px var(--base), 0 0 8px var(--base);
 }
+/* On a multi-show slide, keep the broadcast details readable over bright artwork. */
+.collection header { text-shadow: 0 2px 8px var(--base), 0 0 12px var(--base) }
+.collection h1 { font-size: 96px }
+.collection.inner h1 { font-size: 68px }
+.collection h2 { font-size: 48px }
+.collection.inner h2 { font-size: 45px }
+.collection section p { font: 37px/1.28 "PingFang SC","Microsoft YaHei",sans-serif }
+.collection header { background-image: linear-gradient(transparent 74%,var(--base)),linear-gradient(90deg,var(--base) 0%,color-mix(in srgb,var(--base) 84%,transparent) 34%,transparent 78%),url("hero.png") }
+.collection section em { margin-left: 7px }
+.collection header p { font-size: 34px }
+.collection footer { font-size: 28px }
 </style>
 <body>
 <script id="program" type="application/json">__PROGRAM__</script>
@@ -66,20 +77,27 @@ function add(parent, tag, text = '') {
   return element
 }
 const pad = n => String(n).padStart(2, '0')
-const range = rows => rows.length === 1 ? rows[0].no : rows[0].no + '–' + rows.at(-1).no
+function range(rows) {
+  const last = rows.at(-1)
+  if (rows.length === 1) return last.no
+  if (last.tag && !/^\d+$/.test(last.no)) return range(rows.slice(0, -1)) + '＋' + last.tag
+  return rows[0].no + '–' + last.no
+}
 data.pages.forEach((rows, index) => {
+  const guide = data.guide?.[index]
   const slide = add(document.body, 'article')
   if (index) slide.className = 'inner'
+  if (guide) slide.classList.add('collection')
   const header = add(slide, 'header')
   add(header, 'h1', data.theme)
   add(header, 'h2', data.title)
   add(header, 'p', data.details)
   const main = add(slide, 'main')
-  if (rows.length < 10) {
-    main.style.setProperty('--row', Math.min(168, Math.floor((index ? 1190 : 990) / rows.length)) + 'px')
+  if (guide || rows.length < 10) {
+    main.style.setProperty('--row', Math.min(168, Math.floor((guide ? (index ? 1090 : 900) : (index ? 1190 : 990)) / rows.length)) + 'px')
   }
-  const heading = add(main, 'h3', '节目单　' + range(rows))
-  add(heading, 'span', pad(index + 1) + ' / ' + pad(data.pages.length))
+  const heading = add(main, 'h3', (guide?.kind.includes('阵容') ? guide.kind + ' · 非出场顺序' : (guide?.kind || '节目单') + '　' + range(rows)))
+  add(heading, 'span', guide?.page || pad(index + 1) + ' / ' + pad(data.pages.length))
   for (const row of rows) {
     const line = add(main, 'section')
     add(line, 'b', row.no)
@@ -92,7 +110,7 @@ data.pages.forEach((rows, index) => {
   credit.className = 'credit'
   const footer = add(main, 'footer', data.source)
   const next = data.pages[index + 1]
-  add(footer, 'span', next ? '左滑看 ' + range(next) + '　→' : '全场共 ' + data.pages.flat().length + ' 组')
+  add(footer, 'span', guide?.cue || (next ? '左滑看 ' + range(next) + '　→' : '全场共 ' + data.pages.flat().length + ' 组'))
 })
 </script>
 </body></html>

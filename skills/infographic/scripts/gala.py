@@ -35,8 +35,10 @@ def load_program(path):
     return data
 
 
-def render(folder, browser_path):
+def render(folder, browser_path, *, guide=None):
     data = load_program(folder / 'program.json')
+    if guide:
+        data['guide'] = guide
     output = folder / 'render'
     if output.exists():
         raise FileExistsError(f'已有导出目录，请使用新版本目录：{output}')
