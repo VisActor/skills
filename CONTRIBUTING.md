@@ -48,6 +48,7 @@ Node.js checks use Node 24, matching CI. Browser checks also need npm dependenci
 | unit-data-storytelling | `uv run pytest tests/unit_data_storytelling -q`; `node --test tests/unit_data_storytelling/*.test.mjs`; `uv run pytest tests/test_portable_install.py -q -k unit_story` | [Three examples with prompts and inputs](examples/README.md#unit-data-storytelling); no fixed browser smoke; [maintenance context](docs/unit-data-storytelling/context-map.md) |
 | editorial-magazine | `uv run pytest tests/editorial_magazine -q` | No fixed tasks or browser smoke yet; inspect outputs with an agent |
 | life-chronicle | `uv run pytest tests/life_chronicle -q` | No fixed tasks or browser smoke yet; inspect outputs with an agent |
+| infographic | `uv run pytest tests/infographic -q` | Copied installation and programme validation; no fixed Agent tasks or automated browser smoke yet |
 | person-poster | `uv run pytest tests/person_poster -q -m "not poster_browser"`; browser regressions use `-m poster_browser` after Python Chromium installation | [Fixed task](cases/person-poster/career-evidence/README.md); native-chart, HTML-only, PNG and failure smoke |
 | chart-assistant | `node --test tests/test_chart_assistant.mjs` (Node 24) | Copied runtime, references, fixture validation and offline delivery contracts; real host acceptance remains separate |
 | Standalone installation | `uv run pytest tests/test_portable_install.py -q` | Copied Skill execution without the source checkout |

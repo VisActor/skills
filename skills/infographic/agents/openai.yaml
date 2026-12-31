@@ -1,0 +1,4 @@
+interface:
+  display_name: "信息图"
+  short_description: "按晚会主题生成头图与背景，排版演出节目单，导出可编辑 HTML 和竖版 PNG 轮播图"
+  default_prompt: "使用 $infographic 根据晚会主题和已确认的节目单，生成无字头图和背景，用 HTML 制作适合手机阅读的节目单轮播图。"

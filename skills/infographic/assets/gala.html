@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>晚会节目单</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #333; font-family: "PingFang SC", "Microsoft YaHei", sans-serif }
+article {
+  width: 1080px; height: 1920px; position: relative;
+  background: var(--base) url("background.png") center / cover;
+  color: white; break-after: page;
+}
+header {
+  height: 523px;
+  background: linear-gradient(transparent 83%, var(--base)),
+              linear-gradient(90deg, var(--base) 0%, transparent 65%),
+              url("hero.png") center / 100% auto no-repeat;
+  background-color: var(--base);
+  padding: 78px 0 0 48px;
+}
+.inner header { height: 325px; padding-top: 42px; background-position: center 43%; background-size: cover }
+h1, h2, p { margin: 0 }
+h1 { font: 700 108px/1.2 "Songti SC", serif; color: var(--gold); letter-spacing: 3px }
+.inner h1 { font-size: 68px }
+h2 { font-size: 53px; margin: 18px 0; letter-spacing: 2px }
+.inner h2 { font-size: 46px; margin: 10px 0 }
+header p { font: 36px/1.4 "PingFang SC", sans-serif }
+header > * { width: 900px; white-space: pre-line }
+main { margin: 0 143px 0 44px }
+h3 { display: flex; align-items: center; gap: 20px; margin: 0; height: 96px;
+     font: 700 52px "Songti SC", serif; color: var(--gold); letter-spacing: 3px }
+h3::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg,var(--gold),transparent) }
+h3 span { order: 1; font: 36px "Times New Roman" }
+section {
+  display: grid; grid-template-columns: 83px 323px minmax(0,1fr);
+  align-items: center; padding: 6px 0; min-height: var(--row, 99px);
+  border-top: 1px solid color-mix(in srgb,var(--gold) 37%,transparent);
+}
+.inner section { min-height: var(--row, 119px) }
+b { font: bold 46px "Times New Roman"; color: var(--gold) }
+strong { font-size: 38px; line-height: 1.28; padding-right: 10px; white-space: pre-line }
+section p { font: 38px/1.28 "Times New Roman","PingFang SC",sans-serif; color: var(--ice); white-space: pre-line }
+em { display: inline-block; white-space: nowrap; color: var(--gold); font: 500 27px "PingFang SC",sans-serif; margin-left: 12px;
+     border: 1px solid currentColor; padding: 3px 7px; border-radius: 5px; vertical-align: middle }
+footer { border-top: 2px solid var(--gold); display: flex; justify-content: space-between;
+         padding-top: 19px; font-size: 28px; color: var(--ice) }
+footer span { color: var(--gold); white-space: nowrap }
+</style>
+<body>
+<script id="program" type="application/json">__PROGRAM__</script>
+<script>
+const data = JSON.parse(document.querySelector('#program').textContent)
+document.title = data.title
+for (const [key, color] of Object.entries(data.colors)) {
+  document.body.style.setProperty('--' + key, color)
+}
+function add(parent, tag, text = '') {
+  const element = document.createElement(tag)
+  element.textContent = text
+  parent.append(element)
+  return element
+}
+const pad = n => String(n).padStart(2, '0')
+const range = rows => rows.length === 1 ? rows[0].no : rows[0].no + '–' + rows.at(-1).no
+data.pages.forEach((rows, index) => {
+  const slide = add(document.body, 'article')
+  if (index) slide.className = 'inner'
+  const header = add(slide, 'header')
+  add(header, 'h1', data.theme)
+  add(header, 'h2', data.title)
+  add(header, 'p', data.details)
+  const main = add(slide, 'main')
+  if (rows.length < 10) {
+    main.style.setProperty('--row', Math.min(168, Math.floor((index ? 1190 : 990) / rows.length)) + 'px')
+  }
+  const heading = add(main, 'h3', '节目单　' + range(rows))
+  add(heading, 'span', pad(index + 1) + ' / ' + pad(data.pages.length))
+  for (const row of rows) {
+    const line = add(main, 'section')
+    add(line, 'b', row.no)
+    const artist = add(line, 'strong', row.artist)
+    if (row.artistSize) artist.style.fontSize = row.artistSize + 'px'
+    if (row.tag) add(artist, 'em', row.tag)
+    add(line, 'p', row.program)
+  }
+  const footer = add(main, 'footer', data.source)
+  const next = data.pages[index + 1]
+  add(footer, 'span', next ? '左滑看 ' + range(next) + '　→' : '全场共 ' + data.pages.flat().length + ' 组')
+})
+</script>
+</body></html>
