@@ -1,0 +1,34 @@
+{
+  "theme": "星河之夜",
+  "title": "示例卫视跨年晚会",
+  "details": "12.31　19:30　示例剧场",
+  "source": "虚构样例 · 仅供排版测试",
+  "colors": {
+    "base": "#030b20",
+    "gold": "#ffda90",
+    "ice": "#cbe7ff"
+  },
+  "pages": [
+    [
+      {
+        "no": "00",
+        "artist": "校艺术团",
+        "program": "序曲 · 追光"
+      },
+      {
+        "no": "01",
+        "artist": "林夏、方晴",
+        "program": "家书\n来日方长",
+        "artistSize": 36,
+        "tag": "提前录制"
+      }
+    ],
+    [
+      {
+        "no": "02",
+        "artist": "民乐团",
+        "program": "听雨"
+      }
+    ]
+  ]
+}
