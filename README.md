@@ -17,6 +17,7 @@ VisActor Skills provides chart, dashboard, data story and poster tools for Claud
 | [editorial-magazine](skills/editorial-magazine/SKILL.md) | Magazine-style HTML / PNG series for news, biographies, outfits, travel, chronological stories and explainers; defaults to a mobile-readable 3:4 edition and retains a classic 9:16 edition |
 | [self-media-note-maker](skills/self-media-note-maker/SKILL.md) | Outfit, travel, food and emotion image posts, including captions, per-page storyboards, editable HTML and PNG export |
 | [life-chronicle](skills/life-chronicle/SKILL.md) | Biography posters with photo walls, center grids, photo rings and editable timelines |
+| [infographic](skills/infographic/SKILL.md) | Gala programme infographics with themed artwork, editable HTML and 9:16 PNG carousels |
 | [person-poster](skills/person-poster/SKILL.md) | Person-led data posters with native VChart, editable HTML and high-resolution PNG |
 | [rhythm-chart](skills/rhythm-chart/SKILL.md) | Beat-synced 3D data-story videos and interactive offline HTML from time-series data, key events, dynamic rankings and royalty-free music, with a local visual workbench and MP4 export |
 | [visactor-light-dashboard](skills/visactor-light-dashboard/SKILL.md) | Compact business dashboards with metrics, filters and further analysis |
@@ -69,6 +70,7 @@ npx skills add VisActor/skills --skill creative-data-storytelling
 npx skills add VisActor/skills --skill editorial-magazine
 npx skills add VisActor/skills --skill self-media-note-maker
 npx skills add VisActor/skills --skill life-chronicle
+npx skills add VisActor/skills --skill infographic
 npx skills add VisActor/skills --skill person-poster
 npx skills add VisActor/skills --skill rhythm-chart
 npx skills add VisActor/skills --skill visactor-light-dashboard
@@ -127,6 +129,7 @@ To update a manually imported Skill, download its package from a newer Release a
 | editorial-magazine | Python 3.10+, dependencies in its [requirements.txt](skills/editorial-magazine/requirements.txt), and Chromium/Chrome for PNG export; font CDN with system fallbacks |
 | self-media-note-maker | Python 3.10+, [Playwright and Pillow](skills/self-media-note-maker/requirements.txt), and Chromium/Chrome for PNG export; image search, generation and cutouts use host capabilities |
 | life-chronicle | Python 3.10+, dependencies in its [requirements.txt](skills/life-chronicle/requirements.txt), and Chromium/Chrome for PNG export; pinned VInfo and font CDN, see [environment setup](skills/life-chronicle/references/environment.md) |
+| infographic | Python 3.10+, [Playwright](skills/infographic/requirements.txt), Chromium or Chrome, and two supplied images or a host image generator |
 | person-poster | Python 3.10+, Pillow, Python Playwright/Chromium; public VChart 2.1.7 CDN or a sourced local copy; see [requirements.txt](skills/person-poster/scripts/requirements.txt) and [environment setup](skills/person-poster/references/environment.md) for POSIX/PowerShell installation and capability limits |
 | rhythm-chart | Python 3.10+, dependencies in its [requirements.txt](skills/rhythm-chart/requirements.txt), and `ffmpeg`/`ffprobe` for offline interactive HTML, beat analysis and the local visual workbench; optional Node.js 20+, [package.json](skills/rhythm-chart/package.json) Playwright and Chromium/Chrome for headless MP4 export |
 
@@ -142,6 +145,7 @@ After installation, ask your agent to use the selected Skill with your data. For
 - “Use creative-data-storytelling to explain how these historical measurements changed, keeping earlier evidence visible as the story develops.”
 - “Use editorial-magazine to turn this article and its sources into an editable HTML and PNG image series.”
 - “Use life-chronicle to create a biography poster from these sourced events and photos, with editable timeline text.”
+- “Use infographic to turn this concert programme into vertical slides matching the event theme. Preserve joint credits and recording labels.”
 
 chart-storytelling generates HTML stories and Web-PPT with local scripts. Web-PPT runs in a browser; it is not a `.pptx` file. Image generation requires tools provided by the agent.
 
@@ -190,6 +194,7 @@ npx skills add ./skills/unit-data-storytelling
 npx skills add ./skills/editorial-magazine
 npx skills add ./skills/self-media-note-maker
 npx skills add ./skills/life-chronicle
+npx skills add ./skills/infographic
 npx skills add ./skills/person-poster
 npx skills add ./skills/rhythm-chart
 ```
